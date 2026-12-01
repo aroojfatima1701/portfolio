@@ -9,33 +9,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f4f0;--surface:#ffffff;--surface-2:#f9f8f5;--line:#e7e4dc;--line-2:#d9d5cb;
-  --ink:#1c1b19;--ink-2:#5d5a53;--ink-3:#8b877e;
-  --brand:#1f3d36;--brand-2:#2c5a4f;--accent:#e8613c;--accent-soft:#fdeee8;
-  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#6a4ce2;
-  --good:#0f8a4b;--good-bg:#e6f4ec;--warn:#b26b00;--warn-bg:#fff3dc;--bad:#c9302c;--bad-bg:#fdeaea;
-  --r:14px;--shadow:0 1px 2px rgba(28,27,25,.05),0 4px 16px rgba(28,27,25,.04);
+  --bg:#f6f5f2;--surface:#ffffff;--surface-2:#faf9f6;--line:#e8e5de;--line-2:#d8d4ca;
+  --ink:#151412;--ink-2:#5a5750;--ink-3:#8a867d;
+  --brand:#111111;--accent:#f89501;--accent-ink:#9a5b00;--accent-soft:#fff3e0;
+  --s1:#257de0;--s2:#f47230;--s1-soft:#b8d2f1;
+  --good:#0f8a4b;--good-bg:#e6f4ec;--warn:#a86400;--warn-bg:#fff3dc;--bad:#c9302c;--bad-bg:#fdeaea;
+  --r:14px;--shadow:0 1px 2px rgba(20,20,18,.05),0 4px 16px rgba(20,20,18,.04);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.01em}
-.banner{background:var(--brand);color:#e9efe9;font-size:12.5px;padding:7px max(16px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-.banner b{color:#fff}.banner .pill{background:rgba(255,255,255,.14);padding:2px 8px;border-radius:99px}
-.app{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 33px)}
-aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
-.logo .mk{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700}
-.logo b{font-family:'Space Grotesk';font-size:16px;display:block}.logo small{color:var(--ink-3);font-size:11.5px}
-.navh{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:14px 10px 6px;font-weight:600}
-nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-weight:500;cursor:pointer}
-nav a:hover{background:var(--surface-2);color:var(--ink)}
-nav a.on{background:#eaf1ee;color:var(--brand);font-weight:600}
-nav a .ic{width:18px;text-align:center;opacity:.85}
-nav a .cnt{margin-left:auto;background:var(--bad-bg);color:var(--bad);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
-nav a.locked{opacity:.35;pointer-events:none}
+.banner{background:var(--accent);color:#1a1000;font-size:12.5px;padding:6px max(16px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:500}
+.banner .pill{background:#111;color:#fff;padding:1px 8px;border-radius:99px;font-weight:600;font-size:11.5px}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#111;color:#cfcac0;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 10px 18px;border-bottom:1px solid #2a2a2a;margin-bottom:6px}
+.logo img{height:30px;filter:invert(1)}
+.logo .fb{font:700 18px 'Space Grotesk';color:#fff;letter-spacing:.08em}
+.logo small{color:#8f8a80;font-size:11.5px}
+.navh{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#77736b;padding:14px 10px 6px;font-weight:600}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:#cfcac0;text-decoration:none;font-weight:500;cursor:pointer}
+nav a:hover{background:#1e1e1e;color:#fff}
+nav a.on{background:var(--accent);color:#111;font-weight:600}
+nav a .ic{width:18px;text-align:center;opacity:.9}
+nav a .cnt{margin-left:auto;background:#3a1d1c;color:#ff8f8a;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+nav a.on .cnt{background:#111;color:#fff}
+nav a.locked{opacity:.3;pointer-events:none}
+.me{margin-top:18px;padding:12px 10px;border-top:1px solid #2a2a2a;display:flex;align-items:center;gap:10px;font-size:12.5px}
+.me .av{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#111;display:grid;place-items:center;font-weight:700;flex:none}
+.me a{color:#8f8a80;cursor:pointer;margin-left:auto;font-size:12px;text-decoration:underline}
 main{min-width:0;padding:0 28px 48px}
-.top{position:sticky;top:0;z-index:5;background:rgba(245,244,240,.92);backdrop-filter:blur(8px);padding:16px 0 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top{position:sticky;top:0;z-index:5;background:rgba(246,245,242,.94);backdrop-filter:blur(8px);padding:14px 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
 .top h1{font-size:22px;margin-right:auto}
 .top h1 small{display:block;font:500 12.5px Inter;color:var(--ink-3);letter-spacing:0;margin-top:2px}
 .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
@@ -57,11 +62,11 @@ select.ctl{border:1px solid var(--line);background:var(--surface);border-radius:
 .card h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .card .sub{color:var(--ink-3);font-size:12.5px;margin-bottom:14px}
 .card .hd{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;flex-wrap:wrap}
-.kpi{padding:16px 16px 14px;cursor:default}
+.kpi{padding:16px 16px 14px}
 .kpi .lbl{font-size:12.5px;color:var(--ink-2);font-weight:500;display:flex;justify-content:space-between;gap:6px}
 .kpi .val{font:600 26px 'Space Grotesk';margin:6px 0 4px;letter-spacing:-.02em}
 .kpi .row{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}
-.delta.up{color:var(--good)}.delta.dn{color:var(--bad)}.delta.neutral{color:var(--ink-3)}
+.delta.up{color:var(--good)}.delta.dn{color:var(--bad)}
 .st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .st.g{background:var(--good-bg);color:var(--good)}.st.a{background:var(--warn-bg);color:var(--warn)}.st.r{background:var(--bad-bg);color:var(--bad)}
 .tgt{color:var(--ink-3)}
@@ -74,14 +79,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--surface-2)}
 .tw{overflow-x:auto;margin:0 -6px}
 .sku{display:flex;align-items:center;gap:10px}
-.sw{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:15px}
+.pimg{width:36px;height:36px;border-radius:8px;flex:none;object-fit:cover;background:var(--surface-2);border:1px solid var(--line)}
 .muted{color:var(--ink-3)}
-.att{display:flex;flex-direction:column;gap:2px}
-.att li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--line)}
-.att li:last-child{border-bottom:0}
 .att ul{margin:0;padding:0}
+.att li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.att li:hover{background:var(--surface-2)}
+.att li:last-child{border-bottom:0}
 .att .ttl{font-weight:600}.att .meta{font-size:12px;color:var(--ink-3)}
-.att .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:14px}
+.att .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700}
 .health{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .hc{border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer;background:var(--surface-2)}
 .hc:hover{border-color:var(--ink-3)}
@@ -90,10 +95,10 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--surface-2)}
 .chart svg{display:block;width:100%;overflow:visible}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.legend i.dash{height:2px;border-top:2px dashed var(--ink-3);border-radius:0;background:none;width:14px;vertical-align:3px}
-.tip{position:fixed;pointer-events:none;background:#1c1b19;color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.2);display:none;min-width:120px}
+.legend i.dash{height:0;border-top:2px dashed var(--ink-3);border-radius:0;width:14px;vertical-align:3px}
+.tip{position:fixed;pointer-events:none;background:#151412;color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.2);display:none;min-width:120px}
 .tip b{display:block;margin-bottom:3px}
-.bars .bar{display:grid;grid-template-columns:120px 1fr 80px;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+.bars .bar{display:grid;grid-template-columns:130px 1fr 80px;align-items:center;gap:10px;padding:6px 0;font-size:13px}
 .bars .track{height:12px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
 .bars .fill{height:100%;border-radius:0 4px 4px 0}
 .split{display:flex;height:14px;border-radius:5px;overflow:hidden;gap:2px;margin:10px 0 8px}
@@ -101,10 +106,10 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--surface-2)}
 .kan{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
 .col{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:280px}
 .col h4{margin:2px 4px 10px;font-size:12.5px;display:flex;justify-content:space-between;color:var(--ink-2)}
-.col.over{outline:2px dashed var(--brand);outline-offset:-4px}
+.col.over{outline:2px dashed var(--accent);outline-offset:-4px}
 .tk{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:grab;box-shadow:var(--shadow)}
 .tk b{display:block;font-size:13px}.tk small{color:var(--ink-3)}
-.tk .art{height:46px;border-radius:7px;margin-bottom:8px}
+.tk .art{height:56px;border-radius:7px;margin-bottom:8px;background:var(--surface-2) center/cover no-repeat}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .day{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:110px;background:var(--surface-2);font-size:12px}
 .day .dn{font-weight:600;color:var(--ink-2);margin-bottom:6px}
@@ -119,7 +124,7 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--surface-2)}
 .drawer.on{transform:none}
 .scrim{position:fixed;inset:0;background:rgba(20,20,18,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 .scrim.on{opacity:1;pointer-events:auto}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:500;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:500;opacity:0;transition:.25s;z-index:120;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .mail{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .mail .mh{background:var(--surface-2);padding:12px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
@@ -132,22 +137,50 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--surface-2)}
 .rule:last-child{border-bottom:0}
 .form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:12px}
 .form label{font-size:11.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:4px}
-.form input,.form select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--surface)}
+.form input,.form select,.tin{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--surface)}
+.tin{width:110px;text-align:right;font-variant-numeric:tabular-nums}
 .mobnav{display:none}
 .lock{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:50vh;gap:10px;color:var(--ink-2)}
 .lock .big{font-size:40px}
 footer{margin-top:28px;color:var(--ink-3);font-size:12px;text-align:center}
+.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1fr 1fr;background:var(--surface)}
+.login[hidden]{display:none!important}
+.lg-l{background:#111;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.lg-l:after{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:var(--accent);right:-200px;bottom:-220px}
+.lg-l img{height:40px;filter:invert(1);align-self:flex-start}
+.lg-l h2{font-size:40px;line-height:1.08;max-width:420px;position:relative;z-index:1}
+.lg-l p{color:#bdb8ae;max-width:400px;position:relative;z-index:1;margin:0}
+.lg-r{display:flex;align-items:center;justify-content:center;padding:32px}
+.lg-box{width:min(380px,100%)}
+.lg-box h3{font-size:24px;margin-bottom:6px}
+.lg-box label{display:block;font-size:12.5px;color:var(--ink-2);font-weight:500;margin:14px 0 6px}
+.lg-box input{width:100%;border:1px solid var(--line-2);border-radius:10px;padding:11px 12px;font-size:14px}
+.otp{display:flex;gap:8px;margin-top:16px}
+.otp input{width:48px;height:54px;text-align:center;font:600 22px 'Space Grotesk';padding:0}
+.lg-box .btn{width:100%;justify-content:center;padding:12px;margin-top:18px;font-size:14px}
+.lg-note{font-size:12px;color:var(--ink-3);margin-top:14px;text-align:center}
+.lg-note a{color:var(--accent-ink);cursor:pointer;text-decoration:underline}
 @media (max-width:1180px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.health{grid-template-columns:repeat(2,minmax(0,1fr))}.src{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.mobnav{display:block;width:100%}.c21,.k2,.k3{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}main{padding:0 16px 40px}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.k4,.health,.src{grid-template-columns:1fr}.bars .bar{grid-template-columns:90px 1fr 64px}}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.mobnav{display:block;width:100%}.c21,.k2,.k3{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}main{padding:0 16px 40px}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}.login{grid-template-columns:1fr}.lg-l{display:none}}
+@media (max-width:520px){.k4,.health,.src{grid-template-columns:1fr}.bars .bar{grid-template-columns:96px 1fr 70px}}
 </style>
 </head>
 <body>
-<div class="banner"><span class="pill">Prototype</span><span>Built by <b>Arooj Fatima</b> for <b>SocksCarving</b> · all numbers are <b>sample data</b>, not real company figures</span></div>
+<div class="login" id="login">
+  <div class="lg-l">
+    <img src="https://sockscarving.in/cdn/shop/files/A2.svg" alt="Sockscarving" onerror="this.outerHTML='<div style=&quot;font:700 26px Space Grotesk;letter-spacing:.08em&quot;>SOCKSCARVING</div>'">
+    <div><h2>Every number that runs the business, in one place.</h2><p style="margin-top:14px">Sales, operations, inventory, marketing, design and finance, updated from Shopify, Shiprocket, Amazon and Meta.</p></div>
+    <p style="font-size:12px">Prototype by Arooj Fatima · sample data</p>
+  </div>
+  <div class="lg-r"><div class="lg-box" id="lgbox"></div></div>
+</div>
+
+<div class="banner"><span class="pill">Prototype</span><span>Built by Arooj Fatima for SocksCarving · product names and photos from sockscarving.in · <b>all figures are sample data</b></span></div>
 <div class="app">
 <aside>
-  <div class="logo"><div class="mk">SC</div><div><b>SocksCarving</b><small>Business dashboard</small></div></div>
+  <div class="logo"><img src="https://sockscarving.in/cdn/shop/files/A2.svg" alt="Sockscarving" onerror="this.outerHTML='<span class=&quot;fb&quot;>SOCKSCARVING</span>'"><small>Business dashboard</small></div>
   <nav id="nav"></nav>
+  <div class="me"><span class="av" id="meav">R</span><div><b style="color:#fff" id="mename">Rahul Shah</b><div style="color:#8f8a80" id="merole">Founder / Admin</div></div><a onclick="signOut()">Sign out</a></div>
 </aside>
 <main>
   <div class="top">
@@ -159,7 +192,7 @@ footer{margin-top:28px;color:var(--ink-3);font-size:12px;text-align:center}
     <select class="ctl" id="role" aria-label="View as role"><option value="founder">View as: Founder / Admin</option><option value="marketing">View as: Marketing</option><option value="operations">View as: Operations</option><option value="inventory">View as: Inventory</option><option value="design">View as: Design</option><option value="finance">View as: Finance</option><option value="support">View as: Customer support</option></select>
   </div>
   <div id="view"></div>
-  <footer>Prototype for discussion · Arooj Fatima, full-stack developer · the final product reads live data from Shopify, Shiprocket, Amazon, Meta and CSV uploads into SocksCarving's own database</footer>
+  <footer>Prototype for discussion · Arooj Fatima, full-stack developer · in the final product every number is read from SocksCarving's own database, filled by Shopify, Shiprocket, Amazon SP-API, Meta and CSV uploads</footer>
 </main>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -168,66 +201,81 @@ footer{margin-top:28px;color:var(--ink-3);font-size:12px;text-align:center}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------------- sample data ---------------- */
-const INR=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const INRk=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+' L':INR(n);
+const INR=n=>(n<0?'−':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN');
+const INRk=n=>{const a=Math.abs(n),s=n<0?'−':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(2)+' Cr':a>=1e5?s+'₹'+(a/1e5).toFixed(2)+' L':s+'₹'+Math.round(a).toLocaleString('en-IN')};
 const AX=n=>n>=1e5?'₹'+(n/1e5).toFixed(n>=1e6?0:1)+' L':n>=1e3?'₹'+Math.round(n/1e3)+'K':'₹'+Math.round(n);
-const pct=(n,d=1)=>(n).toFixed(d)+'%';
+const NUM=n=>Math.round(n).toLocaleString('en-IN');
+const pct=(n,d=1)=>n.toFixed(d)+'%';
 const $=s=>document.querySelector(s);
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
 const state={page:'founder',range:'7',chan:'all',cmp:true,role:'founder'};
-const days={'1':1,'7':7,'30':30,'mtd':1};
-function rangeDays(){return state.range==='mtd'?new Date().getDate():days[state.range]}
-const chanShare={all:1,shopify:.58,amazon:.29,mkt:.13};
-function F(){return rangeDays()*chanShare[state.chan]}  // scale factor
+const T={netDay:95000,ordersDay:220,profitDay:16500,adDay:17000,aov:520,roas:6.0,metaRoas:4.5,cpp:130,rto:8,dispatch:24,delivery:4,pending:20,cod:200000,returns:4,resolution:24,cover:10,prepaid:60,repeat:25,discount:35,designs:4,launchDays:25,engagement:3.5};
+const T0=Object.assign({},T);
 
-const SKUS=[
- {id:'SC-MNG-01',name:'Mango Pop',cat:'Crew',col:'#f2b134',emo:'🥭',price:349,cost:118,sold:41,stock:62,ret:3.1,loc:'Ahmedabad WH'},
- {id:'SC-CHI-04',name:'Chai Break',cat:'Ankle',col:'#b67b4c',emo:'☕',price:299,cost:96,sold:38,stock:240,ret:2.4,loc:'Ahmedabad WH'},
- {id:'SC-KIT-02',name:'Kite Festival',cat:'Crew',col:'#e8613c',emo:'🪁',price:399,cost:132,sold:33,stock:18,ret:4.0,loc:'Ahmedabad WH'},
- {id:'SC-MEH-07',name:'Mehndi Swirl',cat:'No-show',col:'#3f7d4e',emo:'🌿',price:279,cost:88,sold:27,stock:150,ret:1.8,loc:'Amazon FBA'},
- {id:'SC-MON-03',name:'Monsoon Stripe',cat:'Crew',col:'#3a6fb0',emo:'🌧️',price:349,cost:115,sold:22,stock:9,ret:5.2,loc:'Ahmedabad WH'},
- {id:'SC-DIN-11',name:'Desi Dino',cat:'Kids',col:'#6db36b',emo:'🦖',price:249,cost:80,sold:19,stock:310,ret:2.0,loc:'Ahmedabad WH'},
- {id:'SC-PAV-05',name:'Pav Bhaji',cat:'Ankle',col:'#d9553b',emo:'🍛',price:299,cost:97,sold:12,stock:0,ret:3.5,loc:'Amazon FBA'},
- {id:'SC-RNG-09',name:'Rangoli Burst',cat:'Crew',col:'#9b4bc4',emo:'🌸',price:379,cost:124,sold:4,stock:420,ret:7.9,loc:'Ahmedabad WH'},
- {id:'SC-AUT-08',name:'Auto Rickshaw',cat:'Crew',col:'#2a2a2a',emo:'🛺',price:349,cost:116,sold:3,stock:385,ret:6.1,loc:'Ahmedabad WH'},
-];
-const CH=[{k:'shopify',n:'Shopify',c:'var(--s1)',s:.58},{k:'amazon',n:'Amazon',c:'var(--s2)',s:.29},{k:'mkt',n:'Marketplaces',c:'var(--s3)',s:.13}];
+/* ONE data model: every page reads from here, so numbers always agree */
+const SH={all:1,shopify:.58,amazon:.29,mkt:.13};
+const FEE={all:.08,shopify:.03,amazon:.15,mkt:.2};
+const ADATTR={all:1,shopify:.86,amazon:.14,mkt:0};
+function nDays(r=state.range){return r==='mtd'?new Date().getDate():+r}
+function M(r=state.range,c=state.chan,prev=false){
+  const d=nDays(r),s=SH[c],k=prev?.92:1,ka=prev?.89:1;
+  const orders=Math.round(212*d*s*k),aov=548*(prev?.97:1),gross=orders*aov,disc=gross*.14,net=gross-disc;
+  const ad=212*d*548*.155*ADATTR[c]*ka;
+  const cogs=gross*.31,fees=gross*FEE[c],ship=gross*.10,other=gross*.04;
+  const profit=net-cogs-fees-ship-ad-other;
+  return {d,orders,aov,gross,disc,net,ad,cogs,fees,ship,other,profit,roas:ad?gross/ad:0};
+}
+const PRODUCTS=[
+ ['VIBRANT - White','Crew',329,'Copyof34-_VIBRANT_-_White_f19d614c33d0f82e.png',.17,620,3.0,'Ahmedabad WH'],
+ ['Fuzzy Wuzzy - Blush Pink','Fuzzy',666,'Image1_4d98aac0-7b23-42ef-b60b-02ae62c11dcd.jpg',.14,26,2.6,'Ahmedabad WH'],
+ ['Heartline Furry - Red','Furry',499,'9d101e60-db22-49be-a020-565ad454f8ec_9808d201-5d24-46a8-be0e-3cc5553fe2c7-_Heartline_Furry_-_Red_32863633f15478af.png',.13,520,2.1,'Ahmedabad WH'],
+ ['December Stories - House','Winter',499,'Image1_91a54d32-3863-4f04-9ca7-841bd3748f37.jpg',.12,140,3.4,'Ahmedabad WH'],
+ ['Mild Furry Ankle - Dusty Pink','Ankle',499,'Image1_9374ffb3-7ae3-489d-8a3a-2a869af0eac6.jpg',.11,480,1.9,'Amazon FBA'],
+ ['Winter Boho - Dove','Winter',499,'Image1_d80d2605-cd00-41e3-8a66-32b196df1345.jpg',.10,0,2.8,'Ahmedabad WH'],
+ ['VIBRANT - Orange','Crew',329,'Copyof25-_VIBRANT_-_Orange_5623789da3b5ae94.png',.09,340,4.4,'Ahmedabad WH'],
+ ['Socks Affair Ankle - Sage Green','Ankle',499,'Image1_f75ab5e7-4537-487d-99ac-2ae6a5c05ed0.jpg',.07,265,3.1,'Amazon FBA'],
+ ['Folk Edition - Green & Yellow','Crew',499,'Image1_962ed058-c19b-4a67-8932-56273470ec0d.jpg',.04,410,7.8,'Ahmedabad WH'],
+ ['Playdate Edition - Car','Kids',777,'Image1_7e2c14e9-e4a6-42c7-9686-c7a17dcb887c.jpg',.03,385,6.2,'Ahmedabad WH'],
+].map((p,i)=>({id:'SC-'+(101+i),name:p[0],cat:p[1],price:p[2],img:'https://cdn.shopify.com/s/files/1/0789/9217/9492/files/'+p[3]+'?width=120',w:p[4],stock:p[5],ret:p[6],loc:p[7],cost:Math.round(p[2]*[.27,.34,.30,.29,.31,.33,.27,.32,.36,.35][i])}));
+const UPO=1.4;
+const perDay=p=>p.w*212*UPO;
+function skuRows(r=state.range,c=state.chan){const m=M(r,c);const units=m.orders*UPO;
+  const raw=PRODUCTS.map(p=>({...p,units:Math.round(units*p.w),rawRev:units*p.w*p.price}));const tot=raw.reduce((a,b)=>a+b.rawRev,0);
+  return raw.map(p=>({...p,rev:p.rawRev/tot*m.net}))}
+const PI=p=>`<img class="pimg" src="${p.img}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+const CAMPS=[{n:'Diwali Gifting Combos',sh:.38,roas:2.1,ctr:1.1,cpc:14.2,sets:[['Gifting · Women 25-40',.46,2.3],['Lookalike 2% buyers',.54,1.9]]},{n:'Winter Collection Launch',sh:.27,roas:6.0,ctr:2.4,cpc:7.9,sets:[['Interest · Winter fashion',.47,6.1],['Retargeting 30 d',.53,5.9]]},{n:'Always-on Retargeting',sh:.20,roas:7.2,ctr:3.1,cpc:5.4,sets:[['Cart abandoners 7 d',.54,8.7],['Viewed product 14 d',.46,5.5]]},{n:'Playdate Kids Awareness',sh:.15,roas:2.2,ctr:.9,cpc:16.8,sets:[['Parents 28-45',1,2.2]]}];
+function meta(r=state.range,prev=false){const sp=M(r,'all',prev).ad;const camps=CAMPS.map(c=>({...c,sp:sp*c.sh,rev:sp*c.sh*c.roas*(prev?1.04:1)}));const rev=camps.reduce((a,c)=>a+c.rev,0);const purch=rev/548;return {sp,rev,purch,roas:rev/sp,cpp:sp/purch,camps}}
 
-function series(n,base,vol,trend){const a=[];let v=base;for(let i=0;i<n;i++){v=base*(1+trend*i/n)*(1+(rnd()-.5)*vol);a.push(v)}return a}
-
-/* ---------------- KPI helpers ---------------- */
-function status(v,t,lowerBetter){const r=lowerBetter?t/v:v/t;return r>=1?'g':r>=.9?'a':'r'}
-const stLbl={g:'✓ On target',a:'! Close',r:'✕ Below'};
-const stLblL={g:'✓ On target',a:'! Watch',r:'✕ Off target'};
+function status(v,t,lower){const r=lower?t/v:v/t;return r>=1?'g':r>=.9?'a':'r'}
+const stLbl={g:'✓ On target',a:'! Close',r:'✕ Below'},stLblL={g:'✓ On target',a:'! Watch',r:'✕ Off target'};
 function kpi(o){
   const d=o.prev?((o.v-o.prev)/o.prev*100):0;const good=o.lower?d<=0:d>=0;
   const s=o.t!=null?status(o.v,o.t,o.lower):null;
-  const sp=o.spark?sparkSVG(o.spark,s==='r'?'var(--bad)':'var(--brand-2)'):'';
   return `<div class="card kpi"><div class="lbl"><span>${o.l}</span>${s?`<span class="st ${s}">${(o.lower?stLblL:stLbl)[s]}</span>`:''}</div>
   <div class="val">${o.f(o.v)}</div>
-  <div class="row">${state.cmp&&o.prev?`<span class="delta ${good?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}% vs prev</span>`:'<span></span>'}${o.t!=null?`<span class="tgt">Target ${o.f(o.t)}</span>`:''}</div>${sp}</div>`}
+  <div class="row">${state.cmp&&o.prev?`<span class="delta ${good?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}% vs prev</span>`:'<span></span>'}${o.t!=null?`<span class="tgt">Target ${o.f(o.t)}</span>`:''}</div>${o.spark?sparkSVG(o.spark,s==='r'?'var(--bad)':'var(--ink)'):''}</div>`}
 function sparkSVG(a,c){const w=200,h=30,mx=Math.max(...a),mn=Math.min(...a);const p=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-3-(v-mn)/(mx-mn||1)*(h-6)).toFixed(1)}`).join(' ');
- return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+ return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${p}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function trend(n,total,vol,tr){const a=[];for(let i=0;i<n;i++)a.push((1+tr*i/n)*(1+(rnd()-.5)*vol));const s=a.reduce((x,y)=>x+y,0);return a.map(v=>v/s*total)}
 
-/* ---------------- charts ---------------- */
 const tip=$('#tip');
 function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
 function hideTip(){tip.style.display='none'}
 function lineChart(el,labels,sets,fmt){
-  const W=el.clientWidth||700,H=240,P={l:56,r:12,t:12,b:26};
-  const all=sets.flatMap(s=>s.data);const mx=Math.max(...all)*1.1;const iw=W-P.l-P.r,ih=H-P.t-P.b;
+  const W=el.clientWidth||700,H=240,P={l:52,r:12,t:12,b:26};
+  const mx=Math.max(...sets.flatMap(s=>s.data))*1.12;const iw=W-P.l-P.r,ih=H-P.t-P.b;
   const X=i=>P.l+i/(labels.length-1||1)*iw,Y=v=>P.t+ih-v/mx*ih;
-  let g='';for(let k=0;k<=4;k++){const v=mx*k/4,y=Y(v);g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${P.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${fmt(v,true)}</text>`}
+  let g='';for(let k=0;k<=4;k++){const v=mx*k/4,y=Y(v);g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${P.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${AX(v)}</text>`}
   const step=Math.ceil(labels.length/7);labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${l}</text>`});
   sets.forEach(s=>{const d=s.data.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
     if(s.fill)g+=`<path d="${d}L${X(s.data.length-1)},${Y(0)}L${X(0)},${Y(0)}Z" fill="${s.c}" opacity=".08"/>`;
     g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" ${s.dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`});
-  g+=`<line id="xh" y1="${P.t}" y2="${P.t+ih}" stroke="var(--ink-3)" stroke-width="1" opacity="0"/>`;
+  g+=`<line class="xh" y1="${P.t}" y2="${P.t+ih}" stroke="var(--ink-3)" opacity="0"/>`;
   sets.forEach((s,j)=>g+=`<circle class="dot" data-j="${j}" r="4" fill="${s.c}" stroke="#fff" stroke-width="2" opacity="0"/>`);
   g+=`<rect x="${P.l}" y="${P.t}" width="${iw}" height="${ih}" fill="transparent" class="hit"/>`;
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}">${g}</svg>`;
-  const svg=el.querySelector('svg'),hit=svg.querySelector('.hit'),xh=svg.querySelector('#xh'),dots=svg.querySelectorAll('.dot');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Trend chart">${g}</svg>`;
+  const svg=el.querySelector('svg'),hit=svg.querySelector('.hit'),xh=svg.querySelector('.xh'),dots=svg.querySelectorAll('.dot');
   hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(labels.length-1,Math.round((x-P.l)/iw*(labels.length-1))));
     xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('opacity',.5);
     dots.forEach(d=>{const s=sets[d.dataset.j];d.setAttribute('cx',X(i));d.setAttribute('cy',Y(s.data[i]));d.setAttribute('opacity',1)});
@@ -235,312 +283,348 @@ function lineChart(el,labels,sets,fmt){
   hit.addEventListener('mouseleave',()=>{hideTip();xh.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0))});
 }
 function barList(rows,fmt,colorFn){const mx=Math.max(...rows.map(r=>r.v));
-  return `<div class="bars">${rows.map(r=>`<div class="bar" data-tip="${r.l}: ${fmt(r.v)}"><span>${r.l}</span><div class="track"><div class="fill" style="width:${(r.v/mx*100).toFixed(1)}%;background:${colorFn?colorFn(r):'var(--s1)'}"></div></div><span class="n" style="text-align:right;font-variant-numeric:tabular-nums">${fmt(r.v)}</span></div>`).join('')}</div>`}
-function colBars(el,labels,sets,fmt){ // grouped columns
+  return `<div class="bars">${rows.map(r=>`<div class="bar" data-tip="${r.l}: ${fmt(r.v)}"><span>${r.l}</span><div class="track"><div class="fill" style="width:${(r.v/mx*100).toFixed(1)}%;background:${colorFn?colorFn(r):'var(--s1)'}"></div></div><span style="text-align:right;font-variant-numeric:tabular-nums">${fmt(r.v)}</span></div>`).join('')}</div>`}
+function colBars(el,labels,sets,fmt){
   const W=el.clientWidth||600,H=220,P={l:52,r:8,t:10,b:28};const mx=Math.max(...sets.flatMap(s=>s.data))*1.12;const iw=W-P.l-P.r,ih=H-P.t-P.b;
-  const gw=iw/labels.length,bw=Math.min(28,(gw-14)/sets.length-2);let g='';
-  for(let k=0;k<=4;k++){const v=mx*k/4,y=P.t+ih-v/mx*ih;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${P.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${fmt(v,true)}</text>`}
+  const gw=iw/labels.length,bw=Math.min(30,(gw-14)/sets.length-2);let g='';
+  for(let k=0;k<=4;k++){const v=mx*k/4,y=P.t+ih-v/mx*ih;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${P.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${AX(v)}</text>`}
   labels.forEach((l,i)=>{const cx=P.l+gw*i+gw/2;const tot=sets.length*(bw+2)-2;
-    sets.forEach((s,j)=>{const v=s.data[i],h=v/mx*ih,x=cx-tot/2+j*(bw+2),y=P.t+ih-h;
-      g+=`<path class="cb" data-t="${l} · ${s.n}: ${fmt(v)}" d="M${x},${P.t+ih}V${y+4}Q${x},${y} ${x+4},${y}H${x+bw-4}Q${x+bw},${y} ${x+bw},${y+4}V${P.t+ih}Z" fill="${s.c}"/>`});
+    sets.forEach((s,j)=>{const v=s.data[i],h=Math.max(v/mx*ih,1),x=cx-tot/2+j*(bw+2),y=P.t+ih-h,rr=Math.min(4,h);
+      g+=`<path class="cb" data-t="${l} · ${s.n}: ${fmt(v)}" d="M${x},${P.t+ih}V${y+rr}Q${x},${y} ${x+rr},${y}H${x+bw-rr}Q${x+bw},${y} ${x+bw},${y+rr}V${P.t+ih}Z" fill="${s.c}"/>`});
     g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">${l}</text>`});
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}">${g}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bar chart">${g}</svg>`;
   el.querySelectorAll('.cb').forEach(b=>{b.addEventListener('mousemove',e=>{b.style.opacity=.8;showTip(e,b.dataset.t)});b.addEventListener('mouseleave',()=>{b.style.opacity=1;hideTip()})});
 }
 document.addEventListener('mousemove',e=>{const b=e.target.closest('.bar[data-tip]');if(b)showTip(e,b.dataset.tip);else if(!e.target.closest('svg'))hideTip()});
 
-/* ---------------- shell ---------------- */
 const PAGES=[
  {h:'Overview'},
  {k:'founder',n:'Founder overview',ic:'◎',roles:['founder']},
  {h:'Departments'},
  {k:'sales',n:'Sales',ic:'₹',roles:['founder','marketing','finance']},
- {k:'ops',n:'Operations',ic:'🚚',roles:['founder','operations','support'],cnt:7},
+ {k:'ops',n:'Operations',ic:'⇄',roles:['founder','operations','support'],cnt:7},
  {k:'inv',n:'Inventory',ic:'▦',roles:['founder','inventory','operations'],cnt:3},
- {k:'ads',n:'Meta Ads',ic:'◆',roles:['founder','marketing'],cnt:1},
+ {k:'ads',n:'Meta Ads',ic:'◆',roles:['founder','marketing'],cnt:2},
  {k:'social',n:'Social media',ic:'♥',roles:['founder','marketing']},
  {k:'design',n:'Design',ic:'✎',roles:['founder','design']},
  {k:'fin',n:'Finance',ic:'%',roles:['founder','finance']},
  {k:'cs',n:'Customer support',ic:'☺',roles:['founder','support','operations']},
  {h:'Automation & admin'},
  {k:'reports',n:'Reports & alerts',ic:'✉',roles:['founder','marketing','operations','inventory','finance','design','support']},
+ {k:'targets',n:'Targets & settings',ic:'◉',roles:['founder']},
  {k:'sync',n:'Data & sync health',ic:'⟳',roles:['founder']},
- {k:'users',n:'Users & roles',ic:'⚑',roles:['founder']},
+ {k:'users',n:'Users & security',ic:'⚑',roles:['founder']},
 ];
 const roleHome={founder:'founder',marketing:'ads',operations:'ops',inventory:'inv',design:'design',finance:'fin',support:'cs'};
+const people={founder:['Rahul Shah','Founder / Admin'],marketing:['Neha Patel','Marketing'],operations:['Ravi Desai','Operations'],inventory:['Amit Joshi','Inventory'],design:['Priya Mehta','Design'],finance:['Meera Iyer','Finance'],support:['Sneha Rao','Customer support']};
 function drawNav(){
-  $('#nav').innerHTML=PAGES.map(p=>p.h?`<div class="navh">${p.h}</div>`:`<a data-k="${p.k}" class="${state.page===p.k?'on':''} ${p.roles.includes(state.role)?'':'locked'}" title="${p.roles.includes(state.role)?'':'Not visible for this role'}"><span class="ic">${p.ic}</span>${p.n}${p.cnt&&p.roles.includes(state.role)?`<span class="cnt">${p.cnt}</span>`:''}${p.roles.includes(state.role)?'':'<span style="margin-left:auto">🔒</span>'}</a>`).join('');
-  $('#mobnav').innerHTML=PAGES.filter(p=>p.k&&p.roles.includes(state.role)).map(p=>`<option value="${p.k}" ${p.k===state.page?'selected':''}>${p.n}</option>`).join('');
+  const ok=p=>p.roles.includes(state.role);
+  $('#nav').innerHTML=PAGES.map(p=>p.h?`<div class="navh">${p.h}</div>`:`<a data-k="${p.k}" class="${state.page===p.k?'on':''} ${ok(p)?'':'locked'}"><span class="ic">${p.ic}</span>${p.n}${p.cnt&&ok(p)?`<span class="cnt">${p.cnt}</span>`:''}${ok(p)?'':'<span style="margin-left:auto">🔒</span>'}</a>`).join('');
+  $('#mobnav').innerHTML=PAGES.filter(p=>p.k&&ok(p)).map(p=>`<option value="${p.k}" ${p.k===state.page?'selected':''}>${p.n}</option>`).join('');
+  const pp=people[state.role];$('#mename').textContent=pp[0];$('#merole').textContent=pp[1];$('#meav').textContent=pp[0][0];
 }
 $('#nav').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)go(a.dataset.k)});
 $('#mobnav').addEventListener('change',e=>go(e.target.value));
 $('#range').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.range=b.dataset.r;$('#range').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
 $('#chan').addEventListener('change',e=>{state.chan=e.target.value;render()});
 $('#cmp').addEventListener('change',e=>{state.cmp=e.target.checked;render()});
-$('#role').addEventListener('change',e=>{state.role=e.target.value;const p=PAGES.find(x=>x.k===state.page);if(!p.roles.includes(state.role))state.page=roleHome[state.role];toast('Now viewing as '+e.target.selectedOptions[0].text.replace('View as: ',''));render()});
-function go(k){state.page=k;location.hash=k;render();window.scrollTo({top:0,behavior:'smooth'})}
+$('#role').addEventListener('change',e=>{state.role=e.target.value;const p=PAGES.find(x=>x.k===state.page);if(!p.roles.includes(state.role))state.page=roleHome[state.role];toast('Now viewing as '+people[state.role][0]+' ('+people[state.role][1]+')');render()});
+function go(k){state.page=k;try{history.replaceState(null,'','#'+k)}catch(e){}render();window.scrollTo({top:0,behavior:'smooth'})}
 window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!==state.page&&PAGES.some(p=>p.k===k)){state.page=k;render()}});
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
-function rangeTxt(){return {1:'Yesterday',7:'Last 7 days',30:'Last 30 days',mtd:'Month to date'}[state.range]+' · '+$('#chan').selectedOptions[0].text+(state.cmp?' · compared with previous period':'')}
+function rangeTxt(){return {1:'Yesterday',7:'Last 7 days',30:'Last 30 days',mtd:'Month to date'}[state.range]+' · '+$('#chan').selectedOptions[0].text+(state.cmp?' · vs previous period':'')+' · synced 2 min ago'}
 function openDrawer(html){$('#drawer').innerHTML=`<div style="display:flex;justify-content:flex-end"><button class="btn sm" onclick="closeDrawer()">✕ Close</button></div>`+html;$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
 function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
 $('#scrim').onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 function exportCSV(name,head,rows){const csv=[head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Exported '+name+'.csv')}catch(e){toast('Export ready in the real app')}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Exported '+name+'.csv')}catch(e){toast('CSV export works in the final app')}}
+const canSeeProfit=()=>state.role==='founder'||state.role==='finance';
 
 function render(){
-  drawNav();seed=7+rangeDays()*3+Object.keys(chanShare).indexOf(state.chan);
+  drawNav();seed=7+nDays()*3+Object.keys(SH).indexOf(state.chan);
   const p=PAGES.find(x=>x.k===state.page);$('#ttl').firstChild.nodeValue=p.n;$('#sub').textContent=rangeTxt();
-  if(!p.roles.includes(state.role)){$('#view').innerHTML=`<div class="lock"><div class="big">🔒</div><h2>Not available for this role</h2><p>Each person sees only what their role needs. The admin can change this in Users & roles.</p></div>`;return}
+  if(!p.roles.includes(state.role)){$('#view').innerHTML=`<div class="lock"><div class="big">🔒</div><h2>Not available for this role</h2><p>Each person sees only what their role needs. The admin changes this in Users & security.</p></div>`;return}
   VIEWS[state.page]();
 }
 
-/* ---------------- views ---------------- */
 const VIEWS={};
+function attention(){const oos=PRODUCTS.filter(p=>p.stock===0);
+ return [['⇄','var(--bad-bg)','var(--bad)','7 orders stuck for 3+ days','Operations · Ravi','ops'],
+ ...oos.map(p=>['▦','var(--bad-bg)','var(--bad)',p.name+' is out of stock','Inventory · Amit · about '+NUM(perDay(p))+' units a day of lost sales','inv']),
+ ['◆','var(--warn-bg)','var(--warn)','“Diwali Gifting Combos” ROAS 2.1× (target '+T.metaRoas+'×)','Marketing · Neha','ads'],
+ ['↩','var(--warn-bg)','var(--warn)','RTO 16.4% in Bihar (target '+T.rto+'%)','Operations · courier review','ops'],
+ ['⟳','var(--warn-bg)','var(--warn)','Amazon settlement sync failed once','Admin · auto-retry at 09:30','sync'],
+ ['✎','var(--surface-2)','var(--ink-2)','3 designs waiting for sample approval','Design · Priya','design']]}
+function health(){const m=M(),mt=meta(),S=SH[state.chan];const tgt=T.netDay*m.d*S;
+ const low=PRODUCTS.filter(p=>p.stock>0&&p.stock/perDay(p)<T.cover).length,oos=PRODUCTS.filter(p=>p.stock===0).length;
+ return [['Sales','sales',status(m.net,tgt),'Net sales '+Math.round(m.net/tgt*100)+'% of target'],
+ ['Operations','ops',status(11.8,T.rto,true),'RTO 11.8% vs '+T.rto+'% · 7 stuck orders'],
+ ['Inventory','inv',oos?'r':low?'a':'g',oos+' out of stock · '+low+' low stock'],
+ ['Meta Ads','ads',status(mt.roas,T.metaRoas),'Meta ROAS '+mt.roas.toFixed(2)+'× vs '+T.metaRoas+'×'],
+ ['Social','social',status(4.2,T.engagement),'Engagement 4.2% vs '+T.engagement+'%'],
+ ['Design','design',status(5,T.designs),'5 new designs vs '+T.designs+' target'],
+ ['Finance','fin',status(284000,T.cod,true),'COD pending ₹2.84 L vs ₹'+(T.cod/1e5).toFixed(1)+' L'],
+ ['Support','cs',status(18,T.resolution,true),'Avg resolution 18 h vs '+T.resolution+' h']]}
+
 VIEWS.founder=()=>{
-  const f=F(),orders=Math.round(212*f),gross=orders*418,net=gross*.86,ad=gross*.19,profit=net*.17,roas=gross/ad;
-  const pv=x=>x*(0.88+rnd()*.06);
-  const prof=state.role==='founder';
-  const n=state.range==='1'?24:Math.max(rangeDays(),7);
-  const lab=state.range==='1'?Array.from({length:24},(_,i)=>i+':00'):Array.from({length:n},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(n-1-i));return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})});
-  const cur=series(n,net/n,.35,.15),prv=series(n,net/n*.9,.3,.05);
+  const m=M(),p=M(state.range,state.chan,true),d=m.d;
+  const hourly=state.range==='1',n=hourly?24:d;
+  const lab=hourly?Array.from({length:24},(_,i)=>i+':00'):Array.from({length:n},(_,i)=>{const x=new Date();x.setDate(x.getDate()-(n-i));return x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})});
+  const cur=trend(n,m.net,.35,.15),prv=trend(n,p.net,.3,.05);
+  const att=attention(),S=SH[state.chan];
+  const stock=PRODUCTS.reduce((a,p)=>a+p.stock*p.cost,0)+1611000;
   $('#view').innerHTML=`
   <div class="grid k4">
-   ${kpi({l:'Net sales',v:net,prev:pv(net),t:net*.96,f:INRk,spark:cur})}
-   ${kpi({l:'Orders',v:orders,prev:pv(orders),t:orders*1.04,f:n=>Math.round(n).toLocaleString('en-IN'),spark:series(12,orders,.3,.1)})}
-   ${kpi({l:'Net profit',v:profit,prev:pv(profit),t:profit*.92,f:INRk,spark:series(12,profit,.4,.12)})}
-   ${kpi({l:'Blended ROAS',v:roas,prev:roas*1.08,t:5.5,f:n=>n.toFixed(2)+'×',spark:series(12,roas,.25,-.08)})}
-   ${kpi({l:'Gross sales',v:gross,prev:pv(gross),f:INRk})}
-   ${kpi({l:'Average order value',v:gross/orders,prev:gross/orders*.97,t:400,f:INR})}
-   ${kpi({l:'Ad spend',v:ad,prev:pv(ad),t:ad*.9,lower:true,f:INRk})}
-   ${kpi({l:'Stock value (at cost)',v:1842300,prev:1790000,f:INRk})}
+   ${kpi({l:'Net sales',v:m.net,prev:p.net,t:T.netDay*d*S,f:INRk,spark:cur})}
+   ${kpi({l:'Orders',v:m.orders,prev:p.orders,t:T.ordersDay*d*S,f:NUM,spark:trend(12,m.orders,.3,.1)})}
+   ${kpi({l:'Net profit',v:m.profit,prev:p.profit,t:T.profitDay*d*S,f:INRk,spark:trend(12,m.profit,.4,.12)})}
+   ${kpi({l:'Blended ROAS',v:m.roas,prev:p.roas,t:state.chan==='mkt'?null:T.roas,f:n=>n?n.toFixed(2)+'×':'— no ads',spark:state.chan==='mkt'?null:trend(12,12,.25,-.08)})}
+   ${kpi({l:'Gross sales',v:m.gross,prev:p.gross,f:INRk})}
+   ${kpi({l:'Average order value',v:m.aov,prev:p.aov,t:T.aov,f:INR})}
+   ${kpi({l:'Ad spend',v:m.ad,prev:p.ad,t:state.chan==='mkt'?null:T.adDay*d*ADATTR[state.chan],lower:true,f:INRk})}
+   ${kpi({l:'Stock value (at cost)',v:stock,prev:stock*.97,f:INRk})}
   </div>
   <div class="grid c21" style="margin-top:16px">
-   <div class="card"><div class="hd"><div><h3>Net sales trend</h3><div class="sub">Hover the chart for daily numbers</div></div><button class="btn sm" onclick="exportCSV('net-sales',['Date','Net sales','Previous period'],${JSON.stringify(lab.map((l,i)=>[l,Math.round(cur[i]),Math.round(prv[i])]))})">⇩ Export</button></div>
+   <div class="card"><div class="hd"><div><h3>Net sales trend</h3><div class="sub">Hover for ${hourly?'hourly':'daily'} numbers · adds up to ${INRk(m.net)}</div></div><button class="btn sm" id="ex1">⇩ Export CSV</button></div>
     <div class="chart" id="c1"></div>
-    <div class="legend"><span><i style="background:var(--brand-2)"></i>This period</span>${state.cmp?'<span><i class="dash"></i>Previous period</span>':''}</div></div>
-   <div class="card att"><h3>Needs attention <span class="st r">6 open</span></h3><div class="sub">Each item has an owner. Click to open.</div><ul>
-    ${[['🚚','var(--bad-bg)','14 orders stuck over 3 days','Operations · Ravi','ops'],['📦','var(--bad-bg)','Pav Bhaji is out of stock','Inventory · 2 days lost sales','inv'],['◆','var(--warn-bg)','“Diwali Gifting” ROAS 2.1× (target 4×)','Marketing · Neha','ads'],['↩','var(--warn-bg)','RTO up to 11.8% in Bihar & UP','Operations · courier review','ops'],['⟳','var(--warn-bg)','Amazon settlement sync failed 1×','Admin · auto-retry at 09:30','sync'],['✎','var(--surface-2)','3 designs waiting for sample approval','Design · Priya','design']].map(a=>`<li style="cursor:pointer" onclick="go('${a[4]}')"><span class="ico" style="background:${a[1]}">${a[0]}</span><div><div class="ttl">${a[2]}</div><div class="meta">${a[3]}</div></div></li>`).join('')}
+    <div class="legend"><span><i style="background:var(--ink)"></i>This period</span>${state.cmp?'<span><i class="dash"></i>Previous period</span>':''}</div></div>
+   <div class="card att"><h3>Needs attention <span class="st r">${att.length} open</span></h3><div class="sub">Each item has an owner · click to open</div><ul>
+    ${att.map(a=>`<li onclick="go('${a[5]}')"><span class="ico" style="background:${a[1]};color:${a[2]}">${a[0]}</span><div><div class="ttl">${a[3]}</div><div class="meta">${a[4]}</div></div></li>`).join('')}
    </ul></div>
   </div>
-  <div class="card" style="margin-top:16px"><h3>Department health</h3><div class="sub">KPIs against the targets set by the admin · click any department</div>
-   <div class="health">${[['Sales','sales','g','₹ net sales 104% of target'],['Operations','ops','r','RTO 11.8% · 14 stuck orders'],['Inventory','inv','a','3 SKUs below reorder level'],['Meta Ads','ads','a','ROAS 4.6× vs 5.5× target'],['Social','social','g','Engagement 4.2% (target 3.5%)'],['Design','design','g','5 launches this month'],['Finance','fin','a','COD pending ₹2.84 L'],['Support','cs','g','Avg resolution 18 h']].map(h=>`<div class="hc" onclick="go('${h[1]}')"><b>${h[0]}</b><span class="st ${h[2]}">${stLbl[h[2]]}</span><div class="m">${h[3]}</div></div>`).join('')}</div></div>
-  ${!prof?'':''}`;
-  lineChart($('#c1'),lab,[{n:'This period',data:cur,c:'var(--brand-2)',fill:true},...(state.cmp?[{n:'Previous period',data:prv,c:'var(--ink-3)',dash:true}]:[])],(v,ax)=>ax?AX(v):INR(v));
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Department health</h3><div class="sub">Each department's main KPI against the target set in Targets & settings · click to open</div></div><button class="btn sm" onclick="go('targets')">Edit targets</button></div>
+   <div class="health">${health().map(h=>`<div class="hc" onclick="go('${h[1]}')"><b>${h[0]}</b><span class="st ${h[2]}">${stLbl[h[2]]}</span><div class="m">${h[3]}</div></div>`).join('')}</div></div>`;
+  lineChart($('#c1'),lab,[{n:'This period',data:cur,c:'var(--ink)',fill:true},...(state.cmp?[{n:'Previous period',data:prv,c:'var(--ink-3)',dash:true}]:[])],INR);
+  $('#ex1').onclick=()=>exportCSV('net-sales',['Date','Net sales','Previous period'],lab.map((l,i)=>[l,Math.round(cur[i]),Math.round(prv[i])]));
 };
 
 VIEWS.sales=()=>{
-  const f=F();const chans=state.chan==='all'?CH:CH.filter(c=>c.k===state.chan);
-  const tot=212*418*.86*f;
-  const skuRows=SKUS.map(s=>({...s,units:Math.round(s.sold*f/(state.chan==='all'?1:1)),rev:s.sold*f*s.price})).sort((a,b)=>b.rev-a.rev);
-  const prof=state.role==='founder'||state.role==='finance';
+  const m=M(),p=M(state.range,state.chan,true);const chans=state.chan==='all'?['shopify','amazon','mkt']:[state.chan];
+  const names={shopify:'Shopify',amazon:'Amazon',mkt:'Marketplaces'};
+  const rows=skuRows().sort((a,b)=>b.rev-a.rev);
   $('#view').innerHTML=`
   <div class="grid k4">
-   ${kpi({l:'Net sales',v:tot,prev:tot*.91,t:tot*.96,f:INRk})}
-   ${kpi({l:'Prepaid share',v:61,prev:57,t:60,f:n=>pct(n,0)})}
-   ${kpi({l:'Repeat customers',v:23.4,prev:21.9,t:25,f:n=>pct(n)})}
-   ${kpi({l:'Orders with discount',v:38,prev:41,t:35,lower:true,f:n=>pct(n,0)})}
+   ${kpi({l:'Net sales',v:m.net,prev:p.net,t:T.netDay*m.d*SH[state.chan],f:INRk})}
+   ${kpi({l:'Prepaid share',v:61,prev:57,t:T.prepaid,f:n=>pct(n,0)})}
+   ${kpi({l:'Repeat customers',v:23.4,prev:21.9,t:T.repeat,f:n=>pct(n)})}
+   ${kpi({l:'Orders with a discount',v:38,prev:41,t:T.discount,lower:true,f:n=>pct(n,0)})}
   </div>
   <div class="grid k2" style="margin-top:16px">
-   <div class="card"><h3>Channel comparison</h3><div class="sub">Net sales by channel${state.cmp?', this vs previous period':''}</div><div class="chart" id="cc"></div>
-    <div class="legend"><span><i style="background:var(--s1)"></i>This period</span>${state.cmp?'<span><i style="background:#b9cfe9"></i>Previous period</span>':''}</div></div>
-   <div class="card"><h3>Sales by state</h3><div class="sub">Top 6 states · click a bar for details in the real app</div>
-    ${barList([['Gujarat',.22],['Maharashtra',.19],['Karnataka',.12],['Delhi NCR',.11],['Uttar Pradesh',.08],['Tamil Nadu',.07]].map(s=>({l:s[0],v:tot*s[1]})),INRk,()=>'var(--s1)')}
-    <div style="margin-top:14px"><div class="muted" style="font-size:12px">Prepaid vs COD</div>
+   <div class="card"><h3>Channel comparison</h3><div class="sub">Net sales by channel · same numbers as the Founder overview</div><div class="chart" id="cc"></div>
+    <div class="legend"><span><i style="background:var(--s1)"></i>This period</span>${state.cmp?'<span><i style="background:var(--s1-soft)"></i>Previous period</span>':''}</div></div>
+   <div class="card"><h3>Sales by state</h3><div class="sub">Top 6 states, net sales</div>
+    ${barList([['Gujarat',.22],['Maharashtra',.19],['Karnataka',.12],['Delhi NCR',.11],['Uttar Pradesh',.08],['Tamil Nadu',.07]].map(s=>({l:s[0],v:m.net*s[1]})),INRk,()=>'var(--s1)')}
+    <div style="margin-top:14px"><div class="muted" style="font-size:12px">Prepaid vs COD (orders)</div>
     <div class="split"><div style="width:61%;background:var(--s1)"></div><div style="width:39%;background:var(--s2)"></div></div>
-    <div class="legend" style="margin-top:0"><span><i style="background:var(--s1)"></i>Prepaid 61%</span><span><i style="background:var(--s2)"></i>COD 39%</span></div></div></div>
+    <div class="legend" style="margin-top:0"><span><i style="background:var(--s1)"></i>Prepaid 61% · ${NUM(m.orders*.61)} orders</span><span><i style="background:var(--s2)"></i>COD 39% · ${NUM(m.orders*.39)} orders</span></div></div></div>
   </div>
-  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Best and worst sellers</h3><div class="sub">Click any SKU to drill down across channels</div></div><button class="btn sm" id="exs">⇩ Export CSV</button></div>
-   <div class="tw"><table><thead><tr><th>Design / SKU</th><th>Category</th><th class="n">Units</th><th class="n">Net sales</th>${prof?'<th class="n">Margin</th>':''}<th class="n">Return rate</th><th>Trend</th></tr></thead><tbody>
-   ${skuRows.map((s,i)=>`<tr class="click" data-i="${SKUS.indexOf(SKUS.find(x=>x.id===s.id))}"><td><div class="sku"><span class="sw" style="background:${s.col}22">${s.emo}</span><div><b>${s.name}</b><div class="muted" style="font-size:11.5px">${s.id}</div></div></div></td><td>${s.cat}</td><td class="n">${s.units.toLocaleString('en-IN')}</td><td class="n">${INR(s.rev)}</td>${prof?`<td class="n">${pct((1-s.cost/s.price)*100-14,0)}</td>`:''}<td class="n"><span class="st ${s.ret>6?'r':s.ret>4?'a':'g'}">${pct(s.ret)}</span></td><td>${i<3?'<span class="st g">Best seller</span>':i>6?'<span class="st r">Slow · review</span>':''}</td></tr>`).join('')}
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Best and worst sellers</h3><div class="sub">Click a product to drill down across channels · rows add up to net sales</div></div><button class="btn sm" id="exs">⇩ Export CSV</button></div>
+   <div class="tw"><table><thead><tr><th>Product</th><th>Collection</th><th class="n">Units</th><th class="n">Net sales</th>${canSeeProfit()?'<th class="n">Margin</th>':''}<th class="n">Return rate</th><th></th></tr></thead><tbody>
+   ${rows.map((s,i)=>`<tr class="click" data-id="${s.id}"><td><div class="sku">${PI(s)}<div><b>${s.name}</b><div class="muted" style="font-size:11.5px">${s.id} · ${INR(s.price)}</div></div></div></td><td>${s.cat}</td><td class="n">${NUM(s.units)}</td><td class="n">${INR(s.rev)}</td>${canSeeProfit()?`<td class="n">${pct((s.price*.68-s.cost)/(s.price*.86)*100,0)}</td>`:''}<td class="n"><span class="st ${s.ret>6?'r':s.ret>T.returns?'a':'g'}">${pct(s.ret)}</span></td><td>${i<3?'<span class="st g">Best seller</span>':i>7?'<span class="st r">Slow · review</span>':''}</td></tr>`).join('')}
+   <tr><td><b>Total</b></td><td></td><td class="n"><b>${NUM(rows.reduce((a,b)=>a+b.units,0))}</b></td><td class="n"><b>${INR(m.net)}</b></td>${canSeeProfit()?'<td></td>':''}<td></td><td></td></tr>
    </tbody></table></div></div>`;
-  colBars($('#cc'),chans.map(c=>c.n),[{n:'This period',c:'var(--s1)',data:chans.map(c=>state.chan==='all'?tot*c.s:tot)},...(state.cmp?[{n:'Previous period',c:'#b9cfe9',data:chans.map(c=>(state.chan==='all'?tot*c.s:tot)*.9)}]:[])],(v,ax)=>ax?AX(v):INR(v));
-  document.querySelectorAll('tr[data-i]').forEach(r=>r.onclick=()=>skuDrawer(SKUS[r.dataset.i]));
-  $('#exs').onclick=()=>exportCSV('sku-sales',['SKU','Design','Units','Net sales','Return rate'],skuRows.map(s=>[s.id,s.name,s.units,Math.round(s.rev),s.ret]));
+  colBars($('#cc'),chans.map(c=>names[c]),[{n:'This period',c:'var(--s1)',data:chans.map(c=>M(state.range,c).net)},...(state.cmp?[{n:'Previous period',c:'var(--s1-soft)',data:chans.map(c=>M(state.range,c,true).net)}]:[])],INR);
+  document.querySelectorAll('tr[data-id]').forEach(r=>r.onclick=()=>skuDrawer(r.dataset.id));
+  $('#exs').onclick=()=>exportCSV('product-sales',['SKU','Product','Units','Net sales','Return rate %'],rows.map(s=>[s.id,s.name,s.units,Math.round(s.rev),s.ret]));
 };
-function skuDrawer(s){const f=Math.max(F(),1);const prof=state.role==='founder'||state.role==='finance';
-  openDrawer(`<div class="sku" style="margin:6px 0 16px"><span class="sw" style="width:52px;height:52px;font-size:26px;background:${s.col}22">${s.emo}</span><div><h2 style="font-size:22px">${s.name}</h2><div class="muted">${s.id} · ${s.cat} · ${INR(s.price)}</div></div></div>
-  <div class="grid k2" style="gap:10px">${[['Units sold',Math.round(s.sold*f)],['In stock',s.stock],['Days of cover',s.stock?Math.round(s.stock/(s.sold/7)):0],['Return rate',pct(s.ret)]].map(k=>`<div class="card kpi"><div class="lbl">${k[0]}</div><div class="val" style="font-size:22px">${k[1]}</div></div>`).join('')}</div>
-  <h3 style="margin:18px 0 8px;font-size:15px">Same SKU on every channel</h3><div class="sub muted" style="font-size:12.5px;margin-bottom:8px">One SKU master maps each channel's code to one internal code</div>
+function skuDrawer(id){const s=PRODUCTS.find(p=>p.id===id);
+  const ch=['shopify','amazon','mkt'].map(c=>skuRows(state.range,c).find(x=>x.id===id).units);
+  openDrawer(`<div class="sku" style="margin:6px 0 16px"><img class="pimg" style="width:72px;height:72px" src="${s.img}" alt=""><div><h2 style="font-size:20px">${s.name}</h2><div class="muted">${s.id} · ${s.cat} · ${INR(s.price)}</div></div></div>
+  <div class="grid k2" style="gap:10px">${[['Units sold',NUM(ch.reduce((a,b)=>a+b,0))],['In stock',NUM(s.stock)],['Days of cover',s.stock?Math.round(s.stock/perDay(s)):0],['Return rate',pct(s.ret)]].map(k=>`<div class="card kpi"><div class="lbl">${k[0]}</div><div class="val" style="font-size:22px">${k[1]}</div></div>`).join('')}</div>
+  <h3 style="margin:18px 0 4px;font-size:15px">Same product on every channel</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">The SKU master maps each channel's code to one internal code</div>
   <table><thead><tr><th>Channel</th><th>Channel SKU</th><th class="n">Units</th></tr></thead><tbody>
-  <tr><td>Shopify</td><td>${s.id}</td><td class="n">${Math.round(s.sold*f*.58)}</td></tr>
-  <tr><td>Amazon</td><td>B0${s.id.slice(3,6)}X${s.id.slice(-2)}9K</td><td class="n">${Math.round(s.sold*f*.29)}</td></tr>
-  <tr><td>Myntra</td><td>MYN-${s.id.slice(3)}</td><td class="n">${Math.round(s.sold*f*.13)}</td></tr></tbody></table>
-  ${prof?`<h3 style="margin:18px 0 8px;font-size:15px">Margin per unit</h3><table><tbody>
-   <tr><td>Selling price</td><td class="n">${INR(s.price)}</td></tr><tr><td>Product cost</td><td class="n">− ${INR(s.cost)}</td></tr><tr><td>Marketplace & payment fees</td><td class="n">− ${INR(s.price*.09)}</td></tr><tr><td>Shipping (avg)</td><td class="n">− ${INR(42)}</td></tr><tr><td><b>Margin before ads</b></td><td class="n"><b>${INR(s.price*.91-s.cost-42)}</b></td></tr></tbody></table>`:''}
-  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" onclick="toast('Purchase order drafted for ${s.name}')">Create purchase order</button><button class="btn" onclick="go('inv');closeDrawer()">Open in Inventory</button></div>`)}
+  <tr><td>Shopify</td><td>${s.id}</td><td class="n">${NUM(ch[0])}</td></tr>
+  <tr><td>Amazon</td><td>B0C${s.id.slice(3)}KX9</td><td class="n">${NUM(ch[1])}</td></tr>
+  <tr><td>Myntra / AJIO</td><td>MYN-${s.id.slice(3)}</td><td class="n">${NUM(ch[2])}</td></tr></tbody></table>
+  ${canSeeProfit()?`<h3 style="margin:18px 0 8px;font-size:15px">Margin per unit</h3><table><tbody>
+   <tr><td>Selling price</td><td class="n">${INR(s.price)}</td></tr><tr><td>Discounts & returns (avg)</td><td class="n">${INR(-s.price*.14)}</td></tr><tr><td>Product cost</td><td class="n">${INR(-s.cost)}</td></tr><tr><td>Fees & shipping (avg)</td><td class="n">${INR(-s.price*.18)}</td></tr><tr><td><b>Margin before ads</b></td><td class="n"><b>${INR(s.price*.68-s.cost)}</b></td></tr></tbody></table>`:''}
+  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" onclick="toast('Purchase order drafted')">Create purchase order</button><button class="btn" onclick="closeDrawer();go('inv')">Open in Inventory</button></div>`)}
 
 VIEWS.ops=()=>{
-  const f=Math.max(F(),1);
-  const stuck=[['#SC10482','Kite Festival ×2','Delhivery','NDR · customer not reachable',4,'Ravi','Open'],['#SC10477','Mango Pop ×3','Blue Dart','Pickup pending',3,'Ravi','In progress'],['#SC10469','Monsoon Stripe ×1','Xpressbees','RTO initiated',5,'Sneha','Open'],['#SC10455','Chai Break ×4','Delhivery','Address incomplete',3,'Sneha','Waiting on customer'],['#SC10448','Desi Dino ×2','Ekart','In transit 6 days',6,'Ravi','Open'],['#SC10431','Mehndi Swirl ×1','Blue Dart','Damaged in transit',4,'Sneha','Escalated'],['#SC10427','Rangoli Burst ×2','Xpressbees','NDR · wrong pincode',3,'Ravi','Open']];
+  const m=M();
+  const stuck=[['#SC10482','Fuzzy Wuzzy - Blush Pink ×2','Delhivery','NDR · customer not reachable',4,'Ravi','Open'],['#SC10477','VIBRANT - White ×3','Blue Dart','Pickup pending',3,'Ravi','In progress'],['#SC10469','Heartline Furry - Red ×1','Xpressbees','RTO initiated',5,'Sneha','Open'],['#SC10455','December Stories - House ×2','Delhivery','Address incomplete',3,'Sneha','Waiting on customer'],['#SC10448','Playdate Edition - Car ×1','Ekart','In transit 6 days',6,'Ravi','Open'],['#SC10431','Socks Affair Ankle ×2','Blue Dart','Damaged in transit',4,'Sneha','Escalated'],['#SC10427','Folk Edition ×1','Xpressbees','NDR · wrong pincode',3,'Ravi','Open']];
   $('#view').innerHTML=`
   <div class="grid k4">
-   ${kpi({l:'Orders pending dispatch',v:Math.round(31*Math.min(f,3)/3+8),t:20,lower:true,f:n=>Math.round(n)})}
-   ${kpi({l:'Avg dispatch time',v:19.5,prev:22,t:24,lower:true,f:n=>n.toFixed(1)+' h'})}
-   ${kpi({l:'Avg delivery time',v:4.3,prev:4.1,t:4,lower:true,f:n=>n.toFixed(1)+' days'})}
-   ${kpi({l:'RTO rate',v:11.8,prev:9.6,t:8,lower:true,f:n=>pct(n)})}
+   ${kpi({l:'Orders pending dispatch',v:26,prev:31,t:T.pending,lower:true,f:NUM})}
+   ${kpi({l:'Avg dispatch time',v:19.5,prev:22,t:T.dispatch,lower:true,f:n=>n.toFixed(1)+' h'})}
+   ${kpi({l:'Avg delivery time',v:4.3,prev:4.1,t:T.delivery,lower:true,f:n=>n.toFixed(1)+' days'})}
+   ${kpi({l:'RTO rate',v:11.8,prev:9.6,t:T.rto,lower:true,f:n=>pct(n)})}
   </div>
-  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Stuck-order queue <span class="st r">${stuck.length} orders</span></h3><div class="sub">Older than 3 days or flagged by Shiprocket (NDR, RTO, damage). Change owner and status right here.</div></div><button class="btn sm" id="exo">⇩ Export CSV</button></div>
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Stuck-order queue <span class="st r">${stuck.length} orders</span></h3><div class="sub">Older than 3 days or flagged by Shiprocket (NDR, RTO, damage) · change owner and status right here</div></div><button class="btn sm" id="exo">⇩ Export CSV</button></div>
    <div class="tw"><table><thead><tr><th>Order</th><th>Items</th><th>Courier</th><th>Issue</th><th class="n">Days</th><th>Owner</th><th>Status</th></tr></thead><tbody>
    ${stuck.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td class="n"><span class="st ${o[4]>=5?'r':'a'}">${o[4]} d</span></td>
     <td><select class="ctl" style="padding:4px 6px" onchange="toast('Owner updated for ${o[0]}')">${['Ravi','Sneha','Amit'].map(x=>`<option ${x===o[5]?'selected':''}>${x}</option>`).join('')}</select></td>
-    <td><select class="ctl" style="padding:4px 6px" onchange="toast('Status saved · logged in activity log')">${['Open','In progress','Waiting on customer','Escalated','Resolved'].map(x=>`<option ${x===o[6]?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}
+    <td><select class="ctl" style="padding:4px 6px" onchange="toast('Status saved · added to activity log')">${['Open','In progress','Waiting on customer','Escalated','Resolved'].map(x=>`<option ${x===o[6]?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}
    </tbody></table></div></div>
   <div class="grid k2" style="margin-top:16px">
-   <div class="card"><h3>Courier performance</h3><div class="sub">Last 30 days · from Shiprocket</div><div class="tw"><table><thead><tr><th>Courier</th><th class="n">Shipments</th><th class="n">On-time</th><th class="n">RTO</th><th class="n">Cost / order</th></tr></thead><tbody>
-    ${[['Delhivery',612,91.2,9.1,58],['Blue Dart',288,95.4,6.3,74],['Xpressbees',341,88.7,14.2,52],['Ekart',190,86.1,12.8,49]].map(c=>`<tr><td><b>${c[0]}</b></td><td class="n">${c[1]}</td><td class="n">${pct(c[2])}</td><td class="n"><span class="st ${c[3]>12?'r':c[3]>8?'a':'g'}">${pct(c[3])}</span></td><td class="n">${INR(c[4])}</td></tr>`).join('')}</tbody></table></div></div>
-   <div class="card"><h3>NDR and RTO by state</h3><div class="sub">Where deliveries fail most</div>
-    ${barList([['Bihar',16.4],['Uttar Pradesh',13.9],['Rajasthan',11.2],['West Bengal',9.8],['Maharashtra',6.1],['Gujarat',4.7]].map(s=>({l:s[0],v:s[1]})),v=>pct(v),r=>r.v>12?'var(--bad)':r.v>8?'var(--warn)':'var(--good)')}
-    <div class="legend"><span>Bars use status colours vs the 8% RTO target:</span><span><i style="background:var(--good)"></i>On target</span><span><i style="background:var(--warn)"></i>Watch</span><span><i style="background:var(--bad)"></i>Off target</span></div></div>
+   <div class="card"><h3>Courier performance</h3><div class="sub">From Shiprocket · ${NUM(m.orders)} shipments in this period</div><div class="tw"><table><thead><tr><th>Courier</th><th class="n">Shipments</th><th class="n">On-time</th><th class="n">RTO</th><th class="n">Cost / order</th></tr></thead><tbody>
+    ${[['Delhivery',.43,91.2,9.1,58],['Blue Dart',.20,95.4,6.3,74],['Xpressbees',.24,88.7,14.2,52],['Ekart',.13,86.1,12.8,49]].map(c=>`<tr><td><b>${c[0]}</b></td><td class="n">${NUM(m.orders*c[1])}</td><td class="n">${pct(c[2])}</td><td class="n"><span class="st ${status(c[3],T.rto,true)}">${pct(c[3])}</span></td><td class="n">${INR(c[4])}</td></tr>`).join('')}</tbody></table></div></div>
+   <div class="card"><h3>RTO by state</h3><div class="sub">Where deliveries fail most · target ${T.rto}%</div>
+    ${barList([['Bihar',16.4],['Uttar Pradesh',13.9],['Rajasthan',11.2],['West Bengal',8.6],['Maharashtra',6.1],['Gujarat',4.7]].map(s=>({l:s[0],v:s[1]})),v=>pct(v),r=>({g:'var(--good)',a:'var(--warn)',r:'var(--bad)'})[status(r.v,T.rto,true)])}
+    <div class="legend"><span><i style="background:var(--good)"></i>On target</span><span><i style="background:var(--warn)"></i>Watch</span><span><i style="background:var(--bad)"></i>Off target</span></div></div>
   </div>`;
   $('#exo').onclick=()=>exportCSV('stuck-orders',['Order','Items','Courier','Issue','Days','Owner','Status'],stuck);
 };
 
 VIEWS.inv=()=>{
-  const rows=SKUS.map(s=>{const per=s.sold/7,cover=per?s.stock/per:999;return {...s,per,cover,st:s.stock===0?'r':cover<10?'a':s.sold<5?'d':'g'}});
+  const rows=PRODUCTS.map(s=>{const per=perDay(s),cover=s.stock/per;return {...s,per,cover,st:s.stock===0?'r':cover<T.cover?'a':s.w<.05?'d':'g'}});
+  const val=rows.reduce((a,p)=>a+p.stock*p.cost,0)+1611000;
   $('#view').innerHTML=`
   <div class="grid k4">
-   ${kpi({l:'Stock value (at cost)',v:1842300,prev:1790000,f:INRk})}
-   ${kpi({l:'Low stock SKUs',v:2,t:0,lower:true,f:n=>n})}
-   ${kpi({l:'Out of stock SKUs',v:1,t:0,lower:true,f:n=>n})}
-   ${kpi({l:'Dead stock (60+ days)',v:96200,prev:88000,t:60000,lower:true,f:INRk})}
+   ${kpi({l:'Stock value (at cost)',v:val,prev:val*.97,f:INRk})}
+   ${kpi({l:'Low stock products',v:rows.filter(r=>r.st==='a').length,f:NUM})}
+   ${kpi({l:'Out of stock products',v:rows.filter(r=>r.st==='r').length,f:NUM})}
+   ${kpi({l:'Slow / ageing stock value',v:rows.filter(r=>r.st==='d').reduce((a,p)=>a+p.stock*p.cost,0),f:INRk})}
   </div>
-  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Reorder suggestions</h3><div class="sub">Based on the last 7 days' sales, a 21-day target cover and supplier lead time</div></div></div>
-   <div class="tw"><table><thead><tr><th>SKU</th><th>Location</th><th class="n">In stock</th><th class="n">Sells / day</th><th class="n">Days of cover</th><th>Status</th><th class="n">Suggested order</th><th></th></tr></thead><tbody>
-   ${rows.map(s=>`<tr><td><div class="sku"><span class="sw" style="background:${s.col}22">${s.emo}</span><div><b>${s.name}</b><div class="muted" style="font-size:11.5px">${s.id}</div></div></div></td><td>${s.loc}</td><td class="n">${s.stock}</td><td class="n">${s.per.toFixed(1)}</td><td class="n">${s.cover>200?'200+':Math.round(s.cover)}</td>
-    <td>${s.st==='r'?'<span class="st r">✕ Out of stock</span>':s.st==='a'?'<span class="st a">! Low stock</span>':s.st==='d'?'<span class="st r">✕ Dead / ageing</span>':'<span class="st g">✓ Healthy</span>'}</td>
-    <td class="n">${s.st==='r'||s.st==='a'?Math.max(0,Math.round(s.per*21-s.stock+30)):'—'}</td>
-    <td>${s.st==='r'||s.st==='a'?`<button class="btn sm pri" onclick="this.outerHTML='<span class=&quot;st g&quot;>PO drafted</span>';toast('Purchase order drafted for ${s.name}')">Create PO</button>`:s.st==='d'?`<button class="btn sm" onclick="toast('Clearance suggestion sent to Marketing')">Suggest discount</button>`:''}</td></tr>`).join('')}
+  <div class="card" style="margin-top:16px"><h3>Reorder suggestions</h3><div class="sub">Based on average daily sales, a ${T.cover}-day minimum cover and a 21-day restock target</div>
+   <div class="tw"><table><thead><tr><th>Product</th><th>Location</th><th class="n">In stock</th><th class="n">Sells / day</th><th class="n">Days of cover</th><th>Status</th><th class="n">Suggested order</th><th></th></tr></thead><tbody>
+   ${rows.map(s=>`<tr><td><div class="sku">${PI(s)}<div><b>${s.name}</b><div class="muted" style="font-size:11.5px">${s.id}</div></div></div></td><td>${s.loc}</td><td class="n">${NUM(s.stock)}</td><td class="n">${s.per.toFixed(1)}</td><td class="n">${s.cover>99?'99+':s.cover.toFixed(0)}</td>
+    <td>${s.st==='r'?'<span class="st r">✕ Out of stock</span>':s.st==='a'?'<span class="st a">! Low stock</span>':s.st==='d'?'<span class="st r">✕ Slow / ageing</span>':'<span class="st g">✓ Healthy</span>'}</td>
+    <td class="n">${s.st==='r'||s.st==='a'?NUM(s.per*21-s.stock):'—'}</td>
+    <td>${s.st==='r'||s.st==='a'?`<button class="btn sm pri" onclick="this.outerHTML='<span class=&quot;st g&quot;>PO drafted</span>';toast('Purchase order drafted')">Create PO</button>`:s.st==='d'?`<button class="btn sm" onclick="toast('Clearance idea sent to Marketing')">Suggest offer</button>`:''}</td></tr>`).join('')}
    </tbody></table></div></div>
   <div class="grid k2" style="margin-top:16px">
-   <div class="card"><h3>Sell-through by category</h3><div class="sub">Share of stock sold in the last 30 days</div>
-    ${barList([['Crew',41],['Ankle',36],['No-show',29],['Kids',12]].map(s=>({l:s[0],v:s[1]})),v=>v+'%')}</div>
+   <div class="card"><h3>Sell-through by collection</h3><div class="sub">Share of stock sold in the last 30 days</div>
+    ${barList([['Winter',58],['Fuzzy',49],['Furry',41],['Ankle',36],['Crew',27],['Kids',12]].map(s=>({l:s[0],v:s[1]})),v=>v+'%')}</div>
    <div class="card"><h3>Stock adjustment log</h3><div class="sub">Every change is logged with who and why</div><table><tbody>
-    ${[['Today 10:14','Amit','+300 Chai Break','Production batch #P-118 received'],['Yesterday 17:40','Amit','−6 Monsoon Stripe','Damaged in warehouse'],['28 Nov 12:02','Sneha','−12 Mango Pop','Moved to Amazon FBA']].map(l=>`<tr><td class="muted" style="white-space:nowrap">${l[0]}</td><td>${l[1]}</td><td><b>${l[2]}</b><div class="muted" style="font-size:12px">${l[3]}</div></td></tr>`).join('')}</tbody></table></div>
+    ${[['Today 10:14','Amit','+300 VIBRANT - White','Production batch #P-118 received'],['Yesterday 17:40','Amit','−6 December Stories - House','Damaged in warehouse'],['28 Nov 12:02','Sneha','−40 Mild Furry Ankle','Moved to Amazon FBA']].map(l=>`<tr><td class="muted" style="white-space:nowrap">${l[0]}</td><td>${l[1]}</td><td><b>${l[2]}</b><div class="muted" style="font-size:12px">${l[3]}</div></td></tr>`).join('')}</tbody></table></div>
   </div>`;
 };
 
 VIEWS.ads=()=>{
-  const f=Math.max(F(),1);
-  const camps=[{n:'Diwali Gifting Combos',sp:48200,rev:101200,ctr:1.1,cpc:14.2,sets:[['Gifting · Women 25-40',22100,51200],['Lookalike 2% buyers',26100,50000]]},{n:'Kite Festival Launch',sp:31500,rev:189000,ctr:2.4,cpc:7.9,sets:[['Interest · Festivals',14800,91000],['Retargeting 30 d',16700,98000]]},{n:'Always-on Retargeting',sp:18400,rev:132500,ctr:3.1,cpc:5.4,sets:[['Cart abandoners 7 d',9900,86000],['Viewed product 14 d',8500,46500]]},{n:'Kids Range Awareness',sp:12900,rev:28400,ctr:0.9,cpc:16.8,sets:[['Parents 28-45',12900,28400]]}];
-  const sp=camps.reduce((a,c)=>a+c.sp,0)*f/7,rev=camps.reduce((a,c)=>a+c.rev,0)*f/7;
-  $('#view').innerHTML=`
+  const mt=meta(),pv=meta(state.range,true);
+  $('#view').innerHTML=`${state.chan!=='all'?'<div class="card" style="margin-bottom:16px;background:var(--accent-soft);border-color:#f5d39b">Meta Ads are not split by sales channel, so this page always shows the whole ad account.</div>':''}
   <div class="grid k4">
-   ${kpi({l:'Ad spend',v:sp,prev:sp*.93,t:sp*.95,lower:true,f:INRk})}
-   ${kpi({l:'Purchases from ads',v:rev/402,prev:rev/402*.9,f:n=>Math.round(n).toLocaleString('en-IN')})}
-   ${kpi({l:'Cost per purchase',v:sp/(rev/402),prev:sp/(rev/402)*1.06,t:80,lower:true,f:INR})}
-   ${kpi({l:'ROAS',v:rev/sp,prev:rev/sp*1.07,t:5.5,f:n=>n.toFixed(2)+'×'})}
+   ${kpi({l:'Ad spend',v:mt.sp,prev:pv.sp,t:T.adDay*M(state.range,'all').d,lower:true,f:INRk})}
+   ${kpi({l:'Purchases from ads',v:mt.purch,prev:pv.purch,f:NUM})}
+   ${kpi({l:'Cost per purchase',v:mt.cpp,prev:pv.cpp,t:T.cpp,lower:true,f:INR})}
+   ${kpi({l:'Meta-attributed ROAS',v:mt.roas,prev:pv.roas,t:T.metaRoas,f:n=>n.toFixed(2)+'×'})}
   </div>
-  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Campaigns</h3><div class="sub">Click a campaign to see its ad sets · from the Meta Marketing API (ads_read)</div></div><span class="chip">Synced 18 min ago</span></div>
-   <div class="tw"><table><thead><tr><th>Campaign</th><th class="n">Spend</th><th class="n">Revenue</th><th class="n">ROAS</th><th class="n">CTR</th><th class="n">CPC</th><th>vs 4× target</th></tr></thead><tbody id="ctb">
-   ${camps.map((c,i)=>{const r=c.rev/c.sp;return `<tr class="click" data-i="${i}"><td><b>▸ ${c.n}</b></td><td class="n">${INR(c.sp*f/7)}</td><td class="n">${INR(c.rev*f/7)}</td><td class="n"><b>${r.toFixed(2)}×</b></td><td class="n">${pct(c.ctr)}</td><td class="n">${INR(c.cpc)}</td><td><span class="st ${status(r,4)}">${r>=4?'✓ Profitable':r>=3.6?'! Close':'✕ Losing money'}</span></td></tr>`+c.sets.map(s=>`<tr class="sub-${i}" style="display:none;background:var(--surface-2)"><td style="padding-left:28px">${s[0]}</td><td class="n">${INR(s[1]*f/7)}</td><td class="n">${INR(s[2]*f/7)}</td><td class="n">${(s[2]/s[1]).toFixed(2)}×</td><td></td><td></td><td></td></tr>`).join('')}).join('')}
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Campaigns</h3><div class="sub">Click a campaign to see its ad sets · Meta Marketing API (ads_read) · total spend matches the Founder overview</div></div><span class="chip">Synced 18 min ago</span></div>
+   <div class="tw"><table><thead><tr><th>Campaign</th><th class="n">Spend</th><th class="n">Revenue</th><th class="n">ROAS</th><th class="n">CTR</th><th class="n">CPC</th><th>vs ${T.metaRoas}× target</th></tr></thead><tbody id="ctb">
+   ${mt.camps.map((c,i)=>`<tr class="click" data-i="${i}"><td><b>▸ ${c.n}</b></td><td class="n">${INR(c.sp)}</td><td class="n">${INR(c.rev)}</td><td class="n"><b>${c.roas.toFixed(2)}×</b></td><td class="n">${pct(c.ctr)}</td><td class="n">${INR(c.cpc)}</td><td><span class="st ${status(c.roas,T.metaRoas)}">${c.roas>=T.metaRoas?'✓ Profitable':c.roas>=T.metaRoas*.9?'! Close':'✕ Losing money'}</span></td></tr>`+c.sets.map(s=>`<tr class="sub-${i}" style="display:none;background:var(--surface-2)"><td style="padding-left:28px">${s[0]}</td><td class="n">${INR(c.sp*s[1])}</td><td class="n">${INR(c.sp*s[1]*s[2])}</td><td class="n">${s[2].toFixed(2)}×</td><td></td><td></td><td></td></tr>`).join('')).join('')}
+   <tr><td><b>Total</b></td><td class="n"><b>${INR(mt.sp)}</b></td><td class="n"><b>${INR(mt.rev)}</b></td><td class="n"><b>${mt.roas.toFixed(2)}×</b></td><td></td><td></td><td></td></tr>
    </tbody></table></div></div>
   <div class="grid k2" style="margin-top:16px">
    <div class="card"><h3>Top creatives</h3><div class="sub">Ranked by purchases</div>
-    ${[['🪁','Kite reel · 15s','ROAS 6.8×','g'],['🥭','Mango Pop carousel','ROAS 5.9×','g'],['🎁','Diwali combo static','ROAS 1.9×','r']].map(c=>`<div class="sku" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="sw" style="width:44px;height:44px;font-size:22px;background:var(--surface-2)">${c[0]}</span><div style="flex:1"><b>${c[1]}</b></div><span class="st ${c[3]}">${c[2]}</span></div>`).join('')}</div>
+    ${[[PRODUCTS[3],'Reel · December Stories unboxing',6.8],[PRODUCTS[1],'Carousel · Fuzzy Wuzzy colours',5.9],[PRODUCTS[9],'Static · Playdate gift combo',1.9]].map(c=>`<div class="sku" style="padding:8px 0;border-bottom:1px solid var(--line)">${PI(c[0])}<div style="flex:1"><b>${c[1]}</b></div><span class="st ${status(c[2],T.metaRoas)}">ROAS ${c[2]}×</span></div>`).join('')}</div>
    <div class="card"><h3>Spend vs revenue by campaign</h3><div class="sub">Same scale, side by side</div><div class="chart" id="ac"></div>
     <div class="legend"><span><i style="background:var(--s2)"></i>Spend</span><span><i style="background:var(--s1)"></i>Revenue</span></div></div>
   </div>`;
-  document.querySelectorAll('#ctb tr[data-i]').forEach(r=>r.onclick=()=>{const o=document.querySelectorAll('.sub-'+r.dataset.i);const show=o[0].style.display==='none';o.forEach(x=>x.style.display=show?'':'none');r.querySelector('b').textContent=(show?'▾ ':'▸ ')+camps[r.dataset.i].n});
-  colBars($('#ac'),camps.map(c=>c.n.split(' ')[0]),[{n:'Spend',c:'var(--s2)',data:camps.map(c=>c.sp*f/7)},{n:'Revenue',c:'var(--s1)',data:camps.map(c=>c.rev*f/7)}],(v,ax)=>ax?AX(v):INR(v));
+  document.querySelectorAll('#ctb tr[data-i]').forEach(r=>r.onclick=()=>{const o=document.querySelectorAll('.sub-'+r.dataset.i);const show=o[0].style.display==='none';o.forEach(x=>x.style.display=show?'':'none');r.querySelector('b').textContent=(show?'▾ ':'▸ ')+mt.camps[r.dataset.i].n});
+  colBars($('#ac'),mt.camps.map(c=>c.n.split(' ')[0]),[{n:'Spend',c:'var(--s2)',data:mt.camps.map(c=>c.sp)},{n:'Revenue',c:'var(--s1)',data:mt.camps.map(c=>c.rev)}],INR);
 };
 
 VIEWS.social=()=>{
   const plats=[['Instagram','48.2K','+1.9K','4.6%','312K'],['Facebook','21.7K','+240','1.8%','96K'],['LinkedIn','3.1K','+86','3.2%','14K']];
-  const posts={Mon:[['Reel: Kite drop','pub']],Tue:[['Carousel: Gift guide','pub'],['Story poll','pub']],Wed:[['Reel: Behind the knit','miss']],Thu:[['Static: Mango Pop','pub']],Fri:[['Reel: Desi Dino kids','plan']],Sat:[['UGC repost','plan'],['Story: sale reminder','plan']],Sun:[['LinkedIn: founder note','plan']]};
+  const posts={Mon:[['Reel: December Stories drop','pub']],Tue:[['Carousel: Gift guide','pub'],['Story poll: pick a colour','pub']],Wed:[['Reel: How we knit','miss']],Thu:[['Static: Fuzzy Wuzzy','pub']],Fri:[['Reel: Playdate for kids','plan']],Sat:[['UGC repost','plan'],['Story: sale reminder','plan']],Sun:[['LinkedIn: founder note','plan']]};
   $('#view').innerHTML=`
   <div class="grid k3">${plats.map(p=>`<div class="card kpi"><div class="lbl"><b style="color:var(--ink)">${p[0]}</b><span class="st g">${p[2]} followers</span></div><div class="val">${p[1]}</div><div class="row"><span>Engagement ${p[3]}</span><span class="muted">Reach ${p[4]}</span></div></div>`).join('')}</div>
-  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Content calendar · this week</h3><div class="sub">Planned vs published · 5 of 6 planned posts went out on time</div></div><div class="legend" style="margin:0"><span><i style="background:var(--good)"></i>Published</span><span><i style="background:var(--line-2)"></i>Planned</span><span><i style="background:var(--bad)"></i>Missed</span></div></div>
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Content calendar · this week</h3><div class="sub">Planned vs published · 4 of 5 posts due so far went out on time</div></div><div class="legend" style="margin:0"><span><i style="background:var(--good)"></i>Published</span><span><i style="background:var(--line-2)"></i>Planned</span><span><i style="background:var(--bad)"></i>Missed</span></div></div>
    <div class="cal">${Object.entries(posts).map(([d,ps])=>`<div class="day"><div class="dn">${d}</div>${ps.map(p=>`<div class="post ${p[1]}">${p[0]}</div>`).join('')}</div>`).join('')}</div></div>
-  <div class="card" style="margin-top:16px"><h3>Top posts</h3><div class="sub">Linked to sales where a UTM link was used</div><div class="tw"><table><thead><tr><th>Post</th><th>Platform</th><th class="n">Reach</th><th class="n">Engagement</th><th class="n">Orders via link</th></tr></thead><tbody>
-   ${[['Kite Festival reel','Instagram','84,200','7.1%',46],['Gift guide carousel','Instagram','51,900','5.4%',31],['Founder story','LinkedIn','6,400','4.8%',2],['Desi Dino video','Facebook','22,300','2.2%',9]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('')}</tbody></table></div></div>`;
+  <div class="card" style="margin-top:16px"><h3>Top posts</h3><div class="sub">Linked to orders where a UTM link was used</div><div class="tw"><table><thead><tr><th>Post</th><th>Platform</th><th class="n">Reach</th><th class="n">Engagement</th><th class="n">Orders via link</th></tr></thead><tbody>
+   ${[['December Stories reel','Instagram','84,200','7.1%',46],['Gift guide carousel','Instagram','51,900','5.4%',31],['Founder story','LinkedIn','6,400','4.8%',2],['Playdate kids video','Facebook','22,300','2.2%',9]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('')}</tbody></table></div></div>`;
 };
 
 VIEWS.design=()=>{
-  const cols={Idea:[['Holi Splash','Crew','#e94e9b'],['Cricket Fever','Crew','#2f7d32']],Design:[['Lassi Swirl','Ankle','#d9c27a'],['Peacock Pride','No-show','#1d6fa3']],Sample:[['Bandhani Dots','Crew','#c2185b'],['Metro Map','Ankle','#455a64'],['Jalebi Loop','Kids','#f39c12']],Approved:[['Tiffin Box','Ankle','#7cb342']],Live:[['Kite Festival','Crew','#e8613c'],['Mango Pop','Crew','#f2b134']]};
+  const im=i=>PRODUCTS[i].img.replace('width=120','width=300');
+  const cols={Idea:[['Holi Colour Pop','Crew',null],['Monsoon Stripes','Ankle',null]],Design:[['Winter Boho - Pine Tree','Winter',null],['Folk Edition - Indigo','Crew',null]],Sample:[['Heartline Furry - Lilac','Furry',null],['Playdate - Dino','Kids',null],['Fuzzy Wuzzy - Mint','Fuzzy',null]],Approved:[['December Stories - Cookie','Winter',null]],Live:[['December Stories - House','Winter',im(3)],['Fuzzy Wuzzy - Blush Pink','Fuzzy',im(1)]]};
+  const rows=skuRows('30',state.chan).sort((a,b)=>b.units-a.units);
   $('#view').innerHTML=`
   <div class="grid k4">
-   ${kpi({l:'New designs this month',v:5,prev:3,t:4,f:n=>n})}
-   ${kpi({l:'Idea to launch',v:23,prev:29,t:25,lower:true,f:n=>n+' days'})}
-   ${kpi({l:'Best launch (30 d)',v:'Kite Festival',f:n=>n})}
-   ${kpi({l:'Highest return design',v:'Rangoli Burst',f:n=>n})}
+   ${kpi({l:'New designs this month',v:5,prev:3,t:T.designs,f:NUM})}
+   ${kpi({l:'Idea to launch',v:23,prev:29,t:T.launchDays,lower:true,f:n=>n+' days'})}
+   ${kpi({l:'Best seller (30 days)',v:rows[0].name.split(' - ')[0],f:n=>n})}
+   ${kpi({l:'Highest return rate',v:'Folk Edition',f:n=>n})}
   </div>
-  <div class="card" style="margin-top:16px"><h3>Design pipeline</h3><div class="sub">Drag a card to move it to the next stage. Files and comments live on each card.</div>
-   <div class="kan">${Object.entries(cols).map(([c,ts])=>`<div class="col" data-c="${c}"><h4>${c}<span>${ts.length}</span></h4>${ts.map(t=>`<div class="tk" draggable="true"><div class="art" style="background:repeating-linear-gradient(45deg,${t[2]},${t[2]} 8px,${t[2]}cc 8px,${t[2]}cc 16px)"></div><b>${t[0]}</b><small>${t[1]} · Priya</small></div>`).join('')}</div>`).join('')}</div></div>
-  <div class="card" style="margin-top:16px"><h3>Sales and returns per design</h3><div class="sub">Live designs, last 30 days</div><div class="tw"><table><thead><tr><th>Design</th><th class="n">Units sold</th><th class="n">Return rate</th><th>Launched</th></tr></thead><tbody>
-   ${SKUS.map(s=>`<tr><td><div class="sku"><span class="sw" style="background:${s.col}22">${s.emo}</span><b>${s.name}</b></div></td><td class="n">${s.sold*4}</td><td class="n"><span class="st ${s.ret>6?'r':s.ret>4?'a':'g'}">${pct(s.ret)}</span></td><td class="muted">${['Oct','Sep','Nov','Aug','Jul','Oct','Sep','Aug','Jun'][SKUS.indexOf(s)]} 2026</td></tr>`).join('')}</tbody></table></div></div>`;
+  <div class="card" style="margin-top:16px"><h3>Design pipeline</h3><div class="sub">Drag a card to move it to the next stage · files and comments live on each card · upcoming design names are examples</div>
+   <div class="kan">${Object.entries(cols).map(([c,ts])=>`<div class="col" data-c="${c}"><h4>${c}<span>${ts.length}</span></h4>${ts.map(t=>`<div class="tk" draggable="true"><div class="art" style="${t[2]?`background-image:url('${t[2]}')`:'background:repeating-linear-gradient(45deg,#f3efe6,#f3efe6 8px,#ebe5d8 8px,#ebe5d8 16px)'}"></div><b>${t[0]}</b><small>${t[1]} · Priya</small></div>`).join('')}</div>`).join('')}</div></div>
+  <div class="card" style="margin-top:16px"><h3>Sales and returns per design</h3><div class="sub">Live designs, last 30 days</div><div class="tw"><table><thead><tr><th>Design</th><th class="n">Units sold</th><th class="n">Return rate</th></tr></thead><tbody>
+   ${rows.map(s=>`<tr><td><div class="sku">${PI(s)}<b>${s.name}</b></div></td><td class="n">${NUM(s.units)}</td><td class="n"><span class="st ${s.ret>6?'r':s.ret>T.returns?'a':'g'}">${pct(s.ret)}</span></td></tr>`).join('')}</tbody></table></div></div>`;
   let drag;document.querySelectorAll('.tk').forEach(t=>t.addEventListener('dragstart',()=>{drag=t}));
   document.querySelectorAll('.col').forEach(c=>{c.addEventListener('dragover',e=>{e.preventDefault();c.classList.add('over')});c.addEventListener('dragleave',()=>c.classList.remove('over'));
    c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('over');if(drag){c.appendChild(drag);document.querySelectorAll('.col').forEach(x=>x.querySelector('h4 span').textContent=x.querySelectorAll('.tk').length);toast(drag.querySelector('b').textContent+' moved to '+c.dataset.c)}})});
 };
 
 VIEWS.fin=()=>{
-  const f=Math.max(F(),1),rev=212*418*f;
-  const pl=[['Gross revenue',rev],['Discounts & returns',-rev*.14],['Product cost',-rev*.31],['Marketplace & payment fees',-rev*.08],['Shipping',-rev*.1],['Ad spend',-rev*.19],['Other expenses',-rev*.04]];
-  const net=pl.reduce((a,b)=>a+b[1],0);
+  const m=M(),p=M(state.range,state.chan,true);
+  const pl=[['Gross revenue',m.gross],['Discounts & returns',-m.disc],['Product cost',-m.cogs],['Marketplace & payment fees',-m.fees],['Shipping',-m.ship],['Ad spend',-m.ad],['Other expenses',-m.other]];
   $('#view').innerHTML=`
   <div class="grid k4">
-   ${kpi({l:'Net profit',v:net,prev:net*.9,t:net*.95,f:INRk})}
-   ${kpi({l:'Margin per order',v:net/(212*f),prev:net/(212*f)*.93,t:60,f:INR})}
-   ${kpi({l:'COD pending',v:284000,prev:251000,t:200000,lower:true,f:INRk})}
+   ${kpi({l:'Net profit',v:m.profit,prev:p.profit,t:T.profitDay*m.d*SH[state.chan],f:INRk})}
+   ${kpi({l:'Profit per order',v:m.profit/m.orders,prev:p.profit/p.orders,f:INR})}
+   ${kpi({l:'COD pending',v:284000,prev:251000,t:T.cod,lower:true,f:INRk})}
    ${kpi({l:'Payouts pending',v:198500,prev:212000,lower:true,f:INRk})}
   </div>
   <div class="grid c21" style="margin-top:16px">
-   <div class="card"><div class="hd"><div><h3>Profit & loss</h3><div class="sub">${rangeTxt().split(' · ')[0]} · every rupee traced back to orders, fees and expenses</div></div><button class="btn sm" id="exp">⇩ Export P&L</button></div>
-    <table><tbody>${pl.map(r=>`<tr><td>${r[0]}</td><td style="width:45%"><div class="track" style="height:10px;background:var(--surface-2);border-radius:4px"><div style="height:100%;width:${Math.abs(r[1])/rev*100}%;background:${r[1]>0?'var(--s1)':'var(--s2)'};border-radius:0 4px 4px 0"></div></div></td><td class="n">${r[1]<0?'− ':''}${INR(Math.abs(r[1]))}</td></tr>`).join('')}
-    <tr><td><b>Net profit</b></td><td></td><td class="n"><b>${INR(net)}</b></td></tr></tbody></table>
+   <div class="card"><div class="hd"><div><h3>Profit & loss</h3><div class="sub">${rangeTxt().split(' · ')[0]} · same net profit as the Founder overview</div></div><button class="btn sm" id="exp">⇩ Export P&L</button></div>
+    <table><tbody>${pl.map(r=>`<tr><td>${r[0]}</td><td style="width:42%"><div style="height:10px;background:var(--surface-2);border-radius:4px;border:1px solid var(--line)"><div style="height:100%;width:${Math.abs(r[1])/m.gross*100}%;background:${r[1]>0?'var(--s1)':'var(--s2)'};border-radius:0 4px 4px 0"></div></div></td><td class="n">${INR(r[1])}</td></tr>`).join('')}
+    <tr><td><b>Net profit</b></td><td class="muted" style="font-size:12px">${pct(m.profit/m.gross*100)} of gross revenue</td><td class="n"><b>${INR(m.profit)}</b></td></tr></tbody></table>
     <div class="legend"><span><i style="background:var(--s1)"></i>Income</span><span><i style="background:var(--s2)"></i>Cost</span></div></div>
    <div class="card"><h3>Payout reconciliation</h3><div class="sub">Expected vs received</div><table><tbody>
     ${[['Shopify Payments','₹1,12,400','✓ Matched','g'],['Amazon settlement 26 Nov','₹86,100','! ₹1,240 short','a'],['Delhivery COD remittance','₹74,800','✓ Matched','g'],['Xpressbees COD','₹41,300','✕ 9 days late','r']].map(p=>`<tr><td><b style="font-size:13px">${p[0]}</b><div class="muted" style="font-size:12px">${p[1]}</div></td><td style="text-align:right"><span class="st ${p[3]}">${p[2]}</span></td></tr>`).join('')}</tbody></table></div>
   </div>
-  <div class="card" style="margin-top:16px"><h3>Expenses</h3><div class="sub">Add an expense. It flows into the P&L instantly.</div>
+  <div class="card" style="margin-top:16px"><h3>Expenses</h3><div class="sub">Add an expense · it flows into the P&L</div>
    <div class="form"><label>Date<input type="date" id="ed"></label><label>Category<select id="ec"><option>Packaging</option><option>Salaries</option><option>Photoshoot</option><option>Software</option><option>Rent</option></select></label><label>Description<input id="et" placeholder="e.g. 2,000 gift boxes"></label><label>Amount (₹)<input id="ea" type="number" placeholder="18000"></label><button class="btn pri" id="eadd">Add expense</button></div>
    <div class="tw"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="n">Amount</th><th>Added by</th></tr></thead><tbody id="etb">
-   <tr><td>28 Nov</td><td>Packaging</td><td>Festive gift boxes</td><td class="n">₹18,500</td><td>Finance · Meera</td></tr><tr><td>25 Nov</td><td>Photoshoot</td><td>Winter collection shoot</td><td class="n">₹42,000</td><td>Finance · Meera</td></tr></tbody></table></div></div>`;
+   <tr><td>28 Nov</td><td>Packaging</td><td>Festive gift boxes</td><td class="n">₹18,500</td><td>Meera · Finance</td></tr><tr><td>25 Nov</td><td>Photoshoot</td><td>Winter collection shoot</td><td class="n">₹42,000</td><td>Meera · Finance</td></tr></tbody></table></div></div>`;
   $('#ed').valueAsDate=new Date();
   $('#eadd').onclick=()=>{const a=+$('#ea').value;if(!a){toast('Enter an amount');return}const d=new Date($('#ed').value).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-   $('#etb').insertAdjacentHTML('afterbegin',`<tr style="background:var(--good-bg)"><td>${d}</td><td>${$('#ec').value}</td><td>${$('#et').value||'—'}</td><td class="n">${INR(a)}</td><td>You</td></tr>`);toast('Expense saved · P&L updated');$('#ea').value='';$('#et').value=''};
-  $('#exp').onclick=()=>exportCSV('profit-and-loss',['Line','Amount (INR)'],[...pl.map(r=>[r[0],Math.round(r[1])]),['Net profit',Math.round(net)]]);
+   $('#etb').insertAdjacentHTML('afterbegin',`<tr style="background:var(--good-bg)"><td>${d}</td><td>${$('#ec').value}</td><td>${$('#et').value.replace(/</g,'&lt;')||'—'}</td><td class="n">${INR(a)}</td><td>You</td></tr>`);toast('Expense saved · P&L updated');$('#ea').value='';$('#et').value=''};
+  $('#exp').onclick=()=>exportCSV('profit-and-loss',['Line','Amount (INR)'],[...pl.map(r=>[r[0],Math.round(r[1])]),['Net profit',Math.round(m.profit)]]);
 };
 
 VIEWS.cs=()=>{
   $('#view').innerHTML=`
   <div class="grid k4">
-   ${kpi({l:'Open complaints',v:12,prev:15,t:10,lower:true,f:n=>n})}
-   ${kpi({l:'Avg resolution time',v:18,prev:26,t:24,lower:true,f:n=>n+' h'})}
-   ${kpi({l:'Return rate',v:4.2,prev:4.6,t:4,lower:true,f:n=>pct(n)})}
-   ${kpi({l:'Refunds this period',v:23400,prev:27100,f:INRk})}
+   ${kpi({l:'Open complaints',v:12,prev:15,t:10,lower:true,f:NUM})}
+   ${kpi({l:'Avg resolution time',v:18,prev:26,t:T.resolution,lower:true,f:n=>n+' h'})}
+   ${kpi({l:'Return rate',v:4.2,prev:4.6,t:T.returns,lower:true,f:n=>pct(n)})}
+   ${kpi({l:'Refunds',v:M().gross*.04,prev:M(state.range,state.chan,true).gross*.046,lower:true,f:INRk})}
   </div>
   <div class="grid k2" style="margin-top:16px">
    <div class="card"><h3>Return and refund reasons</h3><div class="sub">From return requests and courier RTO codes</div>
     ${barList([['Size too small',34],['Different colour',21],['Damaged',14],['Late delivery',12],['Changed mind',11],['Wrong item',8]].map(s=>({l:s[0],v:s[1]})),v=>v+'%')}</div>
-   <div class="card"><h3>Issue log</h3><div class="sub">Every issue is linked to its order and SKU</div><table><tbody>
-    ${[['#SC10398','Mango Pop','Size too small · exchange sent','g','Resolved'],['#SC10412','Kite Festival','Received wrong colour','a','In progress'],['#SC10431','Mehndi Swirl','Damaged in transit','r','Escalated'],['#SC10440','Chai Break','Refund not received','a','In progress']].map(i=>`<tr><td><b>${i[0]}</b><div class="muted" style="font-size:12px">${i[1]}</div></td><td>${i[2]}</td><td style="text-align:right"><span class="st ${i[3]}">${i[4]}</span></td></tr>`).join('')}</tbody></table></div>
+   <div class="card"><h3>Issue log</h3><div class="sub">Every issue is linked to its order and product</div><table><tbody>
+    ${[['#SC10398','VIBRANT - White','Size too small · exchange sent','g','Resolved'],['#SC10412','Fuzzy Wuzzy - Blush Pink','Received a different colour','a','In progress'],['#SC10431','Socks Affair Ankle','Damaged in transit','r','Escalated'],['#SC10440','Heartline Furry - Red','Refund not received','a','In progress']].map(i=>`<tr><td><b>${i[0]}</b><div class="muted" style="font-size:12px">${i[1]}</div></td><td>${i[2]}</td><td style="text-align:right"><span class="st ${i[3]}">${i[4]}</span></td></tr>`).join('')}</tbody></table></div>
   </div>`;
 };
 
 VIEWS.reports=()=>{
+  const y=M('1','all'),ym=meta('1');const oos=PRODUCTS.filter(p=>p.stock===0);
   $('#view').innerHTML=`
   <div class="grid k2">
-   <div class="card"><h3>Daily summary email · preview</h3><div class="sub">Sent to the founders every morning at 8:00</div>
-    <div class="mail"><div class="mh"><b>From:</b> SocksCarving Dashboard<br><b>Subject:</b> Yesterday at SocksCarving · ₹1.12 L sales, ROAS 4.6×</div>
-    <div class="mb">Good morning 👋<br><br><b>Yesterday:</b> 268 orders · ₹1.12 L net sales (▲ 8% vs same day last week)<br>Ad spend ₹24,300 · ROAS 4.6× (target 5.5×)<br>RTO 11.8% · 14 orders stuck over 3 days<br><br><b>Needs attention</b><br>• Pav Bhaji is out of stock<br>• “Diwali Gifting” ROAS 2.1×, consider pausing<br>• Xpressbees COD remittance 9 days late<br><br><span class="muted">Open the dashboard for details →</span></div></div></div>
-   <div class="card"><h3>Alerts</h3><div class="sub">Each alert goes to the owner of that area · email at launch, WhatsApp optional</div>
-    ${[['Low stock','Any SKU below 10 days of cover','Inventory',1],['ROAS below target','Campaign ROAS under 4× for 2 days','Marketing',1],['Delayed shipment','Order not delivered in 6 days','Operations',1],['RTO spike','RTO above 10% in any state','Operations',1],['Sync failure','Any source fails twice in a row','Admin',1],['Big order','Single order above ₹5,000','Founders',0]].map(a=>`<div class="rule"><label class="sw2"><input type="checkbox" ${a[3]?'checked':''} onchange="toast('${a[0]} alert '+(this.checked?'on':'off'))"><span></span></label><div style="flex:1"><b>${a[0]}</b><div class="muted" style="font-size:12px">${a[1]}</div></div><span class="chip">${a[2]}</span></div>`).join('')}</div>
+   <div class="card"><h3>Daily summary email · preview</h3><div class="sub">Sent to the founders every morning at 8:00 · built from yesterday's numbers</div>
+    <div class="mail"><div class="mh"><b>From:</b> SocksCarving Dashboard<br><b>Subject:</b> Yesterday · ${INRk(y.net)} net sales, ${NUM(y.orders)} orders</div>
+    <div class="mb">Good morning 👋<br><br><b>Yesterday:</b> ${NUM(y.orders)} orders · ${INRk(y.net)} net sales · net profit ${INRk(y.profit)}<br>Ad spend ${INR(y.ad)} · Meta ROAS ${ym.roas.toFixed(1)}× (target ${T.metaRoas}×)<br>RTO 11.8% (target ${T.rto}%) · 7 orders stuck for 3+ days<br><br><b>Needs attention</b><br>${oos.map(p=>'• '+p.name+' is out of stock<br>').join('')}• “Diwali Gifting Combos” ROAS 2.1×, consider pausing<br>• Xpressbees COD remittance is 9 days late<br><br><span class="muted">Open the dashboard for details →</span></div></div></div>
+   <div class="card"><h3>Alerts</h3><div class="sub">Each alert goes to the owner of that area · email at launch, WhatsApp as an option</div>
+    ${[['Low stock','Any product below '+T.cover+' days of cover','Inventory',1],['ROAS below target','Campaign ROAS under '+T.metaRoas+'× for 2 days','Marketing',1],['Delayed shipment','Order not delivered in 6 days','Operations',1],['RTO spike','RTO above '+T.rto+'% in any state','Operations',1],['Sync failure','Any source fails twice in a row','Admin',1],['Big order','Single order above ₹5,000','Founders',0]].map(a=>`<div class="rule"><label class="sw2"><input type="checkbox" ${a[3]?'checked':''} onchange="toast('${a[0]} alert '+(this.checked?'on':'off'))"><span></span></label><div style="flex:1"><b>${a[0]}</b><div class="muted" style="font-size:12px">${a[1]}</div></div><span class="chip">${a[2]}</span></div>`).join('')}</div>
   </div>
-  <div class="card" style="margin-top:16px"><h3>Scheduled reports</h3><div class="sub">Automatic, no one has to remember</div><table><thead><tr><th>Report</th><th>When</th><th>To</th><th></th></tr></thead><tbody>
-   ${[['Daily summary','Every morning 8:00','Founders'],['Department KPIs vs target','Every Monday 9:00','Department heads'],['Monthly P&L and channel profit','1st of every month','Founders, Finance']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:right"><button class="btn sm" onclick="toast('Test report sent to your email')">Send test</button></td></tr>`).join('')}</tbody></table></div>`;
+  <div class="card" style="margin-top:16px"><h3>Scheduled reports</h3><div class="sub">Automatic, no one has to remember</div><div class="tw"><table><thead><tr><th>Report</th><th>When</th><th>To</th><th></th></tr></thead><tbody>
+   ${[['Daily summary','Every morning 8:00','Founders'],['Department KPIs vs target','Every Monday 9:00','Department heads'],['Monthly P&L and channel profit','1st of every month','Founders, Finance']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:right"><button class="btn sm" onclick="toast('Test report sent to your email')">Send test</button></td></tr>`).join('')}</tbody></table></div></div>`;
+};
+
+VIEWS.targets=()=>{
+  const groups=[['Sales',[['netDay','Net sales per day','₹'],['ordersDay','Orders per day',''],['aov','Average order value','₹'],['prepaid','Prepaid share','%'],['repeat','Repeat customers','%'],['discount','Max orders with a discount','%']]],
+   ['Marketing',[['adDay','Max ad spend per day','₹'],['roas','Blended ROAS','×'],['metaRoas','Meta campaign ROAS','×'],['cpp','Max cost per purchase','₹'],['engagement','Social engagement rate','%']]],
+   ['Operations & support',[['dispatch','Max dispatch time','h'],['delivery','Max delivery time','days'],['rto','Max RTO rate','%'],['pending','Max orders pending dispatch',''],['returns','Max return rate','%'],['resolution','Max resolution time','h']]],
+   ['Inventory, design & finance',[['cover','Min days of stock cover','days'],['designs','New designs per month',''],['launchDays','Max idea-to-launch time','days'],['profitDay','Net profit per day','₹'],['cod','Max COD pending','₹']]]];
+  $('#view').innerHTML=`<div class="card" style="margin-bottom:16px"><div class="hd"><div><h3>KPI targets</h3><div class="sub">Change a number and press Save · every green / amber / red badge, alert and report uses these · amber means within 10% of target</div></div><div style="display:flex;gap:8px"><button class="btn" id="treset">Reset</button><button class="btn pri" id="tsave">Save targets</button></div></div></div>
+  <div class="grid k2">${groups.map(g=>`<div class="card"><h3>${g[0]}</h3><div class="tw" style="margin-top:8px"><table><tbody>${g[1].map(t=>`<tr><td>${t[1]}</td><td style="text-align:right;white-space:nowrap">${t[2]==='₹'?'₹ ':''}<input class="tin" type="number" step="any" data-k="${t[0]}" value="${T[t[0]]}" aria-label="${t[1]}"> <span class="muted" style="display:inline-block;width:32px;text-align:left">${t[2]==='₹'?'':t[2]}</span></td></tr>`).join('')}</tbody></table></div></div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>Business settings</h3><div class="sub">Used across all reports</div><div class="form" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <label>Currency<select><option>INR (₹)</option></select></label><label>Time zone<select><option>India (IST, UTC+5:30)</option></select></label><label>Financial year starts<select><option>April</option><option>January</option></select></label><label>Daily summary time<input type="time" value="08:00"></label></div></div>`;
+  $('#tsave').onclick=()=>{document.querySelectorAll('.tin').forEach(i=>{const v=parseFloat(i.value);if(!isNaN(v)&&v>0)T[i.dataset.k]=v});toast('Targets saved · every dashboard now uses them');setTimeout(()=>go('founder'),900)};
+  $('#treset').onclick=()=>{Object.assign(T,T0);render();toast('Targets reset')};
 };
 
 VIEWS.sync=()=>{
-  const src=[['Shopify','Orders, products, inventory','Webhook · live','2 min ago','g'],['Shiprocket','Shipments, NDR, RTO','Every 15 min · token auto-refresh','6 min ago','g'],['Amazon SP-API','Orders, FBA stock, settlements','Orders 30 min · settlements daily','1 failed · retry 09:30','a'],['Meta Ads','Campaigns, ad sets, creatives','Every 3 h','18 min ago','g'],['Instagram & Facebook','Posts, reels, insights','Every 6 h','2 h ago','g'],['Myntra / AJIO / Flipkart','Orders, returns, settlements','CSV upload','Uploaded yesterday','g']];
+  const src=[['Shopify','Orders, products, inventory, customers','GraphQL Admin API + webhooks · live','2 min ago','g'],['Shiprocket','Shipments, tracking, NDR, RTO','Webhooks + every 15 min · token auto-refresh','6 min ago','g'],['Amazon SP-API','Orders, FBA stock, returns, settlements','Orders 30 min · settlements daily','1 failed · retry 09:30','a'],['Meta Ads','Campaigns, ad sets, creatives','Marketing API · every 3 h','18 min ago','g'],['Instagram & Facebook','Page, post and reel insights','Every 6 h','2 h ago','g'],['Myntra / AJIO / Flipkart','Orders, returns, settlements','CSV / Excel upload','Uploaded yesterday','g']];
   $('#view').innerHTML=`
-  <div class="card"><h3>Data sources</h3><div class="sub">All data goes into SocksCarving's own database first. Re-syncing never creates duplicates.</div>
+  <div class="card"><h3>Data sources</h3><div class="sub">All data lands in SocksCarving's own database first, raw responses are kept, and re-syncing never creates duplicates</div>
    <div class="src">${src.map((s,i)=>`<div class="srcc"><div class="t"><b>${s[0]}</b><span class="st ${s[4]}">${s[4]==='g'?'✓ Healthy':'! Retrying'}</span></div><div class="l">${s[1]}</div><div class="l">⏱ ${s[2]}</div><div class="l">Last success: <b id="ls${i}">${s[3]}</b></div><button class="btn sm" style="margin-top:10px" onclick="resync(this,${i})">⟳ Re-sync now</button></div>`).join('')}</div></div>
   <div class="grid k2" style="margin-top:16px">
    <div class="card"><h3>Unmapped SKUs <span class="st a">2 found</span></h3><div class="sub">Map each channel code to one internal SKU so nothing is counted twice</div><table><tbody>
-    <tr><td><b>B0CK7X21LQ</b><div class="muted" style="font-size:12px">Amazon · "Socks Combo Pack 3"</div></td><td style="text-align:right"><select class="ctl" style="padding:4px" onchange="this.closest('tr').innerHTML='<td colspan=2><span class=&quot;st g&quot;>✓ Mapped</span></td>';toast('SKU mapped · history recalculated')"><option>Map to…</option>${SKUS.map(s=>`<option>${s.id} ${s.name}</option>`).join('')}</select></td></tr>
-    <tr><td><b>MYN-COMBO-04</b><div class="muted" style="font-size:12px">Myntra CSV · 26 Nov</div></td><td style="text-align:right"><select class="ctl" style="padding:4px" onchange="this.closest('tr').innerHTML='<td colspan=2><span class=&quot;st g&quot;>✓ Mapped</span></td>';toast('SKU mapped · history recalculated')"><option>Map to…</option>${SKUS.map(s=>`<option>${s.id} ${s.name}</option>`).join('')}</select></td></tr></tbody></table></div>
+    ${[['B0CK7X21LQ','Amazon · “Socks Combo Pack 3”'],['MYN-COMBO-04','Myntra CSV · 26 Nov']].map(u=>`<tr><td><b>${u[0]}</b><div class="muted" style="font-size:12px">${u[1]}</div></td><td style="text-align:right"><select class="ctl" style="padding:4px;max-width:220px" onchange="this.closest('tr').innerHTML='<td colspan=2><span class=&quot;st g&quot;>✓ Mapped · history recalculated</span></td>';toast('SKU mapped')"><option>Map to…</option>${PRODUCTS.map(s=>`<option>${s.id} ${s.name}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>
    <div class="card"><h3>Upload a marketplace file</h3><div class="sub">CSV or Excel from Myntra, AJIO or Flipkart · checked before import</div>
     <label style="display:block;border:2px dashed var(--line-2);border-radius:12px;padding:28px;text-align:center;cursor:pointer;background:var(--surface-2)"><input type="file" accept=".csv,.xlsx" style="display:none" onchange="if(this.files[0])toast('Checked '+this.files[0].name+' · 0 errors · ready to import')"><b>Drop a file or click to choose</b><div class="muted" style="font-size:12px;margin-top:4px">Nothing is uploaded in this prototype</div></label></div>
   </div>`;
@@ -548,23 +632,45 @@ VIEWS.sync=()=>{
 function resync(b,i){b.innerHTML='<span class="spin">⟳</span> Syncing…';b.disabled=true;setTimeout(()=>{b.innerHTML='✓ Synced';$('#ls'+i).textContent='just now';const c=b.closest('.srcc').querySelector('.st');c.className='st g';c.textContent='✓ Healthy';toast('Sync complete · 0 duplicates')},1400)}
 
 VIEWS.users=()=>{
-  const u=[['Rahul Shah','Founder / Admin','2-step ✓','Today 09:12'],['Neha Patel','Marketing','—','Today 08:55'],['Ravi Desai','Operations','—','Yesterday'],['Amit Joshi','Inventory','—','Today 10:14'],['Priya Mehta','Design','—','Yesterday'],['Meera Iyer','Finance','2-step ✓','28 Nov'],['Sneha Rao','Customer support','—','Today 09:40']];
+  const u=Object.values(people).map((p,i)=>[p[0],p[1],i===0||i===5?'2-step ✓':'Password',['Today 09:12','Today 08:55','Yesterday','Today 10:14','Yesterday','28 Nov','Today 09:40'][i]]);
   $('#view').innerHTML=`
-  <div class="card"><div class="hd"><div><h3>Users & roles</h3><div class="sub">The admin adds people, changes roles and removes access without a developer. Try “View as” in the top bar.</div></div><button class="btn pri" onclick="toast('Invite sent')">+ Invite user</button></div>
-   <div class="tw"><table><thead><tr><th>Name</th><th>Role</th><th>Security</th><th>Last active</th><th></th></tr></thead><tbody>
-   ${u.map(x=>`<tr><td><b>${x[0]}</b></td><td><select class="ctl" style="padding:4px 6px" onchange="toast('Role changed · logged')">${['Founder / Admin','Marketing','Operations','Inventory','Design','Finance','Customer support'].map(r=>`<option ${r===x[1]?'selected':''}>${r}</option>`).join('')}</select></td><td>${x[2]}</td><td class="muted">${x[3]}</td><td style="text-align:right"><button class="btn sm" onclick="this.closest('tr').style.opacity=.35;toast('Access removed for ${x[0]}')">Remove</button></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><div class="hd"><div><h3>Users & roles</h3><div class="sub">The admin adds people, changes roles and removes access without a developer · try “View as” in the top bar</div></div><button class="btn pri" onclick="toast('Invite sent')">+ Invite user</button></div>
+   <div class="tw"><table><thead><tr><th>Name</th><th>Role</th><th>Sign-in</th><th>Last active</th><th></th></tr></thead><tbody>
+   ${u.map(x=>`<tr><td><b>${x[0]}</b></td><td><select class="ctl" style="padding:4px 6px" onchange="toast('Role changed · logged')">${Object.values(people).map(r=>`<option ${r[1]===x[1]?'selected':''}>${r[1]}</option>`).join('')}</select></td><td>${x[2].includes('✓')?'<span class="st g">'+x[2]+'</span>':'<span class="muted">'+x[2]+'</span>'}</td><td class="muted">${x[3]}</td><td style="text-align:right"><button class="btn sm" onclick="this.closest('tr').style.opacity=.35;toast('Access removed for ${x[0]}')">Remove</button></td></tr>`).join('')}</tbody></table></div></div>
   <div class="grid k2" style="margin-top:16px">
+   <div class="card"><h3>Security</h3><div class="sub">As in the requirement document</div>
+    ${[['Two-step verification for admins','Required for Founder / Admin and Finance',1],['Mask customer phone and address','For roles that do not need them',1],['Daily automatic backup','Restore tested monthly · last backup 03:00 today',1],['Separate test and live versions','Changes are tested before they go live',1]].map(a=>`<div class="rule"><label class="sw2"><input type="checkbox" ${a[2]?'checked':''} onchange="toast('Setting saved')"><span></span></label><div style="flex:1"><b>${a[0]}</b><div class="muted" style="font-size:12px">${a[1]}</div></div></div>`).join('')}
+    <div style="margin-top:12px;font-size:12.5px" class="muted">API keys are encrypted on the server and never reach the browser. Code, hosting, domain and developer accounts are in SocksCarving's name.</div></div>
    <div class="card"><h3>Who sees what</h3><div class="sub">Checked on the server, not just hidden in the browser</div><table><thead><tr><th>Role</th><th>Profit & costs</th><th>Customer phone</th></tr></thead><tbody>
     ${[['Founder / Admin','✓','✓'],['Finance','✓','Masked'],['Marketing','—','Masked'],['Operations','—','✓'],['Customer support','—','✓'],['Inventory','—','—'],['Design','—','—']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
-   <div class="card"><h3>Activity log</h3><div class="sub">Who changed what, and when</div><table><tbody>
-    ${[['10:14','Amit','added 300 units of Chai Break'],['09:40','Sneha','resolved issue #SC10398'],['09:12','Rahul','changed ROAS target to 5.5×'],['Yesterday','Meera','added expense ₹18,500 packaging']].map(l=>`<tr><td class="muted" style="white-space:nowrap">${l[0]}</td><td><b>${l[1]}</b> ${l[2]}</td></tr>`).join('')}</tbody></table></div>
-  </div>`;
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Activity log</h3><div class="sub">Who changed what, and when</div><table><tbody>
+    ${[['10:14','Amit Joshi','added 300 units of VIBRANT - White'],['09:40','Sneha Rao','resolved issue #SC10398'],['09:12','Rahul Shah','changed the Meta ROAS target to '+T.metaRoas+'×'],['Yesterday','Meera Iyer','added a ₹18,500 packaging expense']].map(l=>`<tr><td class="muted" style="white-space:nowrap;width:110px">${l[0]}</td><td><b>${l[1]}</b> ${l[2]}</td></tr>`).join('')}</tbody></table></div>`;
 };
 
-/* boot */
+function loginStep1(){$('#lgbox').innerHTML=`<h3>Sign in</h3><div class="muted">SocksCarving business dashboard</div>
+  <label for="lge">Work email</label><input id="lge" type="email" value="rahul@sockscarving.in" autocomplete="off">
+  <label for="lgp">Password</label><input id="lgp" type="password" value="demo-password" autocomplete="off">
+  <button class="btn pri" id="lg1">Continue</button>
+  <div class="lg-note">Prototype: details are pre-filled, just press Continue · <a id="lgskip">skip sign-in</a></div>`;
+  $('#lg1').onclick=loginStep2;$('#lgskip').onclick=enter}
+function loginStep2(){$('#lgbox').innerHTML=`<h3>Two-step verification</h3><div class="muted">Enter the 6-digit code from your authenticator app. Admin accounts always need this step.</div>
+  <div class="otp">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div>
+  <button class="btn pri" id="lg2">Verify and sign in</button>
+  <div class="lg-note"><a id="lgdemo">Fill the demo code</a> · <a id="lgback">back</a></div>`;
+  const ins=[...document.querySelectorAll('.otp input')];ins[0].focus();
+  ins.forEach((i,k)=>{i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'');if(i.value&&ins[k+1])ins[k+1].focus()});i.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!i.value&&ins[k-1])ins[k-1].focus()})});
+  const fill=()=>'482913'.split('').forEach((d,k)=>ins[k].value=d);
+  $('#lgdemo').onclick=fill;$('#lgback').onclick=loginStep1;
+  $('#lg2').onclick=()=>{if(ins.some(i=>!i.value))fill();setTimeout(enter,250)}}
+function enter(){$('#login').hidden=true;try{sessionStorage.setItem('sc_in','1')}catch(e){}toast('Signed in as Rahul Shah · Founder / Admin');render()}
+function signOut(){try{sessionStorage.removeItem('sc_in')}catch(e){}$('#login').hidden=false;loginStep1()}
+
 const h=location.hash.slice(1);if(PAGES.some(p=>p.k===h))state.page=h;
+let signed=false;try{signed=sessionStorage.getItem('sc_in')==='1'}catch(e){}
+if(signed||h)$('#login').hidden=true;else loginStep1();
 render();
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,200)});
+let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(render,200)});
 </script>
 </body>
 </html>
