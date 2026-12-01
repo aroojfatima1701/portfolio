@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SocksCarving Dashboard · Prototype</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f0;--surface:#ffffff;--surface-2:#f9f8f5;--line:#e7e4dc;--line-2:#d9d5cb;
+  --ink:#1c1b19;--ink-2:#5d5a53;--ink-3:#8b877e;
+  --brand:#1f3d36;--brand-2:#2c5a4f;--accent:#e8613c;--accent-soft:#fdeee8;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#6a4ce2;
+  --good:#0f8a4b;--good-bg:#e6f4ec;--warn:#b26b00;--warn-bg:#fff3dc;--bad:#c9302c;--bad-bg:#fdeaea;
+  --r:14px;--shadow:0 1px 2px rgba(28,27,25,.05),0 4px 16px rgba(28,27,25,.04);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.01em}
+.banner{background:var(--brand);color:#e9efe9;font-size:12.5px;padding:7px max(16px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.banner b{color:#fff}.banner .pill{background:rgba(255,255,255,.14);padding:2px 8px;border-radius:99px}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 33px)}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.logo .mk{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700}
+.logo b{font-family:'Space Grotesk';font-size:16px;display:block}.logo small{color:var(--ink-3);font-size:11.5px}
+.navh{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:14px 10px 6px;font-weight:600}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-weight:500;cursor:pointer}
+nav a:hover{background:var(--surface-2);color:var(--ink)}
+nav a.on{background:#eaf1ee;color:var(--brand);font-weight:600}
+nav a .ic{width:18px;text-align:center;opacity:.85}
+nav a .cnt{margin-left:auto;background:var(--bad-bg);color:var(--bad);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+nav a.locked{opacity:.35;pointer-events:none}
+main{min-width:0;padding:0 28px 48px}
+.top{position:sticky;top:0;z-index:5;background:rgba(245,244,240,.92);backdrop-filter:blur(8px);padding:16px 0 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top h1{font-size:22px;margin-right:auto}
+.top h1 small{display:block;font:500 12.5px Inter;color:var(--ink-3);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 11px;border-radius:7px;cursor:pointer;color:var(--ink-2);font-weight:500;font-size:13px}
+.seg button.on{background:var(--brand);color:#fff}
+select.ctl{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+.tg{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+.tg input{accent-color:var(--brand);width:16px;height:16px}
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--ink-3)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:8px}
+.grid{display:grid;gap:16px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c21{grid-template-columns:2fr 1fr}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;min-width:0}
+.card h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.card .sub{color:var(--ink-3);font-size:12.5px;margin-bottom:14px}
+.card .hd{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.kpi{padding:16px 16px 14px;cursor:default}
+.kpi .lbl{font-size:12.5px;color:var(--ink-2);font-weight:500;display:flex;justify-content:space-between;gap:6px}
+.kpi .val{font:600 26px 'Space Grotesk';margin:6px 0 4px;letter-spacing:-.02em}
+.kpi .row{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}
+.delta.up{color:var(--good)}.delta.dn{color:var(--bad)}.delta.neutral{color:var(--ink-3)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.st.g{background:var(--good-bg);color:var(--good)}.st.a{background:var(--warn-bg);color:var(--warn)}.st.r{background:var(--bad-bg);color:var(--bad)}
+.tgt{color:var(--ink-3)}
+.spark{display:block;width:100%;height:30px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--ink-3);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--surface-2)}
+.tw{overflow-x:auto;margin:0 -6px}
+.sku{display:flex;align-items:center;gap:10px}
+.sw{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:15px}
+.muted{color:var(--ink-3)}
+.att{display:flex;flex-direction:column;gap:2px}
+.att li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--line)}
+.att li:last-child{border-bottom:0}
+.att ul{margin:0;padding:0}
+.att .ttl{font-weight:600}.att .meta{font-size:12px;color:var(--ink-3)}
+.att .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:14px}
+.health{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hc{border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer;background:var(--surface-2)}
+.hc:hover{border-color:var(--ink-3)}
+.hc b{display:block;font-size:13px;margin-bottom:6px}.hc .m{font-size:12px;color:var(--ink-2);margin-top:6px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.dash{height:2px;border-top:2px dashed var(--ink-3);border-radius:0;background:none;width:14px;vertical-align:3px}
+.tip{position:fixed;pointer-events:none;background:#1c1b19;color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.2);display:none;min-width:120px}
+.tip b{display:block;margin-bottom:3px}
+.bars .bar{display:grid;grid-template-columns:120px 1fr 80px;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+.bars .track{height:12px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.bars .fill{height:100%;border-radius:0 4px 4px 0}
+.split{display:flex;height:14px;border-radius:5px;overflow:hidden;gap:2px;margin:10px 0 8px}
+.chip{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:280px}
+.col h4{margin:2px 4px 10px;font-size:12.5px;display:flex;justify-content:space-between;color:var(--ink-2)}
+.col.over{outline:2px dashed var(--brand);outline-offset:-4px}
+.tk{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:grab;box-shadow:var(--shadow)}
+.tk b{display:block;font-size:13px}.tk small{color:var(--ink-3)}
+.tk .art{height:46px;border-radius:7px;margin-bottom:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:110px;background:var(--surface-2);font-size:12px}
+.day .dn{font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.post{border-radius:7px;padding:5px 7px;margin-bottom:5px;font-size:11.5px;border:1px solid var(--line);background:var(--surface)}
+.post.pub{border-left:3px solid var(--good)}.post.plan{border-left:3px solid var(--line-2);color:var(--ink-2)}.post.miss{border-left:3px solid var(--bad)}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.srcc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.srcc .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.srcc b{font-size:14px}.srcc .l{font-size:12px;color:var(--ink-2);margin:2px 0}
+.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--surface);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.12);transform:translateX(105%);transition:transform .28s ease;z-index:40;overflow:auto;padding:22px}
+.drawer.on{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(20,20,18,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:500;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.mail{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mail .mh{background:var(--surface-2);padding:12px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.mail .mb{padding:16px;font-size:13px}
+.sw2{position:relative;width:36px;height:20px;flex:none}.sw2 input{opacity:0;width:0;height:0}
+.sw2 span{position:absolute;inset:0;background:var(--line-2);border-radius:99px;cursor:pointer;transition:.2s}
+.sw2 span:before{content:'';position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw2 input:checked+span{background:var(--brand)}.sw2 input:checked+span:before{transform:translateX(16px)}
+.rule{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:12px}
+.form label{font-size:11.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:4px}
+.form input,.form select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--surface)}
+.mobnav{display:none}
+.lock{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:50vh;gap:10px;color:var(--ink-2)}
+.lock .big{font-size:40px}
+footer{margin-top:28px;color:var(--ink-3);font-size:12px;text-align:center}
+@media (max-width:1180px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.health{grid-template-columns:repeat(2,minmax(0,1fr))}.src{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.mobnav{display:block;width:100%}.c21,.k2,.k3{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}main{padding:0 16px 40px}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.k4,.health,.src{grid-template-columns:1fr}.bars .bar{grid-template-columns:90px 1fr 64px}}
+</style>
+</head>
+<body>
+<div class="banner"><span class="pill">Prototype</span><span>Built by <b>Arooj Fatima</b> for <b>SocksCarving</b> · all numbers are <b>sample data</b>, not real company figures</span></div>
+<div class="app">
+<aside>
+  <div class="logo"><div class="mk">SC</div><div><b>SocksCarving</b><small>Business dashboard</small></div></div>
+  <nav id="nav"></nav>
+</aside>
+<main>
+  <div class="top">
+    <h1 id="ttl">Founder overview<small id="sub"></small></h1>
+    <select class="ctl mobnav" id="mobnav" aria-label="Go to dashboard"></select>
+    <div class="seg" id="range"><button data-r="1">Yesterday</button><button data-r="7" class="on">7 days</button><button data-r="30">30 days</button><button data-r="mtd">MTD</button></div>
+    <select class="ctl" id="chan" aria-label="Channel"><option value="all">All channels</option><option value="shopify">Shopify (sockscarving.in)</option><option value="amazon">Amazon</option><option value="mkt">Myntra / AJIO / Flipkart</option></select>
+    <label class="tg"><input type="checkbox" id="cmp" checked> vs previous period</label>
+    <select class="ctl" id="role" aria-label="View as role"><option value="founder">View as: Founder / Admin</option><option value="marketing">View as: Marketing</option><option value="operations">View as: Operations</option><option value="inventory">View as: Inventory</option><option value="design">View as: Design</option><option value="finance">View as: Finance</option><option value="support">View as: Customer support</option></select>
+  </div>
+  <div id="view"></div>
+  <footer>Prototype for discussion · Arooj Fatima, full-stack developer · the final product reads live data from Shopify, Shiprocket, Amazon, Meta and CSV uploads into SocksCarving's own database</footer>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"></div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- sample data ---------------- */
+const INR=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const INRk=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+' L':INR(n);
+const AX=n=>n>=1e5?'₹'+(n/1e5).toFixed(n>=1e6?0:1)+' L':n>=1e3?'₹'+Math.round(n/1e3)+'K':'₹'+Math.round(n);
+const pct=(n,d=1)=>(n).toFixed(d)+'%';
+const $=s=>document.querySelector(s);
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const state={page:'founder',range:'7',chan:'all',cmp:true,role:'founder'};
+const days={'1':1,'7':7,'30':30,'mtd':1};
+function rangeDays(){return state.range==='mtd'?new Date().getDate():days[state.range]}
+const chanShare={all:1,shopify:.58,amazon:.29,mkt:.13};
+function F(){return rangeDays()*chanShare[state.chan]}  // scale factor
+
+const SKUS=[
+ {id:'SC-MNG-01',name:'Mango Pop',cat:'Crew',col:'#f2b134',emo:'🥭',price:349,cost:118,sold:41,stock:62,ret:3.1,loc:'Ahmedabad WH'},
+ {id:'SC-CHI-04',name:'Chai Break',cat:'Ankle',col:'#b67b4c',emo:'☕',price:299,cost:96,sold:38,stock:240,ret:2.4,loc:'Ahmedabad WH'},
+ {id:'SC-KIT-02',name:'Kite Festival',cat:'Crew',col:'#e8613c',emo:'🪁',price:399,cost:132,sold:33,stock:18,ret:4.0,loc:'Ahmedabad WH'},
+ {id:'SC-MEH-07',name:'Mehndi Swirl',cat:'No-show',col:'#3f7d4e',emo:'🌿',price:279,cost:88,sold:27,stock:150,ret:1.8,loc:'Amazon FBA'},
+ {id:'SC-MON-03',name:'Monsoon Stripe',cat:'Crew',col:'#3a6fb0',emo:'🌧️',price:349,cost:115,sold:22,stock:9,ret:5.2,loc:'Ahmedabad WH'},
+ {id:'SC-DIN-11',name:'Desi Dino',cat:'Kids',col:'#6db36b',emo:'🦖',price:249,cost:80,sold:19,stock:310,ret:2.0,loc:'Ahmedabad WH'},
+ {id:'SC-PAV-05',name:'Pav Bhaji',cat:'Ankle',col:'#d9553b',emo:'🍛',price:299,cost:97,sold:12,stock:0,ret:3.5,loc:'Amazon FBA'},
+ {id:'SC-RNG-09',name:'Rangoli Burst',cat:'Crew',col:'#9b4bc4',emo:'🌸',price:379,cost:124,sold:4,stock:420,ret:7.9,loc:'Ahmedabad WH'},
+ {id:'SC-AUT-08',name:'Auto Rickshaw',cat:'Crew',col:'#2a2a2a',emo:'🛺',price:349,cost:116,sold:3,stock:385,ret:6.1,loc:'Ahmedabad WH'},
+];
+const CH=[{k:'shopify',n:'Shopify',c:'var(--s1)',s:.58},{k:'amazon',n:'Amazon',c:'var(--s2)',s:.29},{k:'mkt',n:'Marketplaces',c:'var(--s3)',s:.13}];
+
+function series(n,base,vol,trend){const a=[];let v=base;for(let i=0;i<n;i++){v=base*(1+trend*i/n)*(1+(rnd()-.5)*vol);a.push(v)}return a}
+
+/* ---------------- KPI helpers ---------------- */
+function status(v,t,lowerBetter){const r=lowerBetter?t/v:v/t;return r>=1?'g':r>=.9?'a':'r'}
+const stLbl={g:'✓ On target',a:'! Close',r:'✕ Below'};
+const stLblL={g:'✓ On target',a:'! Watch',r:'✕ Off target'};
+function kpi(o){
+  const d=o.prev?((o.v-o.prev)/o.prev*100):0;const good=o.lower?d<=0:d>=0;
+  const s=o.t!=null?status(o.v,o.t,o.lower):null;
+  const sp=o.spark?sparkSVG(o.spark,s==='r'?'var(--bad)':'var(--brand-2)'):'';
+  return `<div class="card kpi"><div class="lbl"><span>${o.l}</span>${s?`<span class="st ${s}">${(o.lower?stLblL:stLbl)[s]}</span>`:''}</div>
+  <div class="val">${o.f(o.v)}</div>
+  <div class="row">${state.cmp&&o.prev?`<span class="delta ${good?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}% vs prev</span>`:'<span></span>'}${o.t!=null?`<span class="tgt">Target ${o.f(o.t)}</span>`:''}</div>${sp}</div>`}
+function sparkSVG(a,c){const w=200,h=30,mx=Math.max(...a),mn=Math.min(...a);const p=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-3-(v-mn)/(mx-mn||1)*(h-6)).toFixed(1)}`).join(' ');
+ return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+
+/* ---------------- charts ---------------- */
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+function lineChart(el,labels,sets,fmt){
+  const W=el.clientWidth||700,H=240,P={l:56,r:12,t:12,b:26};
+  const all=sets.flatMap(s=>s.data);const mx=Math.max(...all)*1.1;const iw=W-P.l-P.r,ih=H-P.t-P.b;
+  const X=i=>P.l+i/(labels.length-1||1)*iw,Y=v=>P.t+ih-v/mx*ih;
+  let g='';for(let k=0;k<=4;k++){const v=mx*k/4,y=Y(v);g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${P.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${fmt(v,true)}</text>`}
+  const step=Math.ceil(labels.length/7);labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${l}</text>`});
+  sets.forEach(s=>{const d=s.data.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+    if(s.fill)g+=`<path d="${d}L${X(s.data.length-1)},${Y(0)}L${X(0)},${Y(0)}Z" fill="${s.c}" opacity=".08"/>`;
+    g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" ${s.dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`});
+  g+=`<line id="xh" y1="${P.t}" y2="${P.t+ih}" stroke="var(--ink-3)" stroke-width="1" opacity="0"/>`;
+  sets.forEach((s,j)=>g+=`<circle class="dot" data-j="${j}" r="4" fill="${s.c}" stroke="#fff" stroke-width="2" opacity="0"/>`);
+  g+=`<rect x="${P.l}" y="${P.t}" width="${iw}" height="${ih}" fill="transparent" class="hit"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}">${g}</svg>`;
+  const svg=el.querySelector('svg'),hit=svg.querySelector('.hit'),xh=svg.querySelector('#xh'),dots=svg.querySelectorAll('.dot');
+  hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(labels.length-1,Math.round((x-P.l)/iw*(labels.length-1))));
+    xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('opacity',.5);
+    dots.forEach(d=>{const s=sets[d.dataset.j];d.setAttribute('cx',X(i));d.setAttribute('cy',Y(s.data[i]));d.setAttribute('opacity',1)});
+    showTip(e,`<b>${labels[i]}</b>`+sets.map(s=>`<div>${s.n}: ${fmt(s.data[i])}</div>`).join(''))});
+  hit.addEventListener('mouseleave',()=>{hideTip();xh.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0))});
+}
+function barList(rows,fmt,colorFn){const mx=Math.max(...rows.map(r=>r.v));
+  return `<div class="bars">${rows.map(r=>`<div class="bar" data-tip="${r.l}: ${fmt(r.v)}"><span>${r.l}</span><div class="track"><div class="fill" style="width:${(r.v/mx*100).toFixed(1)}%;background:${colorFn?colorFn(r):'var(--s1)'}"></div></div><span class="n" style="text-align:right;font-variant-numeric:tabular-nums">${fmt(r.v)}</span></div>`).join('')}</div>`}
+function colBars(el,labels,sets,fmt){ // grouped columns
+  const W=el.clientWidth||600,H=220,P={l:52,r:8,t:10,b:28};const mx=Math.max(...sets.flatMap(s=>s.data))*1.12;const iw=W-P.l-P.r,ih=H-P.t-P.b;
+  const gw=iw/labels.length,bw=Math.min(28,(gw-14)/sets.length-2);let g='';
+  for(let k=0;k<=4;k++){const v=mx*k/4,y=P.t+ih-v/mx*ih;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${P.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${fmt(v,true)}</text>`}
+  labels.forEach((l,i)=>{const cx=P.l+gw*i+gw/2;const tot=sets.length*(bw+2)-2;
+    sets.forEach((s,j)=>{const v=s.data[i],h=v/mx*ih,x=cx-tot/2+j*(bw+2),y=P.t+ih-h;
+      g+=`<path class="cb" data-t="${l} · ${s.n}: ${fmt(v)}" d="M${x},${P.t+ih}V${y+4}Q${x},${y} ${x+4},${y}H${x+bw-4}Q${x+bw},${y} ${x+bw},${y+4}V${P.t+ih}Z" fill="${s.c}"/>`});
+    g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">${l}</text>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}">${g}</svg>`;
+  el.querySelectorAll('.cb').forEach(b=>{b.addEventListener('mousemove',e=>{b.style.opacity=.8;showTip(e,b.dataset.t)});b.addEventListener('mouseleave',()=>{b.style.opacity=1;hideTip()})});
+}
+document.addEventListener('mousemove',e=>{const b=e.target.closest('.bar[data-tip]');if(b)showTip(e,b.dataset.tip);else if(!e.target.closest('svg'))hideTip()});
+
+/* ---------------- shell ---------------- */
+const PAGES=[
+ {h:'Overview'},
+ {k:'founder',n:'Founder overview',ic:'◎',roles:['founder']},
+ {h:'Departments'},
+ {k:'sales',n:'Sales',ic:'₹',roles:['founder','marketing','finance']},
+ {k:'ops',n:'Operations',ic:'🚚',roles:['founder','operations','support'],cnt:7},
+ {k:'inv',n:'Inventory',ic:'▦',roles:['founder','inventory','operations'],cnt:3},
+ {k:'ads',n:'Meta Ads',ic:'◆',roles:['founder','marketing'],cnt:1},
+ {k:'social',n:'Social media',ic:'♥',roles:['founder','marketing']},
+ {k:'design',n:'Design',ic:'✎',roles:['founder','design']},
+ {k:'fin',n:'Finance',ic:'%',roles:['founder','finance']},
+ {k:'cs',n:'Customer support',ic:'☺',roles:['founder','support','operations']},
+ {h:'Automation & admin'},
+ {k:'reports',n:'Reports & alerts',ic:'✉',roles:['founder','marketing','operations','inventory','finance','design','support']},
+ {k:'sync',n:'Data & sync health',ic:'⟳',roles:['founder']},
+ {k:'users',n:'Users & roles',ic:'⚑',roles:['founder']},
+];
+const roleHome={founder:'founder',marketing:'ads',operations:'ops',inventory:'inv',design:'design',finance:'fin',support:'cs'};
+function drawNav(){
+  $('#nav').innerHTML=PAGES.map(p=>p.h?`<div class="navh">${p.h}</div>`:`<a data-k="${p.k}" class="${state.page===p.k?'on':''} ${p.roles.includes(state.role)?'':'locked'}" title="${p.roles.includes(state.role)?'':'Not visible for this role'}"><span class="ic">${p.ic}</span>${p.n}${p.cnt&&p.roles.includes(state.role)?`<span class="cnt">${p.cnt}</span>`:''}${p.roles.includes(state.role)?'':'<span style="margin-left:auto">🔒</span>'}</a>`).join('');
+  $('#mobnav').innerHTML=PAGES.filter(p=>p.k&&p.roles.includes(state.role)).map(p=>`<option value="${p.k}" ${p.k===state.page?'selected':''}>${p.n}</option>`).join('');
+}
+$('#nav').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)go(a.dataset.k)});
+$('#mobnav').addEventListener('change',e=>go(e.target.value));
+$('#range').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.range=b.dataset.r;$('#range').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#chan').addEventListener('change',e=>{state.chan=e.target.value;render()});
+$('#cmp').addEventListener('change',e=>{state.cmp=e.target.checked;render()});
+$('#role').addEventListener('change',e=>{state.role=e.target.value;const p=PAGES.find(x=>x.k===state.page);if(!p.roles.includes(state.role))state.page=roleHome[state.role];toast('Now viewing as '+e.target.selectedOptions[0].text.replace('View as: ',''));render()});
+function go(k){state.page=k;location.hash=k;render();window.scrollTo({top:0,behavior:'smooth'})}
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!==state.page&&PAGES.some(p=>p.k===k)){state.page=k;render()}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function rangeTxt(){return {1:'Yesterday',7:'Last 7 days',30:'Last 30 days',mtd:'Month to date'}[state.range]+' · '+$('#chan').selectedOptions[0].text+(state.cmp?' · compared with previous period':'')}
+function openDrawer(html){$('#drawer').innerHTML=`<div style="display:flex;justify-content:flex-end"><button class="btn sm" onclick="closeDrawer()">✕ Close</button></div>`+html;$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#scrim').onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+function exportCSV(name,head,rows){const csv=[head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Exported '+name+'.csv')}catch(e){toast('Export ready in the real app')}}
+
+function render(){
+  drawNav();seed=7+rangeDays()*3+Object.keys(chanShare).indexOf(state.chan);
+  const p=PAGES.find(x=>x.k===state.page);$('#ttl').firstChild.nodeValue=p.n;$('#sub').textContent=rangeTxt();
+  if(!p.roles.includes(state.role)){$('#view').innerHTML=`<div class="lock"><div class="big">🔒</div><h2>Not available for this role</h2><p>Each person sees only what their role needs. The admin can change this in Users & roles.</p></div>`;return}
+  VIEWS[state.page]();
+}
+
+/* ---------------- views ---------------- */
+const VIEWS={};
+VIEWS.founder=()=>{
+  const f=F(),orders=Math.round(212*f),gross=orders*418,net=gross*.86,ad=gross*.19,profit=net*.17,roas=gross/ad;
+  const pv=x=>x*(0.88+rnd()*.06);
+  const prof=state.role==='founder';
+  const n=state.range==='1'?24:Math.max(rangeDays(),7);
+  const lab=state.range==='1'?Array.from({length:24},(_,i)=>i+':00'):Array.from({length:n},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(n-1-i));return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})});
+  const cur=series(n,net/n,.35,.15),prv=series(n,net/n*.9,.3,.05);
+  $('#view').innerHTML=`
+  <div class="grid k4">
+   ${kpi({l:'Net sales',v:net,prev:pv(net),t:net*.96,f:INRk,spark:cur})}
+   ${kpi({l:'Orders',v:orders,prev:pv(orders),t:orders*1.04,f:n=>Math.round(n).toLocaleString('en-IN'),spark:series(12,orders,.3,.1)})}
+   ${kpi({l:'Net profit',v:profit,prev:pv(profit),t:profit*.92,f:INRk,spark:series(12,profit,.4,.12)})}
+   ${kpi({l:'Blended ROAS',v:roas,prev:roas*1.08,t:5.5,f:n=>n.toFixed(2)+'×',spark:series(12,roas,.25,-.08)})}
+   ${kpi({l:'Gross sales',v:gross,prev:pv(gross),f:INRk})}
+   ${kpi({l:'Average order value',v:gross/orders,prev:gross/orders*.97,t:400,f:INR})}
+   ${kpi({l:'Ad spend',v:ad,prev:pv(ad),t:ad*.9,lower:true,f:INRk})}
+   ${kpi({l:'Stock value (at cost)',v:1842300,prev:1790000,f:INRk})}
+  </div>
+  <div class="grid c21" style="margin-top:16px">
+   <div class="card"><div class="hd"><div><h3>Net sales trend</h3><div class="sub">Hover the chart for daily numbers</div></div><button class="btn sm" onclick="exportCSV('net-sales',['Date','Net sales','Previous period'],${JSON.stringify(lab.map((l,i)=>[l,Math.round(cur[i]),Math.round(prv[i])]))})">⇩ Export</button></div>
+    <div class="chart" id="c1"></div>
+    <div class="legend"><span><i style="background:var(--brand-2)"></i>This period</span>${state.cmp?'<span><i class="dash"></i>Previous period</span>':''}</div></div>
+   <div class="card att"><h3>Needs attention <span class="st r">6 open</span></h3><div class="sub">Each item has an owner. Click to open.</div><ul>
+    ${[['🚚','var(--bad-bg)','14 orders stuck over 3 days','Operations · Ravi','ops'],['📦','var(--bad-bg)','Pav Bhaji is out of stock','Inventory · 2 days lost sales','inv'],['◆','var(--warn-bg)','“Diwali Gifting” ROAS 2.1× (target 4×)','Marketing · Neha','ads'],['↩','var(--warn-bg)','RTO up to 11.8% in Bihar & UP','Operations · courier review','ops'],['⟳','var(--warn-bg)','Amazon settlement sync failed 1×','Admin · auto-retry at 09:30','sync'],['✎','var(--surface-2)','3 designs waiting for sample approval','Design · Priya','design']].map(a=>`<li style="cursor:pointer" onclick="go('${a[4]}')"><span class="ico" style="background:${a[1]}">${a[0]}</span><div><div class="ttl">${a[2]}</div><div class="meta">${a[3]}</div></div></li>`).join('')}
+   </ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Department health</h3><div class="sub">KPIs against the targets set by the admin · click any department</div>
+   <div class="health">${[['Sales','sales','g','₹ net sales 104% of target'],['Operations','ops','r','RTO 11.8% · 14 stuck orders'],['Inventory','inv','a','3 SKUs below reorder level'],['Meta Ads','ads','a','ROAS 4.6× vs 5.5× target'],['Social','social','g','Engagement 4.2% (target 3.5%)'],['Design','design','g','5 launches this month'],['Finance','fin','a','COD pending ₹2.84 L'],['Support','cs','g','Avg resolution 18 h']].map(h=>`<div class="hc" onclick="go('${h[1]}')"><b>${h[0]}</b><span class="st ${h[2]}">${stLbl[h[2]]}</span><div class="m">${h[3]}</div></div>`).join('')}</div></div>
+  ${!prof?'':''}`;
+  lineChart($('#c1'),lab,[{n:'This period',data:cur,c:'var(--brand-2)',fill:true},...(state.cmp?[{n:'Previous period',data:prv,c:'var(--ink-3)',dash:true}]:[])],(v,ax)=>ax?AX(v):INR(v));
+};
+
+VIEWS.sales=()=>{
+  const f=F();const chans=state.chan==='all'?CH:CH.filter(c=>c.k===state.chan);
+  const tot=212*418*.86*f;
+  const skuRows=SKUS.map(s=>({...s,units:Math.round(s.sold*f/(state.chan==='all'?1:1)),rev:s.sold*f*s.price})).sort((a,b)=>b.rev-a.rev);
+  const prof=state.role==='founder'||state.role==='finance';
+  $('#view').innerHTML=`
+  <div class="grid k4">
+   ${kpi({l:'Net sales',v:tot,prev:tot*.91,t:tot*.96,f:INRk})}
+   ${kpi({l:'Prepaid share',v:61,prev:57,t:60,f:n=>pct(n,0)})}
+   ${kpi({l:'Repeat customers',v:23.4,prev:21.9,t:25,f:n=>pct(n)})}
+   ${kpi({l:'Orders with discount',v:38,prev:41,t:35,lower:true,f:n=>pct(n,0)})}
+  </div>
+  <div class="grid k2" style="margin-top:16px">
+   <div class="card"><h3>Channel comparison</h3><div class="sub">Net sales by channel${state.cmp?', this vs previous period':''}</div><div class="chart" id="cc"></div>
+    <div class="legend"><span><i style="background:var(--s1)"></i>This period</span>${state.cmp?'<span><i style="background:#b9cfe9"></i>Previous period</span>':''}</div></div>
+   <div class="card"><h3>Sales by state</h3><div class="sub">Top 6 states · click a bar for details in the real app</div>
+    ${barList([['Gujarat',.22],['Maharashtra',.19],['Karnataka',.12],['Delhi NCR',.11],['Uttar Pradesh',.08],['Tamil Nadu',.07]].map(s=>({l:s[0],v:tot*s[1]})),INRk,()=>'var(--s1)')}
+    <div style="margin-top:14px"><div class="muted" style="font-size:12px">Prepaid vs COD</div>
+    <div class="split"><div style="width:61%;background:var(--s1)"></div><div style="width:39%;background:var(--s2)"></div></div>
+    <div class="legend" style="margin-top:0"><span><i style="background:var(--s1)"></i>Prepaid 61%</span><span><i style="background:var(--s2)"></i>COD 39%</span></div></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Best and worst sellers</h3><div class="sub">Click any SKU to drill down across channels</div></div><button class="btn sm" id="exs">⇩ Export CSV</button></div>
+   <div class="tw"><table><thead><tr><th>Design / SKU</th><th>Category</th><th class="n">Units</th><th class="n">Net sales</th>${prof?'<th class="n">Margin</th>':''}<th class="n">Return rate</th><th>Trend</th></tr></thead><tbody>
+   ${skuRows.map((s,i)=>`<tr class="click" data-i="${SKUS.indexOf(SKUS.find(x=>x.id===s.id))}"><td><div class="sku"><span class="sw" style="background:${s.col}22">${s.emo}</span><div><b>${s.name}</b><div class="muted" style="font-size:11.5px">${s.id}</div></div></div></td><td>${s.cat}</td><td class="n">${s.units.toLocaleString('en-IN')}</td><td class="n">${INR(s.rev)}</td>${prof?`<td class="n">${pct((1-s.cost/s.price)*100-14,0)}</td>`:''}<td class="n"><span class="st ${s.ret>6?'r':s.ret>4?'a':'g'}">${pct(s.ret)}</span></td><td>${i<3?'<span class="st g">Best seller</span>':i>6?'<span class="st r">Slow · review</span>':''}</td></tr>`).join('')}
+   </tbody></table></div></div>`;
+  colBars($('#cc'),chans.map(c=>c.n),[{n:'This period',c:'var(--s1)',data:chans.map(c=>state.chan==='all'?tot*c.s:tot)},...(state.cmp?[{n:'Previous period',c:'#b9cfe9',data:chans.map(c=>(state.chan==='all'?tot*c.s:tot)*.9)}]:[])],(v,ax)=>ax?AX(v):INR(v));
+  document.querySelectorAll('tr[data-i]').forEach(r=>r.onclick=()=>skuDrawer(SKUS[r.dataset.i]));
+  $('#exs').onclick=()=>exportCSV('sku-sales',['SKU','Design','Units','Net sales','Return rate'],skuRows.map(s=>[s.id,s.name,s.units,Math.round(s.rev),s.ret]));
+};
+function skuDrawer(s){const f=Math.max(F(),1);const prof=state.role==='founder'||state.role==='finance';
+  openDrawer(`<div class="sku" style="margin:6px 0 16px"><span class="sw" style="width:52px;height:52px;font-size:26px;background:${s.col}22">${s.emo}</span><div><h2 style="font-size:22px">${s.name}</h2><div class="muted">${s.id} · ${s.cat} · ${INR(s.price)}</div></div></div>
+  <div class="grid k2" style="gap:10px">${[['Units sold',Math.round(s.sold*f)],['In stock',s.stock],['Days of cover',s.stock?Math.round(s.stock/(s.sold/7)):0],['Return rate',pct(s.ret)]].map(k=>`<div class="card kpi"><div class="lbl">${k[0]}</div><div class="val" style="font-size:22px">${k[1]}</div></div>`).join('')}</div>
+  <h3 style="margin:18px 0 8px;font-size:15px">Same SKU on every channel</h3><div class="sub muted" style="font-size:12.5px;margin-bottom:8px">One SKU master maps each channel's code to one internal code</div>
+  <table><thead><tr><th>Channel</th><th>Channel SKU</th><th class="n">Units</th></tr></thead><tbody>
+  <tr><td>Shopify</td><td>${s.id}</td><td class="n">${Math.round(s.sold*f*.58)}</td></tr>
+  <tr><td>Amazon</td><td>B0${s.id.slice(3,6)}X${s.id.slice(-2)}9K</td><td class="n">${Math.round(s.sold*f*.29)}</td></tr>
+  <tr><td>Myntra</td><td>MYN-${s.id.slice(3)}</td><td class="n">${Math.round(s.sold*f*.13)}</td></tr></tbody></table>
+  ${prof?`<h3 style="margin:18px 0 8px;font-size:15px">Margin per unit</h3><table><tbody>
+   <tr><td>Selling price</td><td class="n">${INR(s.price)}</td></tr><tr><td>Product cost</td><td class="n">− ${INR(s.cost)}</td></tr><tr><td>Marketplace & payment fees</td><td class="n">− ${INR(s.price*.09)}</td></tr><tr><td>Shipping (avg)</td><td class="n">− ${INR(42)}</td></tr><tr><td><b>Margin before ads</b></td><td class="n"><b>${INR(s.price*.91-s.cost-42)}</b></td></tr></tbody></table>`:''}
+  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" onclick="toast('Purchase order drafted for ${s.name}')">Create purchase order</button><button class="btn" onclick="go('inv');closeDrawer()">Open in Inventory</button></div>`)}
+
+VIEWS.ops=()=>{
+  const f=Math.max(F(),1);
+  const stuck=[['#SC10482','Kite Festival ×2','Delhivery','NDR · customer not reachable',4,'Ravi','Open'],['#SC10477','Mango Pop ×3','Blue Dart','Pickup pending',3,'Ravi','In progress'],['#SC10469','Monsoon Stripe ×1','Xpressbees','RTO initiated',5,'Sneha','Open'],['#SC10455','Chai Break ×4','Delhivery','Address incomplete',3,'Sneha','Waiting on customer'],['#SC10448','Desi Dino ×2','Ekart','In transit 6 days',6,'Ravi','Open'],['#SC10431','Mehndi Swirl ×1','Blue Dart','Damaged in transit',4,'Sneha','Escalated'],['#SC10427','Rangoli Burst ×2','Xpressbees','NDR · wrong pincode',3,'Ravi','Open']];
+  $('#view').innerHTML=`
+  <div class="grid k4">
+   ${kpi({l:'Orders pending dispatch',v:Math.round(31*Math.min(f,3)/3+8),t:20,lower:true,f:n=>Math.round(n)})}
+   ${kpi({l:'Avg dispatch time',v:19.5,prev:22,t:24,lower:true,f:n=>n.toFixed(1)+' h'})}
+   ${kpi({l:'Avg delivery time',v:4.3,prev:4.1,t:4,lower:true,f:n=>n.toFixed(1)+' days'})}
+   ${kpi({l:'RTO rate',v:11.8,prev:9.6,t:8,lower:true,f:n=>pct(n)})}
+  </div>
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Stuck-order queue <span class="st r">${stuck.length} orders</span></h3><div class="sub">Older than 3 days or flagged by Shiprocket (NDR, RTO, damage). Change owner and status right here.</div></div><button class="btn sm" id="exo">⇩ Export CSV</button></div>
+   <div class="tw"><table><thead><tr><th>Order</th><th>Items</th><th>Courier</th><th>Issue</th><th class="n">Days</th><th>Owner</th><th>Status</th></tr></thead><tbody>
+   ${stuck.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td class="n"><span class="st ${o[4]>=5?'r':'a'}">${o[4]} d</span></td>
+    <td><select class="ctl" style="padding:4px 6px" onchange="toast('Owner updated for ${o[0]}')">${['Ravi','Sneha','Amit'].map(x=>`<option ${x===o[5]?'selected':''}>${x}</option>`).join('')}</select></td>
+    <td><select class="ctl" style="padding:4px 6px" onchange="toast('Status saved · logged in activity log')">${['Open','In progress','Waiting on customer','Escalated','Resolved'].map(x=>`<option ${x===o[6]?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}
+   </tbody></table></div></div>
+  <div class="grid k2" style="margin-top:16px">
+   <div class="card"><h3>Courier performance</h3><div class="sub">Last 30 days · from Shiprocket</div><div class="tw"><table><thead><tr><th>Courier</th><th class="n">Shipments</th><th class="n">On-time</th><th class="n">RTO</th><th class="n">Cost / order</th></tr></thead><tbody>
+    ${[['Delhivery',612,91.2,9.1,58],['Blue Dart',288,95.4,6.3,74],['Xpressbees',341,88.7,14.2,52],['Ekart',190,86.1,12.8,49]].map(c=>`<tr><td><b>${c[0]}</b></td><td class="n">${c[1]}</td><td class="n">${pct(c[2])}</td><td class="n"><span class="st ${c[3]>12?'r':c[3]>8?'a':'g'}">${pct(c[3])}</span></td><td class="n">${INR(c[4])}</td></tr>`).join('')}</tbody></table></div></div>
+   <div class="card"><h3>NDR and RTO by state</h3><div class="sub">Where deliveries fail most</div>
+    ${barList([['Bihar',16.4],['Uttar Pradesh',13.9],['Rajasthan',11.2],['West Bengal',9.8],['Maharashtra',6.1],['Gujarat',4.7]].map(s=>({l:s[0],v:s[1]})),v=>pct(v),r=>r.v>12?'var(--bad)':r.v>8?'var(--warn)':'var(--good)')}
+    <div class="legend"><span>Bars use status colours vs the 8% RTO target:</span><span><i style="background:var(--good)"></i>On target</span><span><i style="background:var(--warn)"></i>Watch</span><span><i style="background:var(--bad)"></i>Off target</span></div></div>
+  </div>`;
+  $('#exo').onclick=()=>exportCSV('stuck-orders',['Order','Items','Courier','Issue','Days','Owner','Status'],stuck);
+};
+
+VIEWS.inv=()=>{
+  const rows=SKUS.map(s=>{const per=s.sold/7,cover=per?s.stock/per:999;return {...s,per,cover,st:s.stock===0?'r':cover<10?'a':s.sold<5?'d':'g'}});
+  $('#view').innerHTML=`
+  <div class="grid k4">
+   ${kpi({l:'Stock value (at cost)',v:1842300,prev:1790000,f:INRk})}
+   ${kpi({l:'Low stock SKUs',v:2,t:0,lower:true,f:n=>n})}
+   ${kpi({l:'Out of stock SKUs',v:1,t:0,lower:true,f:n=>n})}
+   ${kpi({l:'Dead stock (60+ days)',v:96200,prev:88000,t:60000,lower:true,f:INRk})}
+  </div>
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Reorder suggestions</h3><div class="sub">Based on the last 7 days' sales, a 21-day target cover and supplier lead time</div></div></div>
+   <div class="tw"><table><thead><tr><th>SKU</th><th>Location</th><th class="n">In stock</th><th class="n">Sells / day</th><th class="n">Days of cover</th><th>Status</th><th class="n">Suggested order</th><th></th></tr></thead><tbody>
+   ${rows.map(s=>`<tr><td><div class="sku"><span class="sw" style="background:${s.col}22">${s.emo}</span><div><b>${s.name}</b><div class="muted" style="font-size:11.5px">${s.id}</div></div></div></td><td>${s.loc}</td><td class="n">${s.stock}</td><td class="n">${s.per.toFixed(1)}</td><td class="n">${s.cover>200?'200+':Math.round(s.cover)}</td>
+    <td>${s.st==='r'?'<span class="st r">✕ Out of stock</span>':s.st==='a'?'<span class="st a">! Low stock</span>':s.st==='d'?'<span class="st r">✕ Dead / ageing</span>':'<span class="st g">✓ Healthy</span>'}</td>
+    <td class="n">${s.st==='r'||s.st==='a'?Math.max(0,Math.round(s.per*21-s.stock+30)):'—'}</td>
+    <td>${s.st==='r'||s.st==='a'?`<button class="btn sm pri" onclick="this.outerHTML='<span class=&quot;st g&quot;>PO drafted</span>';toast('Purchase order drafted for ${s.name}')">Create PO</button>`:s.st==='d'?`<button class="btn sm" onclick="toast('Clearance suggestion sent to Marketing')">Suggest discount</button>`:''}</td></tr>`).join('')}
+   </tbody></table></div></div>
+  <div class="grid k2" style="margin-top:16px">
+   <div class="card"><h3>Sell-through by category</h3><div class="sub">Share of stock sold in the last 30 days</div>
+    ${barList([['Crew',41],['Ankle',36],['No-show',29],['Kids',12]].map(s=>({l:s[0],v:s[1]})),v=>v+'%')}</div>
+   <div class="card"><h3>Stock adjustment log</h3><div class="sub">Every change is logged with who and why</div><table><tbody>
+    ${[['Today 10:14','Amit','+300 Chai Break','Production batch #P-118 received'],['Yesterday 17:40','Amit','−6 Monsoon Stripe','Damaged in warehouse'],['28 Nov 12:02','Sneha','−12 Mango Pop','Moved to Amazon FBA']].map(l=>`<tr><td class="muted" style="white-space:nowrap">${l[0]}</td><td>${l[1]}</td><td><b>${l[2]}</b><div class="muted" style="font-size:12px">${l[3]}</div></td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+};
+
+VIEWS.ads=()=>{
+  const f=Math.max(F(),1);
+  const camps=[{n:'Diwali Gifting Combos',sp:48200,rev:101200,ctr:1.1,cpc:14.2,sets:[['Gifting · Women 25-40',22100,51200],['Lookalike 2% buyers',26100,50000]]},{n:'Kite Festival Launch',sp:31500,rev:189000,ctr:2.4,cpc:7.9,sets:[['Interest · Festivals',14800,91000],['Retargeting 30 d',16700,98000]]},{n:'Always-on Retargeting',sp:18400,rev:132500,ctr:3.1,cpc:5.4,sets:[['Cart abandoners 7 d',9900,86000],['Viewed product 14 d',8500,46500]]},{n:'Kids Range Awareness',sp:12900,rev:28400,ctr:0.9,cpc:16.8,sets:[['Parents 28-45',12900,28400]]}];
+  const sp=camps.reduce((a,c)=>a+c.sp,0)*f/7,rev=camps.reduce((a,c)=>a+c.rev,0)*f/7;
+  $('#view').innerHTML=`
+  <div class="grid k4">
+   ${kpi({l:'Ad spend',v:sp,prev:sp*.93,t:sp*.95,lower:true,f:INRk})}
+   ${kpi({l:'Purchases from ads',v:rev/402,prev:rev/402*.9,f:n=>Math.round(n).toLocaleString('en-IN')})}
+   ${kpi({l:'Cost per purchase',v:sp/(rev/402),prev:sp/(rev/402)*1.06,t:80,lower:true,f:INR})}
+   ${kpi({l:'ROAS',v:rev/sp,prev:rev/sp*1.07,t:5.5,f:n=>n.toFixed(2)+'×'})}
+  </div>
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Campaigns</h3><div class="sub">Click a campaign to see its ad sets · from the Meta Marketing API (ads_read)</div></div><span class="chip">Synced 18 min ago</span></div>
+   <div class="tw"><table><thead><tr><th>Campaign</th><th class="n">Spend</th><th class="n">Revenue</th><th class="n">ROAS</th><th class="n">CTR</th><th class="n">CPC</th><th>vs 4× target</th></tr></thead><tbody id="ctb">
+   ${camps.map((c,i)=>{const r=c.rev/c.sp;return `<tr class="click" data-i="${i}"><td><b>▸ ${c.n}</b></td><td class="n">${INR(c.sp*f/7)}</td><td class="n">${INR(c.rev*f/7)}</td><td class="n"><b>${r.toFixed(2)}×</b></td><td class="n">${pct(c.ctr)}</td><td class="n">${INR(c.cpc)}</td><td><span class="st ${status(r,4)}">${r>=4?'✓ Profitable':r>=3.6?'! Close':'✕ Losing money'}</span></td></tr>`+c.sets.map(s=>`<tr class="sub-${i}" style="display:none;background:var(--surface-2)"><td style="padding-left:28px">${s[0]}</td><td class="n">${INR(s[1]*f/7)}</td><td class="n">${INR(s[2]*f/7)}</td><td class="n">${(s[2]/s[1]).toFixed(2)}×</td><td></td><td></td><td></td></tr>`).join('')}).join('')}
+   </tbody></table></div></div>
+  <div class="grid k2" style="margin-top:16px">
+   <div class="card"><h3>Top creatives</h3><div class="sub">Ranked by purchases</div>
+    ${[['🪁','Kite reel · 15s','ROAS 6.8×','g'],['🥭','Mango Pop carousel','ROAS 5.9×','g'],['🎁','Diwali combo static','ROAS 1.9×','r']].map(c=>`<div class="sku" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="sw" style="width:44px;height:44px;font-size:22px;background:var(--surface-2)">${c[0]}</span><div style="flex:1"><b>${c[1]}</b></div><span class="st ${c[3]}">${c[2]}</span></div>`).join('')}</div>
+   <div class="card"><h3>Spend vs revenue by campaign</h3><div class="sub">Same scale, side by side</div><div class="chart" id="ac"></div>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Spend</span><span><i style="background:var(--s1)"></i>Revenue</span></div></div>
+  </div>`;
+  document.querySelectorAll('#ctb tr[data-i]').forEach(r=>r.onclick=()=>{const o=document.querySelectorAll('.sub-'+r.dataset.i);const show=o[0].style.display==='none';o.forEach(x=>x.style.display=show?'':'none');r.querySelector('b').textContent=(show?'▾ ':'▸ ')+camps[r.dataset.i].n});
+  colBars($('#ac'),camps.map(c=>c.n.split(' ')[0]),[{n:'Spend',c:'var(--s2)',data:camps.map(c=>c.sp*f/7)},{n:'Revenue',c:'var(--s1)',data:camps.map(c=>c.rev*f/7)}],(v,ax)=>ax?AX(v):INR(v));
+};
+
+VIEWS.social=()=>{
+  const plats=[['Instagram','48.2K','+1.9K','4.6%','312K'],['Facebook','21.7K','+240','1.8%','96K'],['LinkedIn','3.1K','+86','3.2%','14K']];
+  const posts={Mon:[['Reel: Kite drop','pub']],Tue:[['Carousel: Gift guide','pub'],['Story poll','pub']],Wed:[['Reel: Behind the knit','miss']],Thu:[['Static: Mango Pop','pub']],Fri:[['Reel: Desi Dino kids','plan']],Sat:[['UGC repost','plan'],['Story: sale reminder','plan']],Sun:[['LinkedIn: founder note','plan']]};
+  $('#view').innerHTML=`
+  <div class="grid k3">${plats.map(p=>`<div class="card kpi"><div class="lbl"><b style="color:var(--ink)">${p[0]}</b><span class="st g">${p[2]} followers</span></div><div class="val">${p[1]}</div><div class="row"><span>Engagement ${p[3]}</span><span class="muted">Reach ${p[4]}</span></div></div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Content calendar · this week</h3><div class="sub">Planned vs published · 5 of 6 planned posts went out on time</div></div><div class="legend" style="margin:0"><span><i style="background:var(--good)"></i>Published</span><span><i style="background:var(--line-2)"></i>Planned</span><span><i style="background:var(--bad)"></i>Missed</span></div></div>
+   <div class="cal">${Object.entries(posts).map(([d,ps])=>`<div class="day"><div class="dn">${d}</div>${ps.map(p=>`<div class="post ${p[1]}">${p[0]}</div>`).join('')}</div>`).join('')}</div></div>
+  <div class="card" style="margin-top:16px"><h3>Top posts</h3><div class="sub">Linked to sales where a UTM link was used</div><div class="tw"><table><thead><tr><th>Post</th><th>Platform</th><th class="n">Reach</th><th class="n">Engagement</th><th class="n">Orders via link</th></tr></thead><tbody>
+   ${[['Kite Festival reel','Instagram','84,200','7.1%',46],['Gift guide carousel','Instagram','51,900','5.4%',31],['Founder story','LinkedIn','6,400','4.8%',2],['Desi Dino video','Facebook','22,300','2.2%',9]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('')}</tbody></table></div></div>`;
+};
+
+VIEWS.design=()=>{
+  const cols={Idea:[['Holi Splash','Crew','#e94e9b'],['Cricket Fever','Crew','#2f7d32']],Design:[['Lassi Swirl','Ankle','#d9c27a'],['Peacock Pride','No-show','#1d6fa3']],Sample:[['Bandhani Dots','Crew','#c2185b'],['Metro Map','Ankle','#455a64'],['Jalebi Loop','Kids','#f39c12']],Approved:[['Tiffin Box','Ankle','#7cb342']],Live:[['Kite Festival','Crew','#e8613c'],['Mango Pop','Crew','#f2b134']]};
+  $('#view').innerHTML=`
+  <div class="grid k4">
+   ${kpi({l:'New designs this month',v:5,prev:3,t:4,f:n=>n})}
+   ${kpi({l:'Idea to launch',v:23,prev:29,t:25,lower:true,f:n=>n+' days'})}
+   ${kpi({l:'Best launch (30 d)',v:'Kite Festival',f:n=>n})}
+   ${kpi({l:'Highest return design',v:'Rangoli Burst',f:n=>n})}
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Design pipeline</h3><div class="sub">Drag a card to move it to the next stage. Files and comments live on each card.</div>
+   <div class="kan">${Object.entries(cols).map(([c,ts])=>`<div class="col" data-c="${c}"><h4>${c}<span>${ts.length}</span></h4>${ts.map(t=>`<div class="tk" draggable="true"><div class="art" style="background:repeating-linear-gradient(45deg,${t[2]},${t[2]} 8px,${t[2]}cc 8px,${t[2]}cc 16px)"></div><b>${t[0]}</b><small>${t[1]} · Priya</small></div>`).join('')}</div>`).join('')}</div></div>
+  <div class="card" style="margin-top:16px"><h3>Sales and returns per design</h3><div class="sub">Live designs, last 30 days</div><div class="tw"><table><thead><tr><th>Design</th><th class="n">Units sold</th><th class="n">Return rate</th><th>Launched</th></tr></thead><tbody>
+   ${SKUS.map(s=>`<tr><td><div class="sku"><span class="sw" style="background:${s.col}22">${s.emo}</span><b>${s.name}</b></div></td><td class="n">${s.sold*4}</td><td class="n"><span class="st ${s.ret>6?'r':s.ret>4?'a':'g'}">${pct(s.ret)}</span></td><td class="muted">${['Oct','Sep','Nov','Aug','Jul','Oct','Sep','Aug','Jun'][SKUS.indexOf(s)]} 2026</td></tr>`).join('')}</tbody></table></div></div>`;
+  let drag;document.querySelectorAll('.tk').forEach(t=>t.addEventListener('dragstart',()=>{drag=t}));
+  document.querySelectorAll('.col').forEach(c=>{c.addEventListener('dragover',e=>{e.preventDefault();c.classList.add('over')});c.addEventListener('dragleave',()=>c.classList.remove('over'));
+   c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('over');if(drag){c.appendChild(drag);document.querySelectorAll('.col').forEach(x=>x.querySelector('h4 span').textContent=x.querySelectorAll('.tk').length);toast(drag.querySelector('b').textContent+' moved to '+c.dataset.c)}})});
+};
+
+VIEWS.fin=()=>{
+  const f=Math.max(F(),1),rev=212*418*f;
+  const pl=[['Gross revenue',rev],['Discounts & returns',-rev*.14],['Product cost',-rev*.31],['Marketplace & payment fees',-rev*.08],['Shipping',-rev*.1],['Ad spend',-rev*.19],['Other expenses',-rev*.04]];
+  const net=pl.reduce((a,b)=>a+b[1],0);
+  $('#view').innerHTML=`
+  <div class="grid k4">
+   ${kpi({l:'Net profit',v:net,prev:net*.9,t:net*.95,f:INRk})}
+   ${kpi({l:'Margin per order',v:net/(212*f),prev:net/(212*f)*.93,t:60,f:INR})}
+   ${kpi({l:'COD pending',v:284000,prev:251000,t:200000,lower:true,f:INRk})}
+   ${kpi({l:'Payouts pending',v:198500,prev:212000,lower:true,f:INRk})}
+  </div>
+  <div class="grid c21" style="margin-top:16px">
+   <div class="card"><div class="hd"><div><h3>Profit & loss</h3><div class="sub">${rangeTxt().split(' · ')[0]} · every rupee traced back to orders, fees and expenses</div></div><button class="btn sm" id="exp">⇩ Export P&L</button></div>
+    <table><tbody>${pl.map(r=>`<tr><td>${r[0]}</td><td style="width:45%"><div class="track" style="height:10px;background:var(--surface-2);border-radius:4px"><div style="height:100%;width:${Math.abs(r[1])/rev*100}%;background:${r[1]>0?'var(--s1)':'var(--s2)'};border-radius:0 4px 4px 0"></div></div></td><td class="n">${r[1]<0?'− ':''}${INR(Math.abs(r[1]))}</td></tr>`).join('')}
+    <tr><td><b>Net profit</b></td><td></td><td class="n"><b>${INR(net)}</b></td></tr></tbody></table>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Income</span><span><i style="background:var(--s2)"></i>Cost</span></div></div>
+   <div class="card"><h3>Payout reconciliation</h3><div class="sub">Expected vs received</div><table><tbody>
+    ${[['Shopify Payments','₹1,12,400','✓ Matched','g'],['Amazon settlement 26 Nov','₹86,100','! ₹1,240 short','a'],['Delhivery COD remittance','₹74,800','✓ Matched','g'],['Xpressbees COD','₹41,300','✕ 9 days late','r']].map(p=>`<tr><td><b style="font-size:13px">${p[0]}</b><div class="muted" style="font-size:12px">${p[1]}</div></td><td style="text-align:right"><span class="st ${p[3]}">${p[2]}</span></td></tr>`).join('')}</tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Expenses</h3><div class="sub">Add an expense. It flows into the P&L instantly.</div>
+   <div class="form"><label>Date<input type="date" id="ed"></label><label>Category<select id="ec"><option>Packaging</option><option>Salaries</option><option>Photoshoot</option><option>Software</option><option>Rent</option></select></label><label>Description<input id="et" placeholder="e.g. 2,000 gift boxes"></label><label>Amount (₹)<input id="ea" type="number" placeholder="18000"></label><button class="btn pri" id="eadd">Add expense</button></div>
+   <div class="tw"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="n">Amount</th><th>Added by</th></tr></thead><tbody id="etb">
+   <tr><td>28 Nov</td><td>Packaging</td><td>Festive gift boxes</td><td class="n">₹18,500</td><td>Finance · Meera</td></tr><tr><td>25 Nov</td><td>Photoshoot</td><td>Winter collection shoot</td><td class="n">₹42,000</td><td>Finance · Meera</td></tr></tbody></table></div></div>`;
+  $('#ed').valueAsDate=new Date();
+  $('#eadd').onclick=()=>{const a=+$('#ea').value;if(!a){toast('Enter an amount');return}const d=new Date($('#ed').value).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+   $('#etb').insertAdjacentHTML('afterbegin',`<tr style="background:var(--good-bg)"><td>${d}</td><td>${$('#ec').value}</td><td>${$('#et').value||'—'}</td><td class="n">${INR(a)}</td><td>You</td></tr>`);toast('Expense saved · P&L updated');$('#ea').value='';$('#et').value=''};
+  $('#exp').onclick=()=>exportCSV('profit-and-loss',['Line','Amount (INR)'],[...pl.map(r=>[r[0],Math.round(r[1])]),['Net profit',Math.round(net)]]);
+};
+
+VIEWS.cs=()=>{
+  $('#view').innerHTML=`
+  <div class="grid k4">
+   ${kpi({l:'Open complaints',v:12,prev:15,t:10,lower:true,f:n=>n})}
+   ${kpi({l:'Avg resolution time',v:18,prev:26,t:24,lower:true,f:n=>n+' h'})}
+   ${kpi({l:'Return rate',v:4.2,prev:4.6,t:4,lower:true,f:n=>pct(n)})}
+   ${kpi({l:'Refunds this period',v:23400,prev:27100,f:INRk})}
+  </div>
+  <div class="grid k2" style="margin-top:16px">
+   <div class="card"><h3>Return and refund reasons</h3><div class="sub">From return requests and courier RTO codes</div>
+    ${barList([['Size too small',34],['Different colour',21],['Damaged',14],['Late delivery',12],['Changed mind',11],['Wrong item',8]].map(s=>({l:s[0],v:s[1]})),v=>v+'%')}</div>
+   <div class="card"><h3>Issue log</h3><div class="sub">Every issue is linked to its order and SKU</div><table><tbody>
+    ${[['#SC10398','Mango Pop','Size too small · exchange sent','g','Resolved'],['#SC10412','Kite Festival','Received wrong colour','a','In progress'],['#SC10431','Mehndi Swirl','Damaged in transit','r','Escalated'],['#SC10440','Chai Break','Refund not received','a','In progress']].map(i=>`<tr><td><b>${i[0]}</b><div class="muted" style="font-size:12px">${i[1]}</div></td><td>${i[2]}</td><td style="text-align:right"><span class="st ${i[3]}">${i[4]}</span></td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+};
+
+VIEWS.reports=()=>{
+  $('#view').innerHTML=`
+  <div class="grid k2">
+   <div class="card"><h3>Daily summary email · preview</h3><div class="sub">Sent to the founders every morning at 8:00</div>
+    <div class="mail"><div class="mh"><b>From:</b> SocksCarving Dashboard<br><b>Subject:</b> Yesterday at SocksCarving · ₹1.12 L sales, ROAS 4.6×</div>
+    <div class="mb">Good morning 👋<br><br><b>Yesterday:</b> 268 orders · ₹1.12 L net sales (▲ 8% vs same day last week)<br>Ad spend ₹24,300 · ROAS 4.6× (target 5.5×)<br>RTO 11.8% · 14 orders stuck over 3 days<br><br><b>Needs attention</b><br>• Pav Bhaji is out of stock<br>• “Diwali Gifting” ROAS 2.1×, consider pausing<br>• Xpressbees COD remittance 9 days late<br><br><span class="muted">Open the dashboard for details →</span></div></div></div>
+   <div class="card"><h3>Alerts</h3><div class="sub">Each alert goes to the owner of that area · email at launch, WhatsApp optional</div>
+    ${[['Low stock','Any SKU below 10 days of cover','Inventory',1],['ROAS below target','Campaign ROAS under 4× for 2 days','Marketing',1],['Delayed shipment','Order not delivered in 6 days','Operations',1],['RTO spike','RTO above 10% in any state','Operations',1],['Sync failure','Any source fails twice in a row','Admin',1],['Big order','Single order above ₹5,000','Founders',0]].map(a=>`<div class="rule"><label class="sw2"><input type="checkbox" ${a[3]?'checked':''} onchange="toast('${a[0]} alert '+(this.checked?'on':'off'))"><span></span></label><div style="flex:1"><b>${a[0]}</b><div class="muted" style="font-size:12px">${a[1]}</div></div><span class="chip">${a[2]}</span></div>`).join('')}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Scheduled reports</h3><div class="sub">Automatic, no one has to remember</div><table><thead><tr><th>Report</th><th>When</th><th>To</th><th></th></tr></thead><tbody>
+   ${[['Daily summary','Every morning 8:00','Founders'],['Department KPIs vs target','Every Monday 9:00','Department heads'],['Monthly P&L and channel profit','1st of every month','Founders, Finance']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:right"><button class="btn sm" onclick="toast('Test report sent to your email')">Send test</button></td></tr>`).join('')}</tbody></table></div>`;
+};
+
+VIEWS.sync=()=>{
+  const src=[['Shopify','Orders, products, inventory','Webhook · live','2 min ago','g'],['Shiprocket','Shipments, NDR, RTO','Every 15 min · token auto-refresh','6 min ago','g'],['Amazon SP-API','Orders, FBA stock, settlements','Orders 30 min · settlements daily','1 failed · retry 09:30','a'],['Meta Ads','Campaigns, ad sets, creatives','Every 3 h','18 min ago','g'],['Instagram & Facebook','Posts, reels, insights','Every 6 h','2 h ago','g'],['Myntra / AJIO / Flipkart','Orders, returns, settlements','CSV upload','Uploaded yesterday','g']];
+  $('#view').innerHTML=`
+  <div class="card"><h3>Data sources</h3><div class="sub">All data goes into SocksCarving's own database first. Re-syncing never creates duplicates.</div>
+   <div class="src">${src.map((s,i)=>`<div class="srcc"><div class="t"><b>${s[0]}</b><span class="st ${s[4]}">${s[4]==='g'?'✓ Healthy':'! Retrying'}</span></div><div class="l">${s[1]}</div><div class="l">⏱ ${s[2]}</div><div class="l">Last success: <b id="ls${i}">${s[3]}</b></div><button class="btn sm" style="margin-top:10px" onclick="resync(this,${i})">⟳ Re-sync now</button></div>`).join('')}</div></div>
+  <div class="grid k2" style="margin-top:16px">
+   <div class="card"><h3>Unmapped SKUs <span class="st a">2 found</span></h3><div class="sub">Map each channel code to one internal SKU so nothing is counted twice</div><table><tbody>
+    <tr><td><b>B0CK7X21LQ</b><div class="muted" style="font-size:12px">Amazon · "Socks Combo Pack 3"</div></td><td style="text-align:right"><select class="ctl" style="padding:4px" onchange="this.closest('tr').innerHTML='<td colspan=2><span class=&quot;st g&quot;>✓ Mapped</span></td>';toast('SKU mapped · history recalculated')"><option>Map to…</option>${SKUS.map(s=>`<option>${s.id} ${s.name}</option>`).join('')}</select></td></tr>
+    <tr><td><b>MYN-COMBO-04</b><div class="muted" style="font-size:12px">Myntra CSV · 26 Nov</div></td><td style="text-align:right"><select class="ctl" style="padding:4px" onchange="this.closest('tr').innerHTML='<td colspan=2><span class=&quot;st g&quot;>✓ Mapped</span></td>';toast('SKU mapped · history recalculated')"><option>Map to…</option>${SKUS.map(s=>`<option>${s.id} ${s.name}</option>`).join('')}</select></td></tr></tbody></table></div>
+   <div class="card"><h3>Upload a marketplace file</h3><div class="sub">CSV or Excel from Myntra, AJIO or Flipkart · checked before import</div>
+    <label style="display:block;border:2px dashed var(--line-2);border-radius:12px;padding:28px;text-align:center;cursor:pointer;background:var(--surface-2)"><input type="file" accept=".csv,.xlsx" style="display:none" onchange="if(this.files[0])toast('Checked '+this.files[0].name+' · 0 errors · ready to import')"><b>Drop a file or click to choose</b><div class="muted" style="font-size:12px;margin-top:4px">Nothing is uploaded in this prototype</div></label></div>
+  </div>`;
+};
+function resync(b,i){b.innerHTML='<span class="spin">⟳</span> Syncing…';b.disabled=true;setTimeout(()=>{b.innerHTML='✓ Synced';$('#ls'+i).textContent='just now';const c=b.closest('.srcc').querySelector('.st');c.className='st g';c.textContent='✓ Healthy';toast('Sync complete · 0 duplicates')},1400)}
+
+VIEWS.users=()=>{
+  const u=[['Rahul Shah','Founder / Admin','2-step ✓','Today 09:12'],['Neha Patel','Marketing','—','Today 08:55'],['Ravi Desai','Operations','—','Yesterday'],['Amit Joshi','Inventory','—','Today 10:14'],['Priya Mehta','Design','—','Yesterday'],['Meera Iyer','Finance','2-step ✓','28 Nov'],['Sneha Rao','Customer support','—','Today 09:40']];
+  $('#view').innerHTML=`
+  <div class="card"><div class="hd"><div><h3>Users & roles</h3><div class="sub">The admin adds people, changes roles and removes access without a developer. Try “View as” in the top bar.</div></div><button class="btn pri" onclick="toast('Invite sent')">+ Invite user</button></div>
+   <div class="tw"><table><thead><tr><th>Name</th><th>Role</th><th>Security</th><th>Last active</th><th></th></tr></thead><tbody>
+   ${u.map(x=>`<tr><td><b>${x[0]}</b></td><td><select class="ctl" style="padding:4px 6px" onchange="toast('Role changed · logged')">${['Founder / Admin','Marketing','Operations','Inventory','Design','Finance','Customer support'].map(r=>`<option ${r===x[1]?'selected':''}>${r}</option>`).join('')}</select></td><td>${x[2]}</td><td class="muted">${x[3]}</td><td style="text-align:right"><button class="btn sm" onclick="this.closest('tr').style.opacity=.35;toast('Access removed for ${x[0]}')">Remove</button></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="grid k2" style="margin-top:16px">
+   <div class="card"><h3>Who sees what</h3><div class="sub">Checked on the server, not just hidden in the browser</div><table><thead><tr><th>Role</th><th>Profit & costs</th><th>Customer phone</th></tr></thead><tbody>
+    ${[['Founder / Admin','✓','✓'],['Finance','✓','Masked'],['Marketing','—','Masked'],['Operations','—','✓'],['Customer support','—','✓'],['Inventory','—','—'],['Design','—','—']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+   <div class="card"><h3>Activity log</h3><div class="sub">Who changed what, and when</div><table><tbody>
+    ${[['10:14','Amit','added 300 units of Chai Break'],['09:40','Sneha','resolved issue #SC10398'],['09:12','Rahul','changed ROAS target to 5.5×'],['Yesterday','Meera','added expense ₹18,500 packaging']].map(l=>`<tr><td class="muted" style="white-space:nowrap">${l[0]}</td><td><b>${l[1]}</b> ${l[2]}</td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+};
+
+/* boot */
+const h=location.hash.slice(1);if(PAGES.some(p=>p.k===h))state.page=h;
+render();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,200)});
+</script>
+</body>
+</html>
