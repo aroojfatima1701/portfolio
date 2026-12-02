@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rose Noor · Salon Admin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#F6F3EF;--card:#fff;--ink:#2A211C;--ink2:#75685F;--ink3:#A3968C;--line:#ECE4DB;--side:#2E2420;--side2:#3B2F2A;--rose:#B9826B;--rose-l:#F6EAE4;--green:#1F7A54;--green-l:#E3F2EA;--amber:#A86A12;--amber-l:#FCF0DC;--red:#B5473A;--red-l:#F9E5E2;--blue:#3B64A8;--blue-l:#E6EDF8;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.ic{width:18px;height:18px;flex:none}
+.concept{background:#1E1714;color:#CDBDAF;font-size:12px;text-align:center;padding:6px 16px}
+.concept a{color:#F1D3C4}
+
+/* LOGIN */
+.login{min-height:calc(100vh - 30px);display:grid;grid-template-columns:1fr 1fr}
+.login .art{position:relative;background:#2E2420 center/cover no-repeat;display:flex;align-items:flex-end;padding:48px;color:#fff}
+.login .art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,22,18,.1),rgba(30,22,18,.75))}
+.login .art div{position:relative;max-width:420px}
+.login .art h2{font-family:'Marcellus',serif;font-weight:400;font-size:38px;line-height:1.15;margin:0 0 10px}
+.login .art p{opacity:.85;margin:0}
+.login form{display:flex;flex-direction:column;justify-content:center;padding:48px max(24px,8vw);max-width:560px;width:100%;justify-self:center}
+.login .brand{display:flex;align-items:center;gap:12px;margin-bottom:40px}
+.login h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.login .muted{color:var(--ink2);margin:0 0 28px}
+label{display:block;font-size:12.5px;font-weight:700;margin:0 0 6px;color:var(--ink2)}
+.in{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:16px;outline:none;transition:border .2s,box-shadow .2s}
+.in:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(185,130,107,.18)}
+.demo{background:var(--rose-l);border-radius:12px;padding:12px 14px;font-size:13px;color:#7A4A38;margin-bottom:20px}
+@media (max-width:860px){.login{grid-template-columns:1fr}.login .art{min-height:220px;padding:28px}}
+
+.brand svg{width:34px;height:40px;color:currentColor}
+.brand .wm{font-family:'Marcellus',serif;font-size:18px;letter-spacing:.18em;line-height:1}
+.brand .sub{display:block;font-size:9px;letter-spacing:.3em;opacity:.7;margin-top:5px;font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:13.5px;text-decoration:none;transition:.2s;white-space:nowrap}
+.btn--p{background:var(--ink);color:#fff}
+.btn--p:hover{background:#000}
+.btn--g{background:#fff;border:1px solid var(--line)}
+.btn--g:hover{border-color:var(--ink3)}
+.btn--lg{padding:14px 18px;font-size:14.5px;border-radius:12px}
+.btn--sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+
+/* APP */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 30px)}
+.side{background:var(--side);color:#E9DDD2;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .brand{padding:4px 10px 24px;color:#F3EAE1}
+.nav-i{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:0;background:none;text-align:left;color:#CDBDAF;font-weight:600;width:100%}
+.nav-i:hover{background:var(--side2);color:#fff}
+.nav-i[aria-current=page]{background:#F3EAE1;color:var(--ink)}
+.nav-i .badge{margin-left:auto;background:var(--rose);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;font-weight:800}
+.side .sep{height:1px;background:#4B3D36;margin:14px 8px}
+.side .foot{margin-top:auto;font-size:12px;color:#A89688;padding:10px}
+.side .foot a{color:#F1D3C4}
+.main{min-width:0;padding:26px max(20px,2.5vw) 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.top p{margin:2px 0 0;color:var(--ink2)}
+.top .r{display:flex;gap:8px;align-items:center}
+.who{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:13px}
+.who i{width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-style:normal}
+.mtop{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:260px;z-index:50;transform:translateX(-100%);transition:transform .3s}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .mtop{display:flex;align-items:center;justify-content:space-between;background:var(--side);color:#F3EAE1;padding:12px max(16px,env(safe-area-inset-left,0px))}
+  .mtop button{background:none;border:1px solid #5A4A42;color:#fff;border-radius:8px;padding:6px 10px}
+}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.card h3{margin:0 0 4px;font-size:15px}
+.card .sub{color:var(--ink2);font-size:12.5px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .l{font-size:12.5px;color:var(--ink2);font-weight:600;display:flex;justify-content:space-between}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.kpi .d{font-size:12px;color:var(--ink2);margin-top:2px}
+.kpi .d b{color:var(--green)}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px}
+@media (max-width:1100px){.grid2{grid-template-columns:1fr}}
+
+.chart{width:100%;height:220px;display:block}
+.chart text{font-family:var(--sans);font-size:11px;fill:var(--ink2)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:13px}
+.bar .tr{height:10px;background:#F2ECE6;border-radius:999px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--rose);border-radius:999px}
+.bar b{text-align:right;font-size:12.5px}
+
+.tl{display:flex;flex-direction:column}
+.tli{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.tli:last-child{border-bottom:0}
+.tli .tm{font-weight:800;font-size:13px}
+.tli .nm{font-weight:700}
+.tli .sv{color:var(--ink2);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-new{background:var(--amber-l);color:var(--amber)}
+.st-confirmed{background:var(--blue-l);color:var(--blue)}
+.st-done{background:var(--green-l);color:var(--green)}
+.st-cancelled{background:var(--red-l);color:var(--red)}
+.src{font-size:11.5px;color:var(--ink2);font-weight:600}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;overflow-x:auto}
+.seg button{border:0;background:none;border-radius:8px;padding:7px 12px;font-weight:700;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.search{flex:1;min-width:180px;max-width:320px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+table.t{width:100%;border-collapse:collapse;min-width:760px}
+.t th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:800;padding:12px 16px;border-bottom:1px solid var(--line);background:#FBF9F7}
+.t td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr:last-child td{border-bottom:0}
+.t tr:hover td{background:#FCFAF8}
+.t .nm{font-weight:700}
+.t .mut{color:var(--ink2);font-size:12.5px}
+.t select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff;font-size:12.5px}
+.t input.p{width:90px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:right;font-weight:700}
+.t input.p:focus,.t input.tx:focus{outline:2px solid var(--rose);border-color:transparent}
+.t input.tx{width:100%;min-width:160px;border:1px solid transparent;border-radius:8px;padding:6px 8px;font-weight:700;background:transparent}
+.t input.tx:hover{border-color:var(--line)}
+.sw{position:relative;width:38px;height:22px;border-radius:999px;background:#D9CFC5;border:0;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw[aria-checked=true]{background:var(--green)}
+.sw[aria-checked=true]::after{left:19px}
+.cattabs{margin-bottom:14px}
+
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.gi{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gi img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#EDE5DC}
+.gi .b{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.gi.off img{opacity:.35}
+
+.hrs{display:grid;gap:10px;max-width:640px}
+.hr{display:grid;grid-template-columns:120px 1fr 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.hr input[type=time]{border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+@media (max-width:620px){.hr{grid-template-columns:1fr 1fr;}}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;max-width:760px}
+@media (max-width:620px){.form{grid-template-columns:1fr}}
+.note{background:var(--rose-l);color:#7A4A38;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.note a{font-weight:800}
+
+.modal{position:fixed;inset:0;background:rgba(30,22,18,.45);display:grid;place-items:center;z-index:80;padding:16px}
+.modal[hidden]{display:none}
+.modal .box{background:#fff;border-radius:18px;padding:24px;width:min(460px,100%);max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 16px;font-size:18px}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chk label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;margin:0;font-weight:600;color:var(--ink);font-size:12.5px;cursor:pointer}
+.chk input{margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{padding:30px;text-align:center;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="concept">Concept admin panel by <a href="../../../index.html">Arooj Fatima</a> · Sample data, saved only in this browser</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 46"><path d="M2 45V20a18 18 0 0 1 36 0v25" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 45V20.5a14 14 0 0 1 28 0V45" fill="none" stroke="currentColor" stroke-width=".6" opacity=".55"/><path d="M20 15.5c-2.6 0-4.4 1.9-4.4 4.2 0 2.6 2.1 4.3 4.4 4.3s4.4-1.7 4.4-4.3c0-1.3-.6-2.4-1.6-3.1m-2.8.9c-1.2 0-2 .9-2 2s.9 1.9 2 1.9 2-.8 2-1.9" fill="none" stroke="#D49A82" stroke-width="1.2" stroke-linecap="round"/><path d="M20 24v12M20 30c-1.8-2-4.4-2.4-6.2-1.4 1.4 1.8 4 2.2 6.2 1.4zM20 32c1.8-2 4.4-2.4 6.2-1.4-1.4 1.8-4 2.2-6.2 1.4z" fill="none" stroke="#C9A46A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M12 9v11M12 9c-1.5-4-6-4-5-1 .6 1.6 5 1 5 1zm0 0c1.5-4 6-4 5-1-.6 1.6-5 1-5 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+  <div class="art" id="loginArt"><div><h2>Run your salon from one screen.</h2><p>Bookings from the website, today's schedule, prices, packages, photos and opening hours. All in one place.</p></div></div>
+  <form id="loginForm" autocomplete="off">
+    <div class="brand"><svg><use href="#logo"/></svg><span><span class="wm">ROSE NOOR</span><span class="sub">SALON ADMIN</span></span></div>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to manage Rose Noor Ladies Salon.</p>
+    <div class="demo">This is a demo. The details are filled in for you, just press <b>Sign in</b>.</div>
+    <label for="em">Email</label><input class="in" id="em" value="owner@rosenoor.ae" readonly>
+    <label for="pw">Password</label><input class="in" id="pw" type="password" value="demo-password" readonly>
+    <button class="btn btn--p btn--lg" type="submit">Sign in</button>
+    <p class="muted" style="margin-top:20px;font-size:13px"><a href="../">← Back to the website</a></p>
+  </form>
+</div>
+
+<!-- APP -->
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><svg><use href="#logo"/></svg><span><span class="wm">ROSE NOOR</span><span class="sub">SALON ADMIN</span></span></div>
+    <button class="nav-i" data-p="dash"><svg class="ic"><use href="#i-dash"/></svg>Dashboard</button>
+    <button class="nav-i" data-p="book"><svg class="ic"><use href="#i-cal"/></svg>Bookings<span class="badge" id="newBadge" hidden></span></button>
+    <button class="nav-i" data-p="svc"><svg class="ic"><use href="#i-list"/></svg>Services &amp; prices</button>
+    <button class="nav-i" data-p="pkg"><svg class="ic"><use href="#i-gift"/></svg>Packages</button>
+    <button class="nav-i" data-p="gal"><svg class="ic"><use href="#i-img"/></svg>Gallery</button>
+    <button class="nav-i" data-p="hrs"><svg class="ic"><use href="#i-clock"/></svg>Opening hours</button>
+    <button class="nav-i" data-p="set"><svg class="ic"><use href="#i-gear"/></svg>Salon details</button>
+    <div class="sep"></div>
+    <a class="nav-i" href="../" target="_blank" rel="noopener" style="text-decoration:none"><svg class="ic"><use href="#i-ext"/></svg>View website</a>
+    <div class="foot">Changes you make here update the <a href="../" target="_blank" rel="noopener">website</a> straight away.<br><br><button class="btn btn--sm" id="reset" style="background:#3B2F2A;color:#E9DDD2">Reset demo data</button></div>
+  </aside>
+  <div style="min-width:0">
+    <div class="mtop"><div class="brand" style="color:#F3EAE1"><svg><use href="#logo"/></svg><span><span class="wm">ROSE NOOR</span></span></div><button id="menuBtn" type="button">Menu</button></div>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../data.js"></script>
+<script>
+let D=RN.load();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const aed=n=>'AED '+Number(n).toLocaleString('en-US');
+const today=RN.iso(new Date());
+const dayName=iso=>{const d=new Date(iso+'T00:00');const diff=Math.round((d-new Date(today+'T00:00'))/864e5);if(diff===0)return'Today';if(diff===1)return'Tomorrow';if(diff===-1)return'Yesterday';return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+const fmt=s=>{let [h,m]=s.split(':').map(Number);const pm=h>=12;const hh=((h+11)%12)+1;return hh+(m?':'+String(m).padStart(2,'0'):'')+(pm?' PM':' AM')};
+const svcName=id=>(D.services.find(s=>s.id===id)||{en:id}).en;
+const bTotal=b=>RN.total(D,b.services);
+const STATUS={new:'New',confirmed:'Confirmed',done:'Completed',cancelled:'Cancelled'};
+let page='dash', bFilter='upcoming', bSearch='', svcCat='hair';
+function save(msg){RN.save(D);if(msg)toast(msg);badge();}
+function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
+function badge(){const n=D.bookings.filter(b=>b.status==='new').length;const el=$('#newBadge');el.hidden=!n;el.textContent=n;}
+function head(title,sub,right=''){return `<div class="top"><div><h1>${title}</h1><p>${sub}</p></div><div class="r">${right}<span class="who"><i>L</i>Layla · Owner</span></div></div>`;}
+
+/* DASHBOARD */
+function dash(){
+  const done=D.bookings.filter(b=>b.status!=='cancelled');
+  const todays=D.bookings.filter(b=>b.date===today&&b.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time));
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return RN.iso(d)});
+  const rev=days.map(d=>done.filter(b=>b.date===d).reduce((a,b)=>a+bTotal(b),0));
+  const week=rev.reduce((a,b)=>a+b,0);
+  const web=D.bookings.filter(b=>b.source==='website').length, all=D.bookings.length||1;
+  const upcoming=D.bookings.filter(b=>b.date>=today&&b.status!=='cancelled'&&b.status!=='done').length;
+  const newN=D.bookings.filter(b=>b.status==='new').length;
+  const cats={};done.forEach(b=>b.services.forEach(id=>{const s=D.services.find(x=>x.id===id);if(!s)return;cats[s.cat]=(cats[s.cat]||0)+s.price;}));
+  const catRows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);const maxC=catRows.length?catRows[0][1]:1;
+  const W=640,H=220,pad=28,bw=(W-pad*2)/7,max=Math.max(...rev,500);
+  const bars=rev.map((v,i)=>{const h=(H-50)*v/max;const x=pad+i*bw+bw*.22;const y=H-28-h;const lab=new Date(days[i]+'T00:00').toLocaleDateString('en-GB',{weekday:'short'});return `<g><title>${lab}: ${aed(v)}</title><rect x="${x}" y="${y}" width="${bw*.56}" height="${Math.max(h,2)}" rx="4" fill="${i===6?'#9C6652':'#D9B3A3'}"/><text x="${x+bw*.28}" y="${H-10}" text-anchor="middle">${i===6?'Today':lab}</text>${v?`<text x="${x+bw*.28}" y="${y-6}" text-anchor="middle" style="font-weight:700;fill:#2A211C">${v>=1000?(v/1000).toFixed(1)+'k':v}</text>`:''}</g>`}).join('');
+  $('#main').innerHTML=head('Good '+(new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening')+', Layla','Here is how Rose Noor is doing today.',`<a class="btn btn--g" href="../" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>View website</a>`)+
+  (newN?`<div class="note"><span>🔔</span><span><b>${newN} new booking request${newN>1?'s':''}</b> from the website ${newN>1?'are':'is'} waiting for you to confirm. <a href="#" data-go="book" data-f="new">Review now →</a></span></div>`:'')+
+  `<div class="kpis">
+    <div class="card kpi"><div class="l">Today's appointments</div><div class="v">${todays.length}</div><div class="d">${todays.filter(b=>b.status==='done').length} completed so far</div></div>
+    <div class="card kpi"><div class="l">Revenue, last 7 days</div><div class="v">${aed(week)}</div><div class="d"><b>▲ 12%</b> vs previous week (sample)</div></div>
+    <div class="card kpi"><div class="l">Upcoming bookings</div><div class="v">${upcoming}</div><div class="d">${newN} waiting to be confirmed</div></div>
+    <div class="card kpi"><div class="l">Booked via website</div><div class="v">${Math.round(web/all*100)}%</div><div class="d">${web} of ${D.bookings.length} bookings</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Revenue by day</h3><p class="sub">Completed and confirmed bookings, last 7 days (AED)</p><svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Revenue by day"><line x1="${pad}" x2="${W-pad}" y1="${H-28}" y2="${H-28}" stroke="#ECE4DB"/>${bars}</svg></div>
+    <div class="card"><h3>Today's schedule</h3><p class="sub">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><div class="tl">${todays.length?todays.map(b=>`<div class="tli"><span class="tm">${fmt(b.time)}</span><span><span class="nm">${esc(b.name)}</span><br><span class="sv">${b.services.map(svcName).join(', ')}</span></span><span class="pill st-${b.status}">${STATUS[b.status]}</span></div>`).join(''):'<div class="empty">No appointments today.</div>'}</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Latest website bookings</h3><p class="sub">Requests sent from the booking form on your website</p><div class="tl">${D.bookings.filter(b=>b.source==='website').sort((a,b)=>b.created-a.created).slice(0,5).map(b=>`<div class="tli"><span class="tm" style="font-weight:600;color:var(--ink2);font-size:12px">${dayName(b.date)}</span><span><span class="nm">${esc(b.name)}</span><br><span class="sv">${b.services.map(svcName).join(', ')} · ${fmt(b.time)}</span></span><span class="pill st-${b.status}">${STATUS[b.status]}</span></div>`).join('')}</div></div>
+    <div class="card"><h3>Revenue by category</h3><p class="sub">All sample bookings (AED)</p><div class="bars">${catRows.map(([c,v])=>`<div class="bar"><span>${(D.cats.find(x=>x.id===c)||{}).en}</span><span class="tr"><i style="width:${v/maxC*100}%"></i></span><b>${aed(v)}</b></div>`).join('')}</div></div>
+  </div>`;
+}
+
+/* BOOKINGS */
+function bookings(){
+  let list=[...D.bookings];
+  if(bFilter==='upcoming')list=list.filter(b=>b.date>=today&&b.status!=='cancelled'&&b.status!=='done');
+  else if(bFilter==='today')list=list.filter(b=>b.date===today);
+  else if(bFilter!=='all')list=list.filter(b=>b.status===bFilter);
+  if(bSearch)list=list.filter(b=>(b.name+' '+b.phone).toLowerCase().includes(bSearch.toLowerCase()));
+  list.sort((a,b)=>bFilter==='upcoming'||bFilter==='today'?(a.date+a.time).localeCompare(b.date+b.time):(b.date+b.time).localeCompare(a.date+a.time));
+  const F=[['upcoming','Upcoming'],['today','Today'],['new','New'],['done','Completed'],['cancelled','Cancelled'],['all','All']];
+  $('#main').innerHTML=head('Bookings','Every request from your website, plus walk-ins and phone bookings.',`<button class="btn btn--p" id="addB"><svg class="ic"><use href="#i-plus"/></svg>Add booking</button>`)+
+  `<div class="toolbar"><div class="seg">${F.map(([k,l])=>`<button data-bf="${k}" aria-pressed="${bFilter===k}">${l}${k==='new'&&D.bookings.some(b=>b.status==='new')?' ('+D.bookings.filter(b=>b.status==='new').length+')':''}</button>`).join('')}</div><input class="search" id="bs" placeholder="Search name or phone" value="${esc(bSearch)}"></div>
+  <div class="tablewrap"><table class="t"><thead><tr><th>Client</th><th>When</th><th>Services</th><th>Total</th><th>Source</th><th>Status</th></tr></thead><tbody>${list.length?list.map(b=>`<tr><td><div class="nm">${esc(b.name)}</div><div class="mut">${esc(b.phone)}</div></td><td><b>${dayName(b.date)}</b><div class="mut">${fmt(b.time)}</div></td><td>${b.services.map(svcName).join(', ')}</td><td><b>${aed(bTotal(b))}</b></td><td><span class="src">${b.source==='website'?'🌐 Website':b.source==='phone'?'📞 Phone':'🚶 Walk-in'}</span></td><td><select data-bst="${b.id}" aria-label="Status">${Object.entries(STATUS).map(([k,l])=>`<option value="${k}" ${b.status===k?'selected':''}>${l}</option>`).join('')}</select></td></tr>`).join(''):`<tr><td colspan="6" class="empty">No bookings here.</td></tr>`}</tbody></table></div>`;
+  $('#bs').addEventListener('input',e=>{bSearch=e.target.value;const p=e.target.selectionStart;bookings();const n=$('#bs');n.focus();n.setSelectionRange(p,p);});
+  $('#addB').addEventListener('click',addBooking);
+}
+function addBooking(){
+  const slots=[];for(let h=10;h<=21;h++)slots.push(String(h).padStart(2,'0')+':00');
+  $('#mbox').innerHTML=`<h3>Add booking</h3><form id="bf"><label>Client name</label><input class="in" name="name" required placeholder="e.g. Mariam"><label>Phone</label><input class="in" name="phone" placeholder="+971 5x xxx xxxx"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Date</label><input class="in" type="date" name="date" value="${today}" required></div><div><label>Time</label><select class="in" name="time">${slots.map(s=>`<option value="${s}">${fmt(s)}</option>`).join('')}</select></div></div><label>Services</label><div class="chk">${D.services.filter(s=>s.active).map(s=>`<label><input type="checkbox" name="svc" value="${s.id}">${esc(s.en)}</label>`).join('')}</div><label>Source</label><select class="in" name="source"><option value="walk-in">Walk-in</option><option value="phone">Phone</option><option value="website">Website</option></select><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn btn--g" data-close>Cancel</button><button class="btn btn--p">Save booking</button></div></form>`;
+  $('#modal').hidden=false;
+  $('#bf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const sv=f.getAll('svc');if(!sv.length){toast('Choose at least one service');return;}
+    D.bookings.unshift({id:'b'+Date.now(),name:f.get('name'),phone:f.get('phone')||'-',services:sv,date:f.get('date'),time:f.get('time'),status:'confirmed',source:f.get('source'),created:Date.now()});
+    $('#modal').hidden=true;save('Booking added');bookings();});
+}
+
+/* SERVICES */
+function services(){
+  const list=D.services.filter(s=>s.cat===svcCat);
+  $('#main').innerHTML=head('Services & prices','Edit a price or switch a service off. The website menu updates instantly.',`<button class="btn btn--p" id="addS"><svg class="ic"><use href="#i-plus"/></svg>Add service</button>`)+
+  `<div class="note"><span>💡</span><span>Try it: change a price below, then <a href="../#services" target="_blank" rel="noopener">open the website menu</a> to see it live.</span></div>
+  <div class="toolbar cattabs"><div class="seg">${D.cats.map(c=>`<button data-sc="${c.id}" aria-pressed="${svcCat===c.id}">${c.en} (${D.services.filter(s=>s.cat===c.id).length})</button>`).join('')}</div></div>
+  <div class="tablewrap"><table class="t"><thead><tr><th>Service</th><th>Arabic name</th><th>Duration</th><th>Price (AED)</th><th>Popular</th><th>On website</th></tr></thead><tbody>${list.map(s=>`<tr><td><input class="tx" data-se="${s.id}" data-k="en" value="${esc(s.en)}" aria-label="Service name"><div class="mut" style="padding-left:9px">${esc(s.den)}</div></td><td dir="rtl"><input class="tx" data-se="${s.id}" data-k="ar" value="${esc(s.ar)}" aria-label="Arabic name" style="text-align:right"></td><td><span class="mut">${s.min} min</span></td><td><input class="p" type="number" min="0" step="5" data-se="${s.id}" data-k="price" value="${s.price}" aria-label="Price"></td><td><button class="sw" role="switch" aria-checked="${s.pop}" data-st="${s.id}" data-k="pop" aria-label="Popular"></button></td><td><button class="sw" role="switch" aria-checked="${s.active}" data-st="${s.id}" data-k="active" aria-label="Show on website"></button></td></tr>`).join('')}</tbody></table></div>`;
+  $('#addS').addEventListener('click',()=>{
+    $('#mbox').innerHTML=`<h3>Add service</h3><form id="sf"><label>Category</label><select class="in" name="cat">${D.cats.map(c=>`<option value="${c.id}" ${c.id===svcCat?'selected':''}>${c.en}</option>`).join('')}</select><label>Name (English)</label><input class="in" name="en" required placeholder="e.g. Hair spa"><label>Name (Arabic)</label><input class="in" name="ar" dir="rtl" placeholder="مثال: حمام زيت للشعر"><label>Short description</label><input class="in" name="den" placeholder="One line about the service"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Duration (min)</label><input class="in" type="number" name="min" value="45" min="5"></div><div><label>Price (AED)</label><input class="in" type="number" name="price" value="100" min="0"></div></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn btn--g" data-close>Cancel</button><button class="btn btn--p">Add service</button></div></form>`;
+    $('#modal').hidden=false;
+    $('#sf').addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));D.services.push({id:'s'+Date.now(),cat:f.cat,en:f.en,ar:f.ar||f.en,den:f.den||'',dar:f.den||'',min:+f.min||30,price:+f.price||0,pop:false,active:true});svcCat=f.cat;$('#modal').hidden=true;save('Service added to the website');services();});
+  });
+}
+
+/* PACKAGES */
+function packages(){
+  $('#main').innerHTML=head('Packages','Seasonal offers shown on the website. Edit prices or hide an offer.','')+
+  `<div class="tablewrap"><table class="t"><thead><tr><th>Package</th><th>Label</th><th>Price (AED)</th><th>Was (AED)</th><th>On website</th></tr></thead><tbody>${D.offers.map(o=>`<tr><td style="display:flex;gap:12px;align-items:center"><img src="${RN.IMG(o.img,120,120)}" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover"><div><input class="tx" data-oe="${o.id}" data-k="en" value="${esc(o.en)}" aria-label="Package name"><div class="mut" style="padding-left:9px;max-width:380px">${esc(o.den)}</div></div></td><td><input class="tx" data-oe="${o.id}" data-k="tag" value="${esc(o.tag)}" style="min-width:110px" aria-label="Label"></td><td><input class="p" type="number" data-oe="${o.id}" data-k="price" value="${o.price}" aria-label="Price"></td><td><input class="p" type="number" data-oe="${o.id}" data-k="was" value="${o.was}" aria-label="Old price"></td><td><button class="sw" role="switch" aria-checked="${o.active}" data-ot="${o.id}" aria-label="Show on website"></button></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* GALLERY */
+function gallery(){
+  $('#main').innerHTML=head('Gallery','Photos of your work on the website. Hide a photo or move it to the front.','')+
+  `<div class="note"><span>📸</span><span>On the real website the salon uploads its own photos here, or connects Instagram so new posts appear automatically.</span></div>
+  <div class="gg">${D.gallery.map((g,i)=>`<div class="gi ${g.hidden?'off':''}"><img src="${RN.IMG(g.img,400,400)}" alt="${esc(g.en)}" loading="lazy"><div class="b"><span>${esc(g.en)}</span><span style="display:flex;gap:6px">${i?`<button class="btn btn--g btn--sm" data-gf="${i}" title="Move to front">↑</button>`:''}<button class="sw" role="switch" aria-checked="${!g.hidden}" data-gh="${i}" aria-label="Show on website"></button></span></div></div>`).join('')}</div>`;
+}
+
+/* HOURS */
+function hours(){
+  const N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  $('#main').innerHTML=head('Opening hours','Shown on the website. Booking times follow these hours.','')+
+  `<div class="hrs">${[6,0,1,2,3,4,5].map(i=>{const h=D.hours[i];return `<div class="hr"><b>${N[i]}</b><input type="time" data-hr="${i}" data-k="open" value="${h.open}" ${h.closed?'disabled':''} aria-label="${N[i]} opening"><input type="time" data-hr="${i}" data-k="close" value="${h.close}" ${h.closed?'disabled':''} aria-label="${N[i]} closing"><span style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2)"><button class="sw" role="switch" aria-checked="${!h.closed}" data-hc="${i}" aria-label="${N[i]} open"></button>${h.closed?'Closed':'Open'}</span></div>`}).join('')}</div>`;
+}
+
+/* SETTINGS */
+function settings(){
+  const S=D.settings;
+  const F=[['whatsapp','WhatsApp number (for bookings)','971501234567'],['phone','Phone shown on website',''],['instagram','Instagram',''],['address','Address',''],['area','Area',''],['rating','Google rating',''],['reviewsCount','Number of Google reviews','']];
+  $('#main').innerHTML=head('Salon details','Contact details shown across the website.','')+
+  `<div class="card" style="max-width:800px"><form id="setf" class="form">${F.map(([k,l,ph])=>`<div><label for="s-${k}">${l}</label><input class="in" id="s-${k}" name="${k}" value="${esc(S[k])}" placeholder="${ph}"></div>`).join('')}<div style="grid-column:1/-1;display:flex;justify-content:flex-end"><button class="btn btn--p">Save changes</button></div></form></div>`;
+  $('#setf').addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.rating=parseFloat(f.rating)||S.rating;f.reviewsCount=parseInt(f.reviewsCount)||S.reviewsCount;Object.assign(D.settings,f);save('Saved. The website is updated.');});
+}
+
+const PAGES={dash,book:bookings,svc:services,pkg:packages,gal:gallery,hrs:hours,set:settings};
+function go(p){page=p;document.querySelectorAll('.nav-i[data-p]').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p?'page':'false'));PAGES[p]();$('#side').classList.remove('open');window.scrollTo(0,0);try{history.replaceState(null,'','#'+p)}catch(e){}}
+
+document.addEventListener('click',e=>{
+  const n=e.target.closest('.nav-i[data-p]');if(n){go(n.dataset.p);return;}
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();if(g.dataset.f)bFilter=g.dataset.f;go(g.dataset.go);return;}
+  const bf=e.target.closest('[data-bf]');if(bf){bFilter=bf.dataset.bf;bookings();return;}
+  const sc=e.target.closest('[data-sc]');if(sc){svcCat=sc.dataset.sc;services();return;}
+  const st=e.target.closest('[data-st]');if(st){const s=D.services.find(x=>x.id===st.dataset.st);s[st.dataset.k]=!s[st.dataset.k];st.setAttribute('aria-checked',s[st.dataset.k]);save(st.dataset.k==='active'?(s.active?'Now showing on the website':'Hidden from the website'):'Saved');return;}
+  const ot=e.target.closest('[data-ot]');if(ot){const o=D.offers.find(x=>x.id===ot.dataset.ot);o.active=!o.active;ot.setAttribute('aria-checked',o.active);save(o.active?'Package is live':'Package hidden');return;}
+  const gh=e.target.closest('[data-gh]');if(gh){const g=D.gallery[+gh.dataset.gh];g.hidden=!g.hidden;save(g.hidden?'Photo hidden':'Photo visible');gallery();return;}
+  const gf=e.target.closest('[data-gf]');if(gf){const i=+gf.dataset.gf;const [x]=D.gallery.splice(i,1);D.gallery.unshift(x);save('Moved to the front');gallery();return;}
+  const hc=e.target.closest('[data-hc]');if(hc){const h=D.hours[+hc.dataset.hc];h.closed=!h.closed;save('Hours updated');hours();return;}
+  if(e.target.closest('[data-close]')||e.target.id==='modal'){$('#modal').hidden=true;return;}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.bst){const b=D.bookings.find(x=>x.id===t.dataset.bst);b.status=t.value;save('Booking marked '+STATUS[t.value].toLowerCase());if(bFilter!=='all')bookings();return;}
+  if(t.dataset.se){const s=D.services.find(x=>x.id===t.dataset.se);s[t.dataset.k]=t.dataset.k==='price'?Math.max(0,+t.value||0):t.value;save(t.dataset.k==='price'?`${s.en}: price updated to ${aed(s.price)}`:'Saved');return;}
+  if(t.dataset.oe){const o=D.offers.find(x=>x.id===t.dataset.oe);o[t.dataset.k]=(t.dataset.k==='price'||t.dataset.k==='was')?+t.value||0:t.value;save('Package updated');return;}
+  if(t.dataset.hr){D.hours[+t.dataset.hr][t.dataset.k]=t.value;save('Hours updated');return;}
+});
+$('#reset').addEventListener('click',()=>{D=RN.reset();save('Demo data reset');go(page);});
+$('#menuBtn').addEventListener('click',()=>$('#side').classList.toggle('open'));
+$('#loginArt').style.backgroundImage=`url("${RN.IMG(RN.P.reception2,1200)}")`;
+function enter(){$('#login').hidden=true;$('#app').hidden=false;badge();const h=(location.hash||'').slice(1);go(PAGES[h]?h:'dash');}
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();try{sessionStorage.setItem('rn-admin','1')}catch(x){}enter();});
+let ok=false;try{ok=sessionStorage.getItem('rn-admin')==='1'}catch(x){}
+if(ok)enter();
+</script>
+</body>
+</html>
