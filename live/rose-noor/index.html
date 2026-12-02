@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rose Noor Ladies Salon · Ajman</title>
+<meta name="description" content="Concept website for a ladies salon in Ajman: services with prices, WhatsApp booking, gallery and opening hours, in English and Arabic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --bg:#FBF6F3; --bg2:#F5EAE5; --card:#FFFFFF; --ink:#2B1A24; --ink2:#6E5663; --line:#EADBD4;
+  --plum:#6B2E4F; --plum2:#8A3D66; --rose:#E9A6B4; --blush:#F7D9DE; --gold:#B88A4A; --green:#1F8F5F;
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r:18px; --shadow:0 18px 40px -22px rgba(75,25,50,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+[dir=rtl] body, [dir=rtl]{--serif:'Tajawal', system-ui, sans-serif; --sans:'Tajawal', system-ui, sans-serif}
+[dir=rtl] body{font-size:16px}
+img{max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-weight:800;line-height:1.25}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+[dir=rtl] .eyebrow{letter-spacing:0;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 24px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--wa{background:var(--green);color:#fff;box-shadow:0 12px 24px -12px rgba(31,143,95,.7)}
+.btn--plum{background:var(--plum);color:#fff;box-shadow:0 12px 24px -12px rgba(107,46,79,.7)}
+.btn--ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.wa-ic{width:18px;height:18px;flex:none}
+
+/* concept bar */
+.concept{background:var(--ink);color:#F3E3E8;font-size:12.5px;text-align:center;padding:8px 16px}
+.concept a{color:#F7C6D1}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,246,243,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:38px;height:38px}
+.logo b{font-family:var(--serif);font-size:23px;font-weight:700;color:var(--plum);line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);margin-top:3px}
+[dir=rtl] .logo small{letter-spacing:0;font-size:12px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 auto;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;color:var(--ink2);font-size:14px}
+.nav ul a:hover{color:var(--plum)}
+.lang{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--plum);font-size:13px}
+.nav .btn{padding:10px 18px;font-size:14px}
+@media (max-width:900px){.nav ul{display:none}.nav .wrap{justify-content:space-between}.nav .btn span{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,82px);color:var(--plum);margin:16px 0 20px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+[dir=rtl] .hero h1 em{font-style:normal}
+.hero p.lede{font-size:18px;color:var(--ink2);max-width:520px;margin:0 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(31,143,95,.15)}
+.status.closed i{background:#C0504D;box-shadow:0 0 0 4px rgba(192,80,77,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px}
+.facts div b{display:block;font-family:var(--serif);font-size:30px;color:var(--plum);line-height:1}
+[dir=rtl] .facts div b{font-family:var(--sans)}
+.facts div span{font-size:13px;color:var(--ink2)}
+.arch{position:relative;aspect-ratio:4/5;max-width:440px;justify-self:center;width:100%}
+.arch .frame{position:absolute;inset:0;border-radius:220px 220px 26px 26px;background:linear-gradient(160deg,#F4C9D2,#E7A0B1 45%,#A9567C);overflow:hidden;box-shadow:var(--shadow)}
+.arch .frame svg{position:absolute;inset:0;width:100%;height:100%}
+.arch .ring{position:absolute;inset:-16px;border-radius:236px 236px 36px 36px;border:1.5px solid var(--gold);opacity:.55}
+.float{position:absolute;background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:13px;display:flex;gap:10px;align-items:center;animation:bob 5s ease-in-out infinite}
+.float b{display:block;font-size:14px}
+.float .dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--blush)}
+.f1{left:-30px;top:16%}.f2{right:-24px;bottom:14%;animation-delay:-2.5s}
+[dir=rtl] .f1{left:auto;right:-30px}[dir=rtl] .f2{right:auto;left:-24px}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.petal{position:absolute;border-radius:60% 0 60% 0;background:var(--blush);opacity:.6;z-index:-1}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding:40px 0 60px}.arch{max-width:340px}.f1{left:-6px}.f2{right:-6px}[dir=rtl] .f1{right:-6px}[dir=rtl] .f2{left:-6px}}
+
+/* section */
+section.blk{padding:90px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.head h2{font-size:clamp(34px,4.4vw,54px);color:var(--plum);margin-top:8px}
+.head p{max-width:420px;color:var(--ink2);margin:0}
+
+/* services */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.tab[aria-selected=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.svc-grid{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;gap:16px;align-items:center;transition:border-color .2s,box-shadow .2s}
+.svc.on{border-color:var(--plum2);box-shadow:0 0 0 3px rgba(138,61,102,.12)}
+.svc .info{flex:1;min-width:0}
+.svc h3{font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink)}
+.svc p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+.svc .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.svc .price{text-align:end}
+.svc .price b{display:block;font-size:18px;color:var(--plum);white-space:nowrap}
+.svc .price small{font-size:11px;color:var(--ink2)}
+.add{margin-top:8px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.svc.on .add{background:var(--plum);color:#fff}
+.tag-pop{display:inline-block;background:#FFF1D9;color:#8A5A12;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-inline-start:6px;vertical-align:2px}
+
+/* offers */
+.offers{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+@media (max-width:900px){.offers{grid-template-columns:1fr}}
+.offer{border-radius:24px;padding:72px 30px 30px;position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+.offer h3{font-size:30px}
+.offer p{margin:8px 0 16px;font-size:14px}
+.offer .pr{font-weight:700;font-size:15px}
+.offer .pr s{opacity:.6;font-weight:500;margin-inline-start:8px}
+.o1{background:linear-gradient(150deg,#6B2E4F,#3E1830);color:#FBE9EE}
+.o1 h3{color:#F6D7A7}
+.o2{background:var(--blush);color:var(--ink)}
+.o3{background:#EFE3CF;color:var(--ink)}
+.offer .badge{position:absolute;top:22px;inset-inline-start:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.o2 .badge,.o3 .badge{background:#fff;border-color:transparent;color:var(--plum)}
+.offer svg.deco{position:absolute;top:-30px;inset-inline-end:-30px;width:190px;height:190px;opacity:.35}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:14px;grid-auto-flow:dense}
+.gal figure{margin:0;border-radius:20px;overflow:hidden;position:relative}
+.gal figure:nth-child(1){grid-row:span 2}
+.gal figure:nth-child(4){grid-column:span 2}
+.gal figure svg{width:100%;height:100%;display:block;transition:transform .6s}
+.gal figure:hover svg{transform:scale(1.05)}
+.gal figcaption{position:absolute;inset-inline-start:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--plum)}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}.gal figure:nth-child(4){grid-column:span 2}}
+.galnote{margin-top:14px;font-size:13px;color:var(--ink2)}
+
+/* booking */
+.book{background:var(--bg2)}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:900px){.bk{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:24px;padding:28px;border:1px solid var(--line);min-width:0}
+.panel h3{font-family:var(--sans);font-size:15px;font-weight:700;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.panel h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:12.5px}
+.chosen{list-style:none;margin:0 0 6px;padding:0}
+.chosen li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.chosen li button{border:0;background:none;color:var(--ink2);font-size:16px;padding:0 4px}
+.empty{color:var(--ink2);font-size:14px;padding:14px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-top:12px;color:var(--plum)}
+.days,.slots{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.slots{flex-wrap:wrap}
+.day,.slot{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;text-align:center;font-size:13px;color:var(--ink)}
+.day b{display:block;font-size:18px}
+.day[aria-pressed=true],.slot[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.slot[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+label.f{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input.f{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink);margin-bottom:16px}
+input.f:focus{outline:2px solid var(--rose);border-color:var(--rose)}
+.preview{background:#E7F6EC;border-radius:16px;padding:14px 16px;font-size:13.5px;white-space:pre-wrap;color:#173D2A;margin:4px 0 16px;border:1px solid #CBE8D5}
+.preview small{display:block;font-weight:700;margin-bottom:6px;color:var(--green)}
+.panel .btn{width:100%;justify-content:center}
+.hint{font-size:12px;color:var(--ink2);margin-top:10px;text-align:center}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.revs{grid-template-columns:1fr}}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.stars{color:var(--gold);letter-spacing:2px}
+.rev p{font-family:var(--serif);font-size:20px;line-height:1.4;margin:12px 0 18px;color:var(--ink)}
+[dir=rtl] .rev p{font-size:17px}
+.rev .who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
+.rev .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--plum2)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:900px){.visit{grid-template-columns:1fr}}
+.hours{width:100%;border-collapse:collapse;font-size:14.5px}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:end;font-weight:600}
+.hours tr.today td{color:var(--plum);font-weight:700}
+.mapcard{border-radius:24px;overflow:hidden;position:relative;min-height:320px;background:#EFE6E0;border:1px solid var(--line)}
+.mapcard svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .addr{position:absolute;inset-inline:18px;bottom:18px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mapcard .addr div{flex:1;min-width:180px;font-size:14px}
+.mapcard .addr b{display:block;font-size:15px}
+.contact-rows{display:grid;gap:10px;margin-top:22px}
+.crow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg2);border-radius:14px;padding:12px 16px;font-size:14px}
+.crow span{color:var(--ink2)}
+.crow b{direction:ltr;unicode-bidi:embed}
+
+footer{background:var(--ink);color:#D9C6CF;padding:50px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .logo b{color:#F7C6D1}
+footer .logo small{color:#B49AA7}
+.credit{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 16px}
+.credit a{color:#F7C6D1;font-weight:700}
+
+.fab{position:fixed;inset-inline-end:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,143,95,.8);color:#fff}
+.fab svg{width:28px;height:28px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.float{animation:none}}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;opacity:0;transition:.3s;z-index:40;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.cart-pill{display:none}
+</style>
+</head>
+<body>
+<div class="concept" data-t="concept">Concept website designed &amp; built by <a href="../../index.html">Arooj Fatima</a> · Sample salon, prices and reviews for demonstration</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="rose" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#6B2E4F"/><path d="M20 10c4 0 7 3 7 6.5 0 3-2 5-4.5 5.5 2-1 3-2.6 2.6-4.4-.5-2.4-3.5-3.4-5.6-2-2.4 1.6-2 5.4 1 6.6-4 .4-7-2.3-7-5.7C13.5 13 16.5 10 20 10z" fill="#F7C6D1"/><path d="M20 22v9M20 26c-2-2-4.5-2-6-1 1.5 1.6 4 1.8 6 1zM20 27c2-2 4.5-2 6-1-1.5 1.6-4 1.8-6 1z" stroke="#E2C48D" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg><use href="#rose"/></svg><span><b data-t="brand">Rose Noor</b><small data-t="brandsub">Ladies Salon · Ajman</small></span></a>
+    <ul>
+      <li><a href="#services" data-t="n1">Services</a></li>
+      <li><a href="#offers" data-t="n2">Packages</a></li>
+      <li><a href="#gallery" data-t="n3">Gallery</a></li>
+      <li><a href="#reviews" data-t="n4">Reviews</a></li>
+      <li><a href="#visit" data-t="n5">Visit us</a></li>
+    </ul>
+    <button class="lang" type="button" id="lang" aria-label="Switch language">العربية</button>
+    <a class="btn btn--plum" href="#book"><span data-t="bookNow">Book now</span><svg class="wa-ic"><use href="#wa"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <span class="petal" style="width:220px;height:220px;top:-60px;inset-inline-start:-80px"></span>
+  <span class="petal" style="width:140px;height:140px;bottom:20px;inset-inline-start:42%;background:#EFE3CF"></span>
+  <div class="wrap">
+    <div class="rv">
+      <span class="status" id="status"><i></i><span id="statusTxt">Open now · until 10 PM</span></span>
+      <h1 data-t="h1" data-html>Where Ajman ladies come to <em>glow.</em></h1>
+      <p class="lede" data-t="lede">Hair, nails, bridal makeup, henna and brows, by a warm ladies-only team. Pick your services, choose a time, and book on WhatsApp in under a minute.</p>
+      <div class="ctas">
+        <a class="btn btn--wa" href="#book"><svg class="wa-ic"><use href="#wa"/></svg><span data-t="cta1">Book on WhatsApp</span></a>
+        <a class="btn btn--ghost" href="#services" data-t="cta2">See prices</a>
+      </div>
+      <div class="facts">
+        <div><b>4.9 ★</b><span data-t="f1">Google rating</span></div>
+        <div><b>40+</b><span data-t="f2">Services</span></div>
+        <div><b data-t="f3v">100%</b><span data-t="f3">Ladies-only space</span></div>
+      </div>
+    </div>
+    <div class="arch rv">
+      <span class="ring"></span>
+      <div class="frame">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B1A2B"/><stop offset="1" stop-color="#6B2E4F"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+          <rect width="400" height="500" fill="url(#glow)"/>
+          <circle cx="320" cy="90" r="40" fill="#F6D7A7" opacity=".55"/>
+          <path d="M120 500c0-90 30-150 80-170 50 20 80 80 80 170z" fill="#FBE9EE"/>
+          <path d="M150 500c4-60 22-110 50-124 28 14 46 64 50 124z" fill="#F2C3CE"/>
+          <path d="M120 230c-8-90 40-140 90-136 55 4 92 52 82 128-6 50-18 96-12 150-30-20-46-50-50-90 0 40-20 74-46 92 0-48-18-74-36-100-12-16-26-26-28-44z" fill="url(#hair)"/>
+          <ellipse cx="205" cy="228" rx="52" ry="66" fill="#F3C9B4"/>
+          <path d="M152 214c18-40 60-58 104-34-10-34-40-50-70-46-30 4-50 34-34 80z" fill="url(#hair)"/>
+          <path d="M183 232q8-5 16 0M214 232q8-5 16 0" stroke="#3B1A2B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M196 262q10 7 20 0" stroke="#A9465F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="178" cy="250" r="9" fill="#EFA3A7" opacity=".45"/><circle cx="234" cy="250" r="9" fill="#EFA3A7" opacity=".45"/>
+          <circle cx="152" cy="246" r="5" fill="#E2C48D"/>
+          <g fill="#FBE9EE" opacity=".9"><circle cx="70" cy="120" r="3"/><circle cx="92" cy="80" r="2"/><circle cx="330" cy="200" r="2.5"/><circle cx="60" cy="330" r="2"/><circle cx="345" cy="320" r="3"/></g>
+          <g transform="translate(300 380)"><circle r="26" fill="#F7C6D1"/><circle r="15" fill="#E9A6B4"/><circle r="6" fill="#A9567C"/></g>
+          <g transform="translate(86 400) scale(.8)"><circle r="26" fill="#F6D7A7"/><circle r="15" fill="#E2C48D"/><circle r="6" fill="#B88A4A"/></g>
+        </svg>
+      </div>
+      <div class="float f1"><span class="dot">💅</span><span><b data-t="fl1">Gel mani-pedi</b><span data-t="fl1s">from AED 120</span></span></div>
+      <div class="float f2"><span class="dot">👰</span><span><b data-t="fl2">Bridal booked</b><span data-t="fl2s">3 this week</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow" data-t="s_eb">Menu &amp; prices</span><h2 data-t="s_h">Our services</h2></div>
+      <p data-t="s_p">Tap "Add" on anything you'd like. Your picks go straight into the booking form below, with the total.</p>
+    </div>
+    <div class="tabs rv" role="tablist" id="tabs"></div>
+    <div class="svc-grid" id="svcs"></div>
+  </div>
+</section>
+
+<section class="blk" id="offers" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="o_eb">Packages</span><h2 data-t="o_h">This month's favourites</h2></div></div>
+    <div class="offers">
+      <div class="offer o1 rv">
+        <span class="badge" data-t="o1b">Bridal</span>
+        <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#F6D7A7" stroke-width="1.2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="22"/></g></svg>
+        <h3 data-t="o1h">The Bride's Day</h3>
+        <p data-t="o1p">Bridal makeup, hairstyle, henna for hands &amp; feet, and a trial session a week before.</p>
+        <span class="pr" data-t="p1">AED 1,450 <s>AED 1,800</s></span>
+      </div>
+      <div class="offer o2 rv">
+        <span class="badge" data-t="o2b">Weekdays</span>
+        <h3 data-t="o2h">Mani + Pedi Hour</h3>
+        <p data-t="o2p">Gel manicure and spa pedicure, Sunday to Wednesday before 3 PM.</p>
+        <span class="pr" data-t="p2">AED 150 <s>AED 210</s></span>
+      </div>
+      <div class="offer o3 rv">
+        <span class="badge" data-t="o3b">Eid ready</span>
+        <h3 data-t="o3h">Henna &amp; Blow-dry</h3>
+        <p data-t="o3p">Party henna on both hands plus a bouncy blow-dry.</p>
+        <span class="pr" data-t="p3">AED 130 <s>AED 170</s></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="g_eb">Gallery</span><h2 data-t="g_h">Fresh from the chair</h2></div><p data-t="g_p">Real photos of the salon's work go here, updated from the admin panel or straight from Instagram.</p></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="blk book" id="book">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="b_eb">Book in a minute</span><h2 data-t="b_h">Book on WhatsApp</h2></div><p data-t="b_p">No app, no account. Choose your services and time, and we'll confirm on WhatsApp.</p></div>
+    <div class="bk">
+      <div class="panel rv">
+        <h3><i>1</i><span data-t="b1">Your services</span></h3>
+        <ul class="chosen" id="chosen"></ul>
+        <div class="empty" id="empty" data-t="bEmpty">Nothing added yet. Tap "Add" on a service above.</div>
+        <div class="total" id="totalRow" hidden><span data-t="bTotal">Estimated total</span><span id="total">AED 0</span></div>
+        <h3 style="margin-top:26px"><i>2</i><span data-t="b2">Day &amp; time</span></h3>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+      <div class="panel rv">
+        <h3><i>3</i><span data-t="b3">Your details</span></h3>
+        <label class="f" for="nm" data-t="bName">Your name</label>
+        <input class="f" id="nm" autocomplete="name" placeholder="e.g. Fatima">
+        <div class="preview" id="preview"></div>
+        <button class="btn btn--wa" type="button" id="send"><svg class="wa-ic"><use href="#wa"/></svg><span data-t="bSend">Send booking on WhatsApp</span></button>
+        <p class="hint" data-t="bHint">Opens WhatsApp with your message ready. The salon replies to confirm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="reviews">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="r_eb">Reviews</span><h2 data-t="r_h">Loved by our ladies</h2></div><p data-t="r_p">Sample reviews. On the real site these come from the salon's Google reviews.</p></div>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
+
+<section class="blk" id="visit" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="v_eb">Visit us</span><h2 data-t="v_h">Opening hours &amp; location</h2></div></div>
+    <div class="visit">
+      <div class="panel rv">
+        <table class="hours" id="hours"></table>
+        <div class="contact-rows">
+          <div class="crow"><span data-t="cPhone">Phone &amp; WhatsApp</span><b>+971 50 000 0000</b></div>
+          <div class="crow"><span data-t="cIg">Instagram</span><b>@rosenoor.salon</b></div>
+        </div>
+      </div>
+      <div class="mapcard rv">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="400" fill="#F1E8E2"/>
+          <path d="M0 300C120 280 200 330 330 300S520 240 600 260V400H0z" fill="#CFE3EA"/>
+          <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 120H620"/><path d="M180 -10V310"/><path d="M420 -10L470 300"/></g>
+          <g stroke="#fff" stroke-width="6" fill="none"><path d="M0 200H600"/><path d="M300 0V290"/><path d="M60 0L100 290"/><path d="M520 0V260"/></g>
+          <g fill="#E6D8CF"><rect x="200" y="20" width="80" height="80" rx="8"/><rect x="320" y="140" width="80" height="45" rx="8"/><rect x="30" y="140" width="130" height="45" rx="8"/><rect x="440" y="20" width="60" height="80" rx="8"/><rect x="200" y="215" width="80" height="60" rx="8"/></g>
+          <g transform="translate(300 145)"><circle r="34" fill="#6B2E4F" opacity=".15"/><path d="M0-30c-13 0-22 9-22 21 0 16 22 37 22 37s22-21 22-37c0-12-9-21-22-21z" fill="#6B2E4F"/><circle cy="-9" r="8" fill="#F7C6D1"/></g>
+        </svg>
+        <div class="addr">
+          <div><b data-t="addr1">Shop 4, Al Nuaimiya Towers</b><span data-t="addr2">Al Nuaimiya 1, Ajman · Free parking</span></div>
+          <a class="btn btn--plum" style="padding:10px 18px;font-size:14px" href="https://www.google.com/maps/search/Al+Nuaimiya+Ajman" target="_blank" rel="noopener" data-t="dir">Directions ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg><use href="#rose"/></svg><span><b data-t="brand">Rose Noor</b><small data-t="brandsub">Ladies Salon · Ajman</small></span></a>
+    <div class="credit"><span data-t="credit">Concept website by</span> <a href="../../index.html">Arooj Fatima</a> · <span data-t="credit2">Want one for your salon? WhatsApp me.</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="#book" aria-label="Book on WhatsApp"><svg><use href="#wa"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script>
+const SERVICES = {
+  hair:  {icon:'✂️', en:'Hair', ar:'الشعر', items:[
+    ['cut','Haircut & blow-dry','قص وسشوار','Wash, cut and a bouncy finish','غسيل وقص وتصفيف',60,95,1],
+    ['blow','Blow-dry','سشوار','Straight, waves or curls','ناعم أو مموج أو كيرلي',40,60],
+    ['color','Full hair colour','صبغة كاملة','Ammonia-free colour, any length','صبغة بدون أمونيا لجميع الأطوال',120,280],
+    ['bal','Balayage','بالياج','Hand-painted highlights + toner','هايلايت بالرسم اليدوي مع تونر',180,550,1],
+    ['ker','Keratin treatment','علاج الكيراتين','Smooth, frizz-free for months','شعر ناعم بدون هيشان لأشهر',150,450],
+  ]},
+  nails: {icon:'💅', en:'Nails', ar:'الأظافر', items:[
+    ['gm','Gel manicure','مانيكير جل','Shape, cuticle care, gel colour','تشكيل وعناية وجل ملون',45,120,1],
+    ['sp','Spa pedicure','باديكير سبا','Soak, scrub, massage, polish','نقع وتقشير ومساج وطلاء',50,110],
+    ['ext','Gel extensions','تركيب أظافر جل','Full set with your choice of art','طقم كامل مع رسم من اختيارك',90,220],
+    ['art','Nail art (per hand)','رسم أظافر (لكل يد)','From simple lines to 3D','من خطوط بسيطة إلى ثلاثي الأبعاد',20,40],
+  ]},
+  makeup:{icon:'💄', en:'Makeup', ar:'المكياج', items:[
+    ['party','Party makeup','مكياج سهرة','Soft glam or full glam','ناعم أو كامل',60,250,1],
+    ['bridal','Bridal makeup','مكياج عروس','Includes lashes and touch-up kit','يشمل الرموش وعدة لمسات',120,900],
+    ['lash','Lash application','تركيب رموش','Strip lashes for the day','رموش شريطية لليوم',15,50],
+  ]},
+  brows: {icon:'✨', en:'Brows & Threading', ar:'الحواجب والخيط', items:[
+    ['thr','Eyebrow threading','حواجب بالخيط','Clean shape in 10 minutes','تشكيل نظيف في ١٠ دقائق',10,25,1],
+    ['face','Full face threading','خيط الوجه كامل','Brows, upper lip, chin, sides','الحواجب والشارب والذقن والجوانب',25,60],
+    ['lam','Brow lamination','لامينيشن الحواجب','Fuller, brushed-up brows for 6 weeks','حواجب كثيفة ومرفوعة لـ٦ أسابيع',45,180],
+  ]},
+  henna: {icon:'🌿', en:'Henna', ar:'الحناء', items:[
+    ['hh','Henna, both hands','حناء لليدين','Front and back, simple design','الأمام والخلف بتصميم بسيط',30,70,1],
+    ['hb','Bridal henna','حناء العروس','Hands and feet, detailed Khaleeji','اليدين والقدمين بنقش خليجي',150,450],
+  ]},
+  spa:   {icon:'🌸', en:'Face & Spa', ar:'الوجه والسبا', items:[
+    ['hyd','Hydrating facial','تنظيف بشرة مرطب','Deep clean and glow mask','تنظيف عميق وماسك نضارة',60,180,1],
+    ['mor','Moroccan bath','حمام مغربي','Black soap, scrub and steam','صابون أسود وتقشير وبخار',75,200],
+    ['wax','Full arms waxing','واكس اليدين كامل','Gentle honey wax','واكس عسل لطيف',30,70],
+  ]},
+};
+const T = {
+  en:{concept:'Concept website designed & built by <a href="../../index.html">Arooj Fatima</a> · Sample salon, prices and reviews for demonstration',
+    brand:'Rose Noor',brandsub:'Ladies Salon · Ajman',n1:'Services',n2:'Packages',n3:'Gallery',n4:'Reviews',n5:'Visit us',bookNow:'Book now',
+    h1:'Where Ajman ladies come to <em>glow.</em>',lede:'Hair, nails, bridal makeup, henna and brows, by a warm ladies-only team. Pick your services, choose a time, and book on WhatsApp in under a minute.',
+    cta1:'Book on WhatsApp',cta2:'See prices',f1:'Google rating',f2:'Services',f3v:'100%',f3:'Ladies-only space',fl1:'Gel mani-pedi',fl1s:'from AED 120',fl2:'Bridal booked',fl2s:'3 this week',
+    s_eb:'Menu & prices',s_h:'Our services',s_p:'Tap "Add" on anything you\'d like. Your picks go straight into the booking form below, with the total.',
+    o_eb:'Packages',o_h:'This month\'s favourites',o1b:'Bridal',o1h:'The Bride\'s Day',o1p:'Bridal makeup, hairstyle, henna for hands & feet, and a trial session a week before.',
+    o2b:'Weekdays',o2h:'Mani + Pedi Hour',o2p:'Gel manicure and spa pedicure, Sunday to Wednesday before 3 PM.',o3b:'Eid ready',o3h:'Henna & Blow-dry',o3p:'Party henna on both hands plus a bouncy blow-dry.',
+    g_eb:'Gallery',g_h:'Fresh from the chair',g_p:'Real photos of the salon\'s work go here, updated from the admin panel or straight from Instagram.',
+    b_eb:'Book in a minute',b_h:'Book on WhatsApp',b_p:'No app, no account. Choose your services and time, and we\'ll confirm on WhatsApp.',
+    b1:'Your services',bEmpty:'Nothing added yet. Tap "Add" on a service above.',bTotal:'Estimated total',b2:'Day & time',b3:'Your details',bName:'Your name',
+    bSend:'Send booking on WhatsApp',bHint:'Opens WhatsApp with your message ready. The salon replies to confirm.',
+    r_eb:'Reviews',r_h:'Loved by our ladies',r_p:'Sample reviews. On the real site these come from the salon\'s Google reviews.',
+    v_eb:'Visit us',v_h:'Opening hours & location',cPhone:'Phone & WhatsApp',cIg:'Instagram',addr1:'Shop 4, Al Nuaimiya Towers',addr2:'Al Nuaimiya 1, Ajman · Free parking',dir:'Directions ↗',
+    p1:'AED 1,450 <s>AED 1,800</s>',p2:'AED 150 <s>AED 210</s>',p3:'AED 130 <s>AED 170</s>',credit:'Concept website by',credit2:'Want one for your salon? WhatsApp me.',
+    add:'Add',added:'Added ✓',min:'min',from:'AED',popular:'Popular',today:'Today',tmr:'Tomorrow',
+    openNow:'Open now · until 10 PM',closedNow:'Closed now · opens 10 AM',friday:'Friday',
+    days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],dshort:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    hrs:'10 AM – 10 PM',hrsFri:'2 PM – 11 PM',
+    msgHi:'Hello Rose Noor! I\'d like to book:',msgOn:'On',msgAt:'at',msgName:'Name',msgTotal:'Estimated total',msgPrev:'Your WhatsApp message',
+    pickSvc:'Please add at least one service first',pickTime:'Please choose a time',addedT:'added to your booking',
+    gal:['Balayage','Bridal glam','Khaleeji henna','Gel nail art','Soft waves','Brow lamination'],
+    revs:[['The balayage is exactly what I showed them. Booking on WhatsApp took two minutes!','Mariam A.','Al Rashidiya'],['My bridal makeup lasted the whole night. The trial session made me so relaxed.','Hessa K.','Al Jurf'],['Clean, calm and always on time. My Thursday nail ritual now.','Priya S.','Al Nuaimiya']]},
+  ar:{concept:'موقع تجريبي من تصميم وتطوير <a href="../../index.html">أروج فاطمة</a> · الصالون والأسعار والتقييمات للعرض فقط',
+    brand:'روز نور',brandsub:'صالون نسائي · عجمان',n1:'الخدمات',n2:'الباقات',n3:'المعرض',n4:'التقييمات',n5:'زورينا',bookNow:'احجزي الآن',
+    h1:'حيث تتألّق سيدات <em>عجمان.</em>',lede:'شعر وأظافر ومكياج عرائس وحناء وحواجب، مع فريق نسائي ودود. اختاري خدماتك والوقت، واحجزي عبر واتساب في أقل من دقيقة.',
+    cta1:'احجزي عبر واتساب',cta2:'شاهدي الأسعار',f1:'تقييم جوجل',f2:'خدمة',f3v:'١٠٠٪',f3:'مكان نسائي بالكامل',fl1:'مانيكير وباديكير جل',fl1s:'من ١٢٠ درهم',fl2:'حجوزات عرائس',fl2s:'٣ هذا الأسبوع',
+    s_eb:'القائمة والأسعار',s_h:'خدماتنا',s_p:'اضغطي "أضيفي" على أي خدمة، وستظهر مباشرة في نموذج الحجز بالأسفل مع المجموع.',
+    o_eb:'الباقات',o_h:'المفضّلة لهذا الشهر',o1b:'عرائس',o1h:'يوم العروس',o1p:'مكياج عروس وتسريحة وحناء لليدين والقدمين، مع جلسة تجربة قبل أسبوع.',
+    o2b:'أيام الأسبوع',o2h:'ساعة المانيكير والباديكير',o2p:'مانيكير جل وباديكير سبا، من الأحد إلى الأربعاء قبل الساعة ٣ عصراً.',o3b:'جاهزة للعيد',o3h:'حناء وسشوار',o3p:'حناء سهرة لليدين مع سشوار مموج.',
+    g_eb:'المعرض',g_h:'من أعمالنا',g_p:'هنا تظهر صور حقيقية لأعمال الصالون، تُحدَّث من لوحة التحكم أو من إنستغرام مباشرة.',
+    b_eb:'احجزي في دقيقة',b_h:'احجزي عبر واتساب',b_p:'بدون تطبيق أو حساب. اختاري الخدمات والوقت، وسنؤكد عبر واتساب.',
+    b1:'خدماتك',bEmpty:'لم تضيفي شيئاً بعد. اضغطي "أضيفي" على خدمة بالأعلى.',bTotal:'المجموع التقديري',b2:'اليوم والوقت',b3:'بياناتك',bName:'اسمك',
+    bSend:'أرسلي الحجز عبر واتساب',bHint:'يفتح واتساب ورسالتك جاهزة، ويرد الصالون للتأكيد.',
+    r_eb:'التقييمات',r_h:'تحبّه سيداتنا',r_p:'تقييمات تجريبية. في الموقع الحقيقي تأتي من تقييمات جوجل للصالون.',
+    v_eb:'زورينا',v_h:'أوقات العمل والموقع',cPhone:'الهاتف وواتساب',cIg:'إنستغرام',addr1:'محل ٤، أبراج النعيمية',addr2:'النعيمية ١، عجمان · مواقف مجانية',dir:'الاتجاهات ↗',
+    p1:'١٬٤٥٠ درهم <s>١٬٨٠٠ درهم</s>',p2:'١٥٠ درهم <s>٢١٠ درهم</s>',p3:'١٣٠ درهم <s>١٧٠ درهم</s>',credit:'موقع تجريبي من',credit2:'تريدين موقعاً لصالونك؟ راسليني على واتساب.',
+    add:'أضيفي',added:'تمت ✓',min:'دقيقة',from:'درهم',popular:'الأكثر طلباً',today:'اليوم',tmr:'غداً',
+    openNow:'مفتوح الآن · حتى ١٠ مساءً',closedNow:'مغلق الآن · يفتح ١٠ صباحاً',friday:'الجمعة',
+    days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dshort:['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'],
+    hrs:'١٠ص – ١٠م',hrsFri:'٢م – ١١م',
+    msgHi:'مرحباً روز نور! أرغب بحجز:',msgOn:'يوم',msgAt:'الساعة',msgName:'الاسم',msgTotal:'المجموع التقديري',msgPrev:'رسالتك على واتساب',
+    pickSvc:'أضيفي خدمة واحدة على الأقل',pickTime:'اختاري الوقت من فضلك',addedT:'أُضيفت إلى حجزك',
+    gal:['بالياج','مكياج عروس','حناء خليجية','رسم أظافر جل','تموجات ناعمة','لامينيشن الحواجب'],
+    revs:[['البالياج طلع بالضبط مثل الصورة اللي وريتهم إياها. والحجز على واتساب أخذ دقيقتين!','مريم ع.','الراشدية'],['مكياج العرس ثبت طول الليل، وجلسة التجربة ريّحتني كثير.','حصة ك.','الجرف'],['نظيف وهادئ ودايماً في الموعد. صار موعد أظافري كل خميس.','بريا س.','النعيمية']]},
+};
+let L = 'en';
+try{ if(localStorage.getItem('rn-lang')==='ar') L='ar'; }catch(e){}
+const picked = new Map();
+let cat = 'hair', dayIdx = 0, slot = null;
+const $ = s=>document.querySelector(s);
+const num = n => L==='ar' ? n.toLocaleString('ar-EG') : n.toLocaleString('en-US');
+const aed = n => L==='ar' ? num(n)+' درهم' : 'AED '+num(n);
+const SLOTS = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'];
+const fmtSlot = s => { let h=+s.slice(0,2); const pm=h>=12; const hh=((h+11)%12)+1; return L==='ar' ? num(hh)+(pm?' م':' ص') : hh+(pm?' PM':' AM'); };
+const allItems = () => Object.values(SERVICES).flatMap(c=>c.items);
+
+function applyText(){
+  document.documentElement.lang = L; document.documentElement.dir = L==='ar'?'rtl':'ltr';
+  $('#lang').textContent = L==='ar' ? 'English' : 'العربية';
+  document.querySelectorAll('[data-t]').forEach(el=>{ const v=T[L][el.dataset.t]; if(v==null) return; if(/<[a-z]/.test(v)) el.innerHTML=v; else el.textContent=v; });
+  $('#nm').placeholder = L==='ar' ? 'مثال: فاطمة' : 'e.g. Fatima';
+  renderTabs(); renderSvcs(); renderGal(); renderRevs(); renderHours(); renderDays(); renderSlots(); renderCart(); status();
+}
+function renderTabs(){
+  $('#tabs').innerHTML = Object.entries(SERVICES).map(([k,c])=>`<button class="tab" role="tab" aria-selected="${k===cat}" data-k="${k}"><span>${c.icon}</span>${c[L]}</button>`).join('');
+}
+function renderSvcs(){
+  $('#svcs').innerHTML = SERVICES[cat].items.map(([id,en,ar,den,dar,min,price,pop])=>{
+    const on = picked.has(id);
+    return `<div class="svc${on?' on':''}"><div class="info"><h3>${L==='ar'?ar:en}${pop?`<span class="tag-pop">${T[L].popular}</span>`:''}</h3><p>${L==='ar'?dar:den}</p><div class="meta"><span>⏱ ${num(min)} ${T[L].min}</span></div></div><div class="price"><b>${aed(price)}</b><button class="add" data-id="${id}" type="button" aria-pressed="${on}">${on?T[L].added:'+ '+T[L].add}</button></div></div>`;
+  }).join('');
+}
+function renderGal(){
+  const pal=[['#F4C9D2','#A9567C','#6B2E4F'],['#F6D7A7','#E9A6B4','#8A3D66'],['#E8D9C2','#B88A4A','#5B3A1E'],['#F7D9DE','#E57A98','#6B2E4F'],['#EADBD4','#C9938E','#3B1A2B'],['#F1E4D3','#D3A56B','#6B2E4F']];
+  const art=[
+    c=>`<path d="M60 400c0-120 40-260 140-300 100 40 140 180 140 300z" fill="${c[2]}"/><path d="M110 400c10-120 40-220 90-250 50 30 80 130 90 250z" fill="${c[1]}" opacity=".8"/><path d="M150 400c6-90 24-160 50-180 26 20 44 90 50 180z" fill="${c[0]}" opacity=".9"/>`,
+    c=>`<ellipse cx="200" cy="210" rx="70" ry="88" fill="${c[0]}"/><path d="M160 200q14-8 28 0M212 200q14-8 28 0" stroke="${c[2]}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M178 250q22 16 44 0" stroke="${c[1]}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M130 180c0-80 140-80 140 0-10-50-130-50-140 0z" fill="${c[2]}"/>`,
+    c=>`<g fill="none" stroke="${c[2]}" stroke-width="3"><path d="M200 60c40 40 40 90 0 130-40-40-40-90 0-130z"/><circle cx="200" cy="230" r="34"/><circle cx="200" cy="230" r="18"/><path d="M120 300q80-50 160 0M140 330q60-36 120 0"/><path d="M200 264v110"/></g><g fill="${c[1]}"><circle cx="200" cy="230" r="6"/><circle cx="150" cy="150" r="5"/><circle cx="250" cy="150" r="5"/></g>`,
+    c=>`${[0,1,2,3,4].map(i=>`<rect x="${60+i*64}" y="${110+Math.abs(2-i)*18}" width="46" height="150" rx="23" fill="${i%2?c[1]:c[2]}"/><circle cx="${83+i*64}" cy="${150+Math.abs(2-i)*18}" r="8" fill="${c[0]}"/>`).join('')}`,
+    c=>`${[0,1,2,3].map(i=>`<path d="M${80+i*70} 40c40 60-40 120 0 180s-40 120 0 180" stroke="${i%2?c[1]:c[2]}" stroke-width="22" fill="none" stroke-linecap="round"/>`).join('')}`,
+    c=>`<path d="M90 190q110-70 220 0" stroke="${c[2]}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M110 260q90 40 180 0" stroke="${c[1]}" stroke-width="5" fill="none"/><ellipse cx="200" cy="240" rx="40" ry="22" fill="#fff"/><circle cx="200" cy="240" r="16" fill="${c[2]}"/>`,
+  ];
+  $('#gal').innerHTML = T[L].gal.map((g,i)=>`<figure class="rv in"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="400" fill="${pal[i][0]}"/>${art[i](pal[i])}</svg><figcaption>${g}</figcaption></figure>`).join('');
+}
+function renderRevs(){
+  $('#revs').innerHTML = T[L].revs.map(([q,n,a])=>`<div class="rev rv in"><div class="stars">★★★★★</div><p>“${q}”</p><div class="who"><span class="av">${n[0]}</span><span><b style="color:var(--ink)">${n}</b><br>${a}</span></div></div>`).join('');
+}
+function renderHours(){
+  const d=new Date().getDay();
+  $('#hours').innerHTML = [6,0,1,2,3,4,5].map(i=>`<tr class="${i===d?'today':''}"><td>${T[L].days[i]}</td><td>${i===5?T[L].hrsFri:T[L].hrs}</td></tr>`).join('');
+}
+function renderDays(){
+  const now=new Date(); let h='';
+  for(let i=0;i<7;i++){ const dt=new Date(now); dt.setDate(now.getDate()+i);
+    const lab = i===0?T[L].today:i===1?T[L].tmr:T[L].dshort[dt.getDay()];
+    h+=`<button class="day" type="button" data-i="${i}" aria-pressed="${i===dayIdx}">${lab}<b>${num(dt.getDate())}</b></button>`; }
+  $('#days').innerHTML=h;
+}
+function busy(i,s){ return ((i*7 + SLOTS.indexOf(s)*5) % 9)===0; }
+function renderSlots(){
+  const now=new Date(); const dt=new Date(now); dt.setDate(now.getDate()+dayIdx); const fri=dt.getDay()===5;
+  const list = fri ? ['14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00'] : SLOTS;
+  $('#slots').innerHTML = list.map(s=>{ const past = dayIdx===0 && +s.slice(0,2) <= now.getHours(); const dis = past||busy(dayIdx,s);
+    return `<button class="slot" type="button" data-s="${s}" ${dis?'disabled':''} aria-pressed="${slot===s&&!dis}">${fmtSlot(s)}</button>`; }).join('');
+}
+function renderCart(){
+  const items = allItems().filter(x=>picked.has(x[0]));
+  $('#chosen').innerHTML = items.map(x=>`<li><span>${L==='ar'?x[2]:x[1]}</span><span>${aed(x[6])} <button type="button" data-rm="${x[0]}" aria-label="Remove">×</button></span></li>`).join('');
+  $('#empty').hidden = items.length>0; $('#totalRow').hidden = !items.length;
+  const tot = items.reduce((a,x)=>a+x[6],0); $('#total').textContent = aed(tot);
+  $('#preview').innerHTML = `<small>${T[L].msgPrev}</small>`+esc(message());
+}
+function esc(s){ return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function message(){
+  const items = allItems().filter(x=>picked.has(x[0]));
+  const dt=new Date(); dt.setDate(dt.getDate()+dayIdx);
+  const day = T[L].days[dt.getDay()]+' '+num(dt.getDate());
+  const name = $('#nm').value.trim();
+  let m = T[L].msgHi+'\n';
+  m += items.length ? items.map(x=>'• '+(L==='ar'?x[2]:x[1])).join('\n') : '• …';
+  m += `\n${T[L].msgOn} ${day}${slot?' '+T[L].msgAt+' '+fmtSlot(slot):''}`;
+  if(items.length) m += `\n${T[L].msgTotal}: ${aed(items.reduce((a,x)=>a+x[6],0))}`;
+  if(name) m += `\n${T[L].msgName}: ${name}`;
+  return m;
+}
+function status(){
+  const h=new Date().getHours(), fri=new Date().getDay()===5;
+  const open = fri ? (h>=14&&h<23) : (h>=10&&h<22);
+  $('#status').classList.toggle('closed',!open);
+  $('#statusTxt').textContent = open?T[L].openNow:T[L].closedNow;
+}
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1800); }
+
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('.tab'); if(tab){ cat=tab.dataset.k; renderTabs(); renderSvcs(); return; }
+  const add=e.target.closest('.add'); if(add){ const id=add.dataset.id; if(picked.has(id)) picked.delete(id); else { picked.set(id,1); const it=allItems().find(x=>x[0]===id); toast((L==='ar'?it[2]:it[1])+' '+T[L].addedT); } renderSvcs(); renderCart(); return; }
+  const rm=e.target.closest('[data-rm]'); if(rm){ picked.delete(rm.dataset.rm); renderSvcs(); renderCart(); return; }
+  const d=e.target.closest('.day'); if(d){ dayIdx=+d.dataset.i; slot=null; renderDays(); renderSlots(); renderCart(); return; }
+  const s=e.target.closest('.slot'); if(s&&!s.disabled){ slot=s.dataset.s; renderSlots(); renderCart(); return; }
+});
+$('#nm').addEventListener('input',renderCart);
+$('#send').addEventListener('click',()=>{
+  if(!picked.size){ toast(T[L].pickSvc); document.getElementById('services').scrollIntoView(); return; }
+  if(!slot){ toast(T[L].pickTime); return; }
+  window.open('https://wa.me/?text='+encodeURIComponent(message()),'_blank','noopener');
+});
+$('#lang').addEventListener('click',()=>{ L = L==='en'?'ar':'en'; try{localStorage.setItem('rn-lang',L)}catch(e){} applyText(); });
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} }),{threshold:.12}) : null;
+document.querySelectorAll('.rv').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
+applyText();
+</script>
+</body>
+</html>
