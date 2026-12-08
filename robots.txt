@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /live/rose-noor/admin/
+Disallow: /live/fanar/admin.html
+
+Sitemap: https://aroojfatima-portfolio.netlify.app/sitemap.xml
