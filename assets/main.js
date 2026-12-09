@@ -139,7 +139,7 @@
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-copy'), lbl = b.textContent;
       function ok(m) { b.textContent = m; setTimeout(function () { b.textContent = lbl; }, 1500); }
-      function sel() { var el = b.closest('.cway').querySelector('.sel'); var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); ok('Selected'); }
+      function sel() { var el = b.closest('.cway, .pwbox').querySelector('.sel'); var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); ok('Selected'); }
       try { navigator.clipboard.writeText(v).then(function () { ok('Copied ✓'); }, sel); } catch (e) { sel(); }
     });
   });

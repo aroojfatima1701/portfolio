@@ -430,3 +430,6 @@ footer a:hover { color: var(--on-night); }
 .fin-roles dd { margin: 2px 0 0; opacity: .85; }
 .fin-roles p { margin: 0; font-size: 14.5px; opacity: .8; }
 @media (max-width: 760px) { .fin-grid { grid-template-columns: 1fr; } .fin-shot { max-width: 340px; } }
+
+.pwbox { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: fit-content; max-width: 100%; margin-top: 12px; padding: 10px 10px 10px 16px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px dashed var(--line-d2); color: var(--on-night); font-size: 15px; }
+.pwbox b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; letter-spacing: .04em; color: var(--mint); user-select: all; }
