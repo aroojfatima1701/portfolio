@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>D2C Business Dashboard · Prototype · Arooj Fatima</title>
+<title>SocksCarving Dashboard · Proposal prototype · Arooj Fatima</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -168,17 +168,17 @@ footer{margin-top:28px;color:var(--ink-3);font-size:12px;text-align:center}
 <body>
 <div class="login" id="login">
   <div class="lg-l">
-    <div style="font:700 26px Space Grotesk,sans-serif;letter-spacing:.08em">LOOPSY SOCKS</div>
+    <img src="https://sockscarving.in/cdn/shop/files/A2.svg" alt="Sockscarving" onerror="this.outerHTML='<div style=&quot;font:700 26px Space Grotesk;letter-spacing:.08em&quot;>SOCKSCARVING</div>'">
     <div><h2>Every number that runs the business, in one place.</h2><p style="margin-top:14px">Sales, operations, inventory, marketing, design and finance, updated from Shopify, Shiprocket, Amazon and Meta.</p></div>
     <p style="font-size:12px">Prototype by Arooj Fatima · sample data</p>
   </div>
   <div class="lg-r"><div class="lg-box" id="lgbox"></div></div>
 </div>
 
-<div class="banner"><span class="pill">Prototype</span><span>Concept prototype by Arooj Fatima · demo brand “Loopsy Socks” · <b>all names and figures are sample data</b></span></div>
+<div class="banner"><span class="pill">Prototype</span><span>Proposal prototype by Arooj Fatima for SocksCarving · product names and photos from sockscarving.in · <b>all figures are sample data</b></span></div>
 <div class="app">
 <aside>
-  <div class="logo"><span class="fb">LOOPSY SOCKS</span><small>Business dashboard</small></div>
+  <div class="logo"><img src="https://sockscarving.in/cdn/shop/files/A2.svg" alt="Sockscarving" onerror="this.outerHTML='<span class=&quot;fb&quot;>SOCKSCARVING</span>'"><small>Business dashboard</small></div>
   <nav id="nav"></nav>
   <div class="me"><span class="av" id="meav">R</span><div><b style="color:#fff" id="mename">Rahul Shah</b><div style="color:#8f8a80" id="merole">Founder / Admin</div></div><a onclick="signOut()">Sign out</a></div>
 </aside>
@@ -187,12 +187,12 @@ footer{margin-top:28px;color:var(--ink-3);font-size:12px;text-align:center}
     <h1 id="ttl">Founder overview<small id="sub"></small></h1>
     <select class="ctl mobnav" id="mobnav" aria-label="Go to dashboard"></select>
     <div class="seg" id="range"><button data-r="1">Yesterday</button><button data-r="7" class="on">7 days</button><button data-r="30">30 days</button><button data-r="mtd">MTD</button></div>
-    <select class="ctl" id="chan" aria-label="Channel"><option value="all">All channels</option><option value="shopify">Shopify store</option><option value="amazon">Amazon</option><option value="mkt">Myntra / AJIO / Flipkart</option></select>
+    <select class="ctl" id="chan" aria-label="Channel"><option value="all">All channels</option><option value="shopify">Shopify (sockscarving.in)</option><option value="amazon">Amazon</option><option value="mkt">Myntra / AJIO / Flipkart</option></select>
     <label class="tg"><input type="checkbox" id="cmp" checked> vs previous period</label>
     <select class="ctl" id="role" aria-label="View as role"><option value="founder">View as: Founder / Admin</option><option value="marketing">View as: Marketing</option><option value="operations">View as: Operations</option><option value="inventory">View as: Inventory</option><option value="design">View as: Design</option><option value="finance">View as: Finance</option><option value="support">View as: Customer support</option></select>
   </div>
   <div id="view"></div>
-  <footer>Concept prototype · Arooj Fatima, full-stack developer · in the final product every number is read from the brand's own database, filled by Shopify, Shiprocket, Amazon SP-API, Meta and CSV uploads</footer>
+  <footer>Prototype for discussion · Arooj Fatima, full-stack developer · in the final product every number is read from SocksCarving's own database, filled by Shopify, Shiprocket, Amazon SP-API, Meta and CSV uploads</footer>
 </main>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -227,24 +227,24 @@ function M(r=state.range,c=state.chan,prev=false){
   return {d,orders,aov,gross,disc,net,ad,cogs,fees,ship,other,profit,roas:ad?gross/ad:0};
 }
 const PRODUCTS=[
- ['Classic Crew - White','Crew',329,'#f2efe8',.17,620,3.0,'Main WH'],
- ['Cloud Fuzzy - Blush','Fuzzy',666,'#f4c6cf',.14,26,2.6,'Main WH'],
- ['Cosy Furry - Red','Furry',499,'#d8413c',.13,520,2.1,'Main WH'],
- ['Winter Cabin - House','Winter',499,'#8a6a4f',.12,140,3.4,'Main WH'],
- ['Soft Ankle - Rose','Ankle',499,'#d9a3a8',.11,480,1.9,'Amazon FBA'],
- ['Snowline - Dove','Winter',499,'#c9c6c0',.10,0,2.8,'Main WH'],
- ['Classic Crew - Orange','Crew',329,'#f08a3c',.09,340,4.4,'Main WH'],
- ['Everyday Ankle - Sage','Ankle',499,'#a9bc9a',.07,265,3.1,'Amazon FBA'],
- ['Folk Stripe - Green','Crew',499,'#5f9a57',.04,410,7.8,'Main WH'],
- ['Little Steps - Car','Kids',777,'#4f86c6',.03,385,6.2,'Main WH'],
-].map((p,i)=>({id:'LS-'+(101+i),name:p[0],cat:p[1],price:p[2],img:p[3],w:p[4],stock:p[5],ret:p[6],loc:p[7],cost:Math.round(p[2]*[.27,.34,.30,.29,.31,.33,.27,.32,.36,.35][i])}));
+ ['VIBRANT - White','Crew',329,'Copyof34-_VIBRANT_-_White_f19d614c33d0f82e.png',.17,620,3.0,'Ahmedabad WH'],
+ ['Fuzzy Wuzzy - Blush Pink','Fuzzy',666,'Image1_4d98aac0-7b23-42ef-b60b-02ae62c11dcd.jpg',.14,26,2.6,'Ahmedabad WH'],
+ ['Heartline Furry - Red','Furry',499,'9d101e60-db22-49be-a020-565ad454f8ec_9808d201-5d24-46a8-be0e-3cc5553fe2c7-_Heartline_Furry_-_Red_32863633f15478af.png',.13,520,2.1,'Ahmedabad WH'],
+ ['December Stories - House','Winter',499,'Image1_91a54d32-3863-4f04-9ca7-841bd3748f37.jpg',.12,140,3.4,'Ahmedabad WH'],
+ ['Mild Furry Ankle - Dusty Pink','Ankle',499,'Image1_9374ffb3-7ae3-489d-8a3a-2a869af0eac6.jpg',.11,480,1.9,'Amazon FBA'],
+ ['Winter Boho - Dove','Winter',499,'Image1_d80d2605-cd00-41e3-8a66-32b196df1345.jpg',.10,0,2.8,'Ahmedabad WH'],
+ ['VIBRANT - Orange','Crew',329,'Copyof25-_VIBRANT_-_Orange_5623789da3b5ae94.png',.09,340,4.4,'Ahmedabad WH'],
+ ['Socks Affair Ankle - Sage Green','Ankle',499,'Image1_f75ab5e7-4537-487d-99ac-2ae6a5c05ed0.jpg',.07,265,3.1,'Amazon FBA'],
+ ['Folk Edition - Green & Yellow','Crew',499,'Image1_962ed058-c19b-4a67-8932-56273470ec0d.jpg',.04,410,7.8,'Ahmedabad WH'],
+ ['Playdate Edition - Car','Kids',777,'Image1_7e2c14e9-e4a6-42c7-9686-c7a17dcb887c.jpg',.03,385,6.2,'Ahmedabad WH'],
+].map((p,i)=>({id:'SC-'+(101+i),name:p[0],cat:p[1],price:p[2],img:'https://cdn.shopify.com/s/files/1/0789/9217/9492/files/'+p[3]+'?width=120',w:p[4],stock:p[5],ret:p[6],loc:p[7],cost:Math.round(p[2]*[.27,.34,.30,.29,.31,.33,.27,.32,.36,.35][i])}));
 const UPO=1.4;
 const perDay=p=>p.w*212*UPO;
 function skuRows(r=state.range,c=state.chan){const m=M(r,c);const units=m.orders*UPO;
   const raw=PRODUCTS.map(p=>({...p,units:Math.round(units*p.w),rawRev:units*p.w*p.price}));const tot=raw.reduce((a,b)=>a+b.rawRev,0);
   return raw.map(p=>({...p,rev:p.rawRev/tot*m.net}))}
-const PI=p=>`<span class="pimg" style="display:inline-block;background:${p.img};border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)" aria-hidden="true"></span>`;
-const CAMPS=[{n:'Diwali Gifting Combos',sh:.38,roas:2.1,ctr:1.1,cpc:14.2,sets:[['Gifting · Women 25-40',.46,2.3],['Lookalike 2% buyers',.54,1.9]]},{n:'Winter Collection Launch',sh:.27,roas:6.0,ctr:2.4,cpc:7.9,sets:[['Interest · Winter fashion',.47,6.1],['Retargeting 30 d',.53,5.9]]},{n:'Always-on Retargeting',sh:.20,roas:7.2,ctr:3.1,cpc:5.4,sets:[['Cart abandoners 7 d',.54,8.7],['Viewed product 14 d',.46,5.5]]},{n:'Little Steps Kids Awareness',sh:.15,roas:2.2,ctr:.9,cpc:16.8,sets:[['Parents 28-45',1,2.2]]}];
+const PI=p=>`<img class="pimg" src="${p.img}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+const CAMPS=[{n:'Diwali Gifting Combos',sh:.38,roas:2.1,ctr:1.1,cpc:14.2,sets:[['Gifting · Women 25-40',.46,2.3],['Lookalike 2% buyers',.54,1.9]]},{n:'Winter Collection Launch',sh:.27,roas:6.0,ctr:2.4,cpc:7.9,sets:[['Interest · Winter fashion',.47,6.1],['Retargeting 30 d',.53,5.9]]},{n:'Always-on Retargeting',sh:.20,roas:7.2,ctr:3.1,cpc:5.4,sets:[['Cart abandoners 7 d',.54,8.7],['Viewed product 14 d',.46,5.5]]},{n:'Playdate Kids Awareness',sh:.15,roas:2.2,ctr:.9,cpc:16.8,sets:[['Parents 28-45',1,2.2]]}];
 function meta(r=state.range,prev=false){const sp=M(r,'all',prev).ad;const camps=CAMPS.map(c=>({...c,sp:sp*c.sh,rev:sp*c.sh*c.roas*(prev?1.04:1)}));const rev=camps.reduce((a,c)=>a+c.rev,0);const purch=rev/548;return {sp,rev,purch,roas:rev/sp,cpp:sp/purch,camps}}
 
 function status(v,t,lower){const r=lower?t/v:v/t;return r>=1?'g':r>=.9?'a':'r'}
@@ -442,7 +442,7 @@ function skuDrawer(id){const s=PRODUCTS.find(p=>p.id===id);
 
 VIEWS.ops=()=>{
   const m=M();
-  const stuck=[['#LS10482','Cloud Fuzzy - Blush Pink ×2','Delhivery','NDR · customer not reachable',4,'Ravi','Open'],['#LS10477','Classic Crew - White ×3','Blue Dart','Pickup pending',3,'Ravi','In progress'],['#LS10469','Cosy Furry - Red ×1','Xpressbees','RTO initiated',5,'Sneha','Open'],['#LS10455','Winter Cabin - House ×2','Delhivery','Address incomplete',3,'Sneha','Waiting on customer'],['#LS10448','Little Steps - Car ×1','Ekart','In transit 6 days',6,'Ravi','Open'],['#LS10431','Everyday Ankle ×2','Blue Dart','Damaged in transit',4,'Sneha','Escalated'],['#LS10427','Folk Stripe ×1','Xpressbees','NDR · wrong pincode',3,'Ravi','Open']];
+  const stuck=[['#SC10482','Fuzzy Wuzzy - Blush Pink ×2','Delhivery','NDR · customer not reachable',4,'Ravi','Open'],['#SC10477','VIBRANT - White ×3','Blue Dart','Pickup pending',3,'Ravi','In progress'],['#SC10469','Heartline Furry - Red ×1','Xpressbees','RTO initiated',5,'Sneha','Open'],['#SC10455','December Stories - House ×2','Delhivery','Address incomplete',3,'Sneha','Waiting on customer'],['#SC10448','Playdate Edition - Car ×1','Ekart','In transit 6 days',6,'Ravi','Open'],['#SC10431','Socks Affair Ankle ×2','Blue Dart','Damaged in transit',4,'Sneha','Escalated'],['#SC10427','Folk Edition ×1','Xpressbees','NDR · wrong pincode',3,'Ravi','Open']];
   $('#view').innerHTML=`
   <div class="grid k4">
    ${kpi({l:'Orders pending dispatch',v:26,prev:31,t:T.pending,lower:true,f:NUM})}
@@ -487,7 +487,7 @@ VIEWS.inv=()=>{
    <div class="card"><h3>Sell-through by collection</h3><div class="sub">Share of stock sold in the last 30 days</div>
     ${barList([['Winter',58],['Fuzzy',49],['Furry',41],['Ankle',36],['Crew',27],['Kids',12]].map(s=>({l:s[0],v:s[1]})),v=>v+'%')}</div>
    <div class="card"><h3>Stock adjustment log</h3><div class="sub">Every change is logged with who and why</div><table><tbody>
-    ${[['Today 10:14','Amit','+300 Classic Crew - White','Production batch #P-118 received'],['Yesterday 17:40','Amit','−6 Winter Cabin - House','Damaged in warehouse'],['28 Nov 12:02','Sneha','−40 Mild Furry Ankle','Moved to Amazon FBA']].map(l=>`<tr><td class="muted" style="white-space:nowrap">${l[0]}</td><td>${l[1]}</td><td><b>${l[2]}</b><div class="muted" style="font-size:12px">${l[3]}</div></td></tr>`).join('')}</tbody></table></div>
+    ${[['Today 10:14','Amit','+300 VIBRANT - White','Production batch #P-118 received'],['Yesterday 17:40','Amit','−6 December Stories - House','Damaged in warehouse'],['28 Nov 12:02','Sneha','−40 Mild Furry Ankle','Moved to Amazon FBA']].map(l=>`<tr><td class="muted" style="white-space:nowrap">${l[0]}</td><td>${l[1]}</td><td><b>${l[2]}</b><div class="muted" style="font-size:12px">${l[3]}</div></td></tr>`).join('')}</tbody></table></div>
   </div>`;
 };
 
@@ -507,7 +507,7 @@ VIEWS.ads=()=>{
    </tbody></table></div></div>
   <div class="grid k2" style="margin-top:16px">
    <div class="card"><h3>Top creatives</h3><div class="sub">Ranked by purchases</div>
-    ${[[PRODUCTS[3],'Reel · Winter Cabin unboxing',6.8],[PRODUCTS[1],'Carousel · Cloud Fuzzy colours',5.9],[PRODUCTS[9],'Static · Little Steps gift combo',1.9]].map(c=>`<div class="sku" style="padding:8px 0;border-bottom:1px solid var(--line)">${PI(c[0])}<div style="flex:1"><b>${c[1]}</b></div><span class="st ${status(c[2],T.metaRoas)}">ROAS ${c[2]}×</span></div>`).join('')}</div>
+    ${[[PRODUCTS[3],'Reel · December Stories unboxing',6.8],[PRODUCTS[1],'Carousel · Fuzzy Wuzzy colours',5.9],[PRODUCTS[9],'Static · Playdate gift combo',1.9]].map(c=>`<div class="sku" style="padding:8px 0;border-bottom:1px solid var(--line)">${PI(c[0])}<div style="flex:1"><b>${c[1]}</b></div><span class="st ${status(c[2],T.metaRoas)}">ROAS ${c[2]}×</span></div>`).join('')}</div>
    <div class="card"><h3>Spend vs revenue by campaign</h3><div class="sub">Same scale, side by side</div><div class="chart" id="ac"></div>
     <div class="legend"><span><i style="background:var(--s2)"></i>Spend</span><span><i style="background:var(--s1)"></i>Revenue</span></div></div>
   </div>`;
@@ -517,25 +517,25 @@ VIEWS.ads=()=>{
 
 VIEWS.social=()=>{
   const plats=[['Instagram','48.2K','+1.9K','4.6%','312K'],['Facebook','21.7K','+240','1.8%','96K'],['LinkedIn','3.1K','+86','3.2%','14K']];
-  const posts={Mon:[['Reel: Winter Cabin drop','pub']],Tue:[['Carousel: Gift guide','pub'],['Story poll: pick a colour','pub']],Wed:[['Reel: How we knit','miss']],Thu:[['Static: Cloud Fuzzy','pub']],Fri:[['Reel: Little Steps for kids','plan']],Sat:[['UGC repost','plan'],['Story: sale reminder','plan']],Sun:[['LinkedIn: founder note','plan']]};
+  const posts={Mon:[['Reel: December Stories drop','pub']],Tue:[['Carousel: Gift guide','pub'],['Story poll: pick a colour','pub']],Wed:[['Reel: How we knit','miss']],Thu:[['Static: Fuzzy Wuzzy','pub']],Fri:[['Reel: Playdate for kids','plan']],Sat:[['UGC repost','plan'],['Story: sale reminder','plan']],Sun:[['LinkedIn: founder note','plan']]};
   $('#view').innerHTML=`
   <div class="grid k3">${plats.map(p=>`<div class="card kpi"><div class="lbl"><b style="color:var(--ink)">${p[0]}</b><span class="st g">${p[2]} followers</span></div><div class="val">${p[1]}</div><div class="row"><span>Engagement ${p[3]}</span><span class="muted">Reach ${p[4]}</span></div></div>`).join('')}</div>
   <div class="card" style="margin-top:16px"><div class="hd"><div><h3>Content calendar · this week</h3><div class="sub">Planned vs published · 4 of 5 posts due so far went out on time</div></div><div class="legend" style="margin:0"><span><i style="background:var(--good)"></i>Published</span><span><i style="background:var(--line-2)"></i>Planned</span><span><i style="background:var(--bad)"></i>Missed</span></div></div>
    <div class="cal">${Object.entries(posts).map(([d,ps])=>`<div class="day"><div class="dn">${d}</div>${ps.map(p=>`<div class="post ${p[1]}">${p[0]}</div>`).join('')}</div>`).join('')}</div></div>
   <div class="card" style="margin-top:16px"><h3>Top posts</h3><div class="sub">Linked to orders where a UTM link was used</div><div class="tw"><table><thead><tr><th>Post</th><th>Platform</th><th class="n">Reach</th><th class="n">Engagement</th><th class="n">Orders via link</th></tr></thead><tbody>
-   ${[['Winter Cabin reel','Instagram','84,200','7.1%',46],['Gift guide carousel','Instagram','51,900','5.4%',31],['Founder story','LinkedIn','6,400','4.8%',2],['Little Steps kids video','Facebook','22,300','2.2%',9]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('')}</tbody></table></div></div>`;
+   ${[['December Stories reel','Instagram','84,200','7.1%',46],['Gift guide carousel','Instagram','51,900','5.4%',31],['Founder story','LinkedIn','6,400','4.8%',2],['Playdate kids video','Facebook','22,300','2.2%',9]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('')}</tbody></table></div></div>`;
 };
 
 VIEWS.design=()=>{
   const im=i=>PRODUCTS[i].img.replace('width=120','width=300');
-  const cols={Idea:[['Holi Colour Pop','Crew',null],['Monsoon Stripes','Ankle',null]],Design:[['Snowline - Pine Tree','Winter',null],['Folk Stripe - Indigo','Crew',null]],Sample:[['Cosy Furry - Lilac','Furry',null],['Little Steps - Dino','Kids',null],['Cloud Fuzzy - Mint','Fuzzy',null]],Approved:[['Winter Cabin - Cookie','Winter',null]],Live:[['Winter Cabin - House','Winter',im(3)],['Cloud Fuzzy - Blush Pink','Fuzzy',im(1)]]};
+  const cols={Idea:[['Holi Colour Pop','Crew',null],['Monsoon Stripes','Ankle',null]],Design:[['Winter Boho - Pine Tree','Winter',null],['Folk Edition - Indigo','Crew',null]],Sample:[['Heartline Furry - Lilac','Furry',null],['Playdate - Dino','Kids',null],['Fuzzy Wuzzy - Mint','Fuzzy',null]],Approved:[['December Stories - Cookie','Winter',null]],Live:[['December Stories - House','Winter',im(3)],['Fuzzy Wuzzy - Blush Pink','Fuzzy',im(1)]]};
   const rows=skuRows('30',state.chan).sort((a,b)=>b.units-a.units);
   $('#view').innerHTML=`
   <div class="grid k4">
    ${kpi({l:'New designs this month',v:5,prev:3,t:T.designs,f:NUM})}
    ${kpi({l:'Idea to launch',v:23,prev:29,t:T.launchDays,lower:true,f:n=>n+' days'})}
    ${kpi({l:'Best seller (30 days)',v:rows[0].name.split(' - ')[0],f:n=>n})}
-   ${kpi({l:'Highest return rate',v:'Folk Stripe',f:n=>n})}
+   ${kpi({l:'Highest return rate',v:'Folk Edition',f:n=>n})}
   </div>
   <div class="card" style="margin-top:16px"><h3>Design pipeline</h3><div class="sub">Drag a card to move it to the next stage · files and comments live on each card · upcoming design names are examples</div>
    <div class="kan">${Object.entries(cols).map(([c,ts])=>`<div class="col" data-c="${c}"><h4>${c}<span>${ts.length}</span></h4>${ts.map(t=>`<div class="tk" draggable="true"><div class="art" style="${t[2]?`background-image:url('${t[2]}')`:'background:repeating-linear-gradient(45deg,#f3efe6,#f3efe6 8px,#ebe5d8 8px,#ebe5d8 16px)'}"></div><b>${t[0]}</b><small>${t[1]} · Priya</small></div>`).join('')}</div>`).join('')}</div></div>
@@ -586,7 +586,7 @@ VIEWS.cs=()=>{
    <div class="card"><h3>Return and refund reasons</h3><div class="sub">From return requests and courier RTO codes</div>
     ${barList([['Size too small',34],['Different colour',21],['Damaged',14],['Late delivery',12],['Changed mind',11],['Wrong item',8]].map(s=>({l:s[0],v:s[1]})),v=>v+'%')}</div>
    <div class="card"><h3>Issue log</h3><div class="sub">Every issue is linked to its order and product</div><table><tbody>
-    ${[['#LS10398','Classic Crew - White','Size too small · exchange sent','g','Resolved'],['#LS10412','Cloud Fuzzy - Blush Pink','Received a different colour','a','In progress'],['#LS10431','Everyday Ankle','Damaged in transit','r','Escalated'],['#LS10440','Cosy Furry - Red','Refund not received','a','In progress']].map(i=>`<tr><td><b>${i[0]}</b><div class="muted" style="font-size:12px">${i[1]}</div></td><td>${i[2]}</td><td style="text-align:right"><span class="st ${i[3]}">${i[4]}</span></td></tr>`).join('')}</tbody></table></div>
+    ${[['#SC10398','VIBRANT - White','Size too small · exchange sent','g','Resolved'],['#SC10412','Fuzzy Wuzzy - Blush Pink','Received a different colour','a','In progress'],['#SC10431','Socks Affair Ankle','Damaged in transit','r','Escalated'],['#SC10440','Heartline Furry - Red','Refund not received','a','In progress']].map(i=>`<tr><td><b>${i[0]}</b><div class="muted" style="font-size:12px">${i[1]}</div></td><td>${i[2]}</td><td style="text-align:right"><span class="st ${i[3]}">${i[4]}</span></td></tr>`).join('')}</tbody></table></div>
   </div>`;
 };
 
@@ -595,7 +595,7 @@ VIEWS.reports=()=>{
   $('#view').innerHTML=`
   <div class="grid k2">
    <div class="card"><h3>Daily summary email · preview</h3><div class="sub">Sent to the founders every morning at 8:00 · built from yesterday's numbers</div>
-    <div class="mail"><div class="mh"><b>From:</b> Loopsy Socks Dashboard<br><b>Subject:</b> Yesterday · ${INRk(y.net)} net sales, ${NUM(y.orders)} orders</div>
+    <div class="mail"><div class="mh"><b>From:</b> SocksCarving Dashboard<br><b>Subject:</b> Yesterday · ${INRk(y.net)} net sales, ${NUM(y.orders)} orders</div>
     <div class="mb">Good morning 👋<br><br><b>Yesterday:</b> ${NUM(y.orders)} orders · ${INRk(y.net)} net sales · net profit ${INRk(y.profit)}<br>Ad spend ${INR(y.ad)} · Meta ROAS ${ym.roas.toFixed(1)}× (target ${T.metaRoas}×)<br>RTO 11.8% (target ${T.rto}%) · 7 orders stuck for 3+ days<br><br><b>Needs attention</b><br>${oos.map(p=>'• '+p.name+' is out of stock<br>').join('')}• “Diwali Gifting Combos” ROAS 2.1×, consider pausing<br>• Xpressbees COD remittance is 9 days late<br><br><span class="muted">Open the dashboard for details →</span></div></div></div>
    <div class="card"><h3>Alerts</h3><div class="sub">Each alert goes to the owner of that area · email at launch, WhatsApp as an option</div>
     ${[['Low stock','Any product below '+T.cover+' days of cover','Inventory',1],['ROAS below target','Campaign ROAS under '+T.metaRoas+'× for 2 days','Marketing',1],['Delayed shipment','Order not delivered in 6 days','Operations',1],['RTO spike','RTO above '+T.rto+'% in any state','Operations',1],['Sync failure','Any source fails twice in a row','Admin',1],['Big order','Single order above ₹5,000','Founders',0]].map(a=>`<div class="rule"><label class="sw2"><input type="checkbox" ${a[3]?'checked':''} onchange="toast('${a[0]} alert '+(this.checked?'on':'off'))"><span></span></label><div style="flex:1"><b>${a[0]}</b><div class="muted" style="font-size:12px">${a[1]}</div></div><span class="chip">${a[2]}</span></div>`).join('')}</div>
@@ -620,7 +620,7 @@ VIEWS.targets=()=>{
 VIEWS.sync=()=>{
   const src=[['Shopify','Orders, products, inventory, customers','GraphQL Admin API + webhooks · live','2 min ago','g'],['Shiprocket','Shipments, tracking, NDR, RTO','Webhooks + every 15 min · token auto-refresh','6 min ago','g'],['Amazon SP-API','Orders, FBA stock, returns, settlements','Orders 30 min · settlements daily','1 failed · retry 09:30','a'],['Meta Ads','Campaigns, ad sets, creatives','Marketing API · every 3 h','18 min ago','g'],['Instagram & Facebook','Page, post and reel insights','Every 6 h','2 h ago','g'],['Myntra / AJIO / Flipkart','Orders, returns, settlements','CSV / Excel upload','Uploaded yesterday','g']];
   $('#view').innerHTML=`
-  <div class="card"><h3>Data sources</h3><div class="sub">All data lands in the brand's own database first, raw responses are kept, and re-syncing never creates duplicates</div>
+  <div class="card"><h3>Data sources</h3><div class="sub">All data lands in SocksCarving's own database first, raw responses are kept, and re-syncing never creates duplicates</div>
    <div class="src">${src.map((s,i)=>`<div class="srcc"><div class="t"><b>${s[0]}</b><span class="st ${s[4]}">${s[4]==='g'?'✓ Healthy':'! Retrying'}</span></div><div class="l">${s[1]}</div><div class="l">⏱ ${s[2]}</div><div class="l">Last success: <b id="ls${i}">${s[3]}</b></div><button class="btn sm" style="margin-top:10px" onclick="resync(this,${i})">⟳ Re-sync now</button></div>`).join('')}</div></div>
   <div class="grid k2" style="margin-top:16px">
    <div class="card"><h3>Unmapped SKUs <span class="st a">2 found</span></h3><div class="sub">Map each channel code to one internal SKU so nothing is counted twice</div><table><tbody>
@@ -640,16 +640,16 @@ VIEWS.users=()=>{
   <div class="grid k2" style="margin-top:16px">
    <div class="card"><h3>Security</h3><div class="sub">As in the requirement document</div>
     ${[['Two-step verification for admins','Required for Founder / Admin and Finance',1],['Mask customer phone and address','For roles that do not need them',1],['Daily automatic backup','Restore tested monthly · last backup 03:00 today',1],['Separate test and live versions','Changes are tested before they go live',1]].map(a=>`<div class="rule"><label class="sw2"><input type="checkbox" ${a[2]?'checked':''} onchange="toast('Setting saved')"><span></span></label><div style="flex:1"><b>${a[0]}</b><div class="muted" style="font-size:12px">${a[1]}</div></div></div>`).join('')}
-    <div style="margin-top:12px;font-size:12.5px" class="muted">API keys are encrypted on the server and never reach the browser. Code, hosting, domain and developer accounts are in the brand's own name.</div></div>
+    <div style="margin-top:12px;font-size:12.5px" class="muted">API keys are encrypted on the server and never reach the browser. Code, hosting, domain and developer accounts are in SocksCarving's name.</div></div>
    <div class="card"><h3>Who sees what</h3><div class="sub">Checked on the server, not just hidden in the browser</div><table><thead><tr><th>Role</th><th>Profit & costs</th><th>Customer phone</th></tr></thead><tbody>
     ${[['Founder / Admin','✓','✓'],['Finance','✓','Masked'],['Marketing','—','Masked'],['Operations','—','✓'],['Customer support','—','✓'],['Inventory','—','—'],['Design','—','—']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
   </div>
   <div class="card" style="margin-top:16px"><h3>Activity log</h3><div class="sub">Who changed what, and when</div><table><tbody>
-    ${[['10:14','Amit Joshi','added 300 units of Classic Crew - White'],['09:40','Sneha Rao','resolved issue #LS10398'],['09:12','Rahul Shah','changed the Meta ROAS target to '+T.metaRoas+'×'],['Yesterday','Meera Iyer','added a ₹18,500 packaging expense']].map(l=>`<tr><td class="muted" style="white-space:nowrap;width:110px">${l[0]}</td><td><b>${l[1]}</b> ${l[2]}</td></tr>`).join('')}</tbody></table></div>`;
+    ${[['10:14','Amit Joshi','added 300 units of VIBRANT - White'],['09:40','Sneha Rao','resolved issue #SC10398'],['09:12','Rahul Shah','changed the Meta ROAS target to '+T.metaRoas+'×'],['Yesterday','Meera Iyer','added a ₹18,500 packaging expense']].map(l=>`<tr><td class="muted" style="white-space:nowrap;width:110px">${l[0]}</td><td><b>${l[1]}</b> ${l[2]}</td></tr>`).join('')}</tbody></table></div>`;
 };
 
-function loginStep1(){$('#lgbox').innerHTML=`<h3>Sign in</h3><div class="muted">Loopsy Socks business dashboard</div>
-  <label for="lge">Work email</label><input id="lge" type="email" value="rahul@loopsy.example" autocomplete="off">
+function loginStep1(){$('#lgbox').innerHTML=`<h3>Sign in</h3><div class="muted">SocksCarving business dashboard</div>
+  <label for="lge">Work email</label><input id="lge" type="email" value="rahul@sockscarving.in" autocomplete="off">
   <label for="lgp">Password</label><input id="lgp" type="password" value="demo-password" autocomplete="off">
   <button class="btn pri" id="lg1">Continue</button>
   <div class="lg-note">Prototype: details are pre-filled, just press Continue · <a id="lgskip">skip sign-in</a></div>`;
