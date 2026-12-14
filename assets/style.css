@@ -435,3 +435,5 @@ footer a:hover { color: var(--on-night); }
 
 .pwbox { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: fit-content; max-width: 100%; margin-top: 12px; padding: 10px 10px 10px 16px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px dashed var(--line-d2); color: var(--on-night); font-size: 15px; }
 .pwbox b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; letter-spacing: .04em; color: var(--mint); user-select: all; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
