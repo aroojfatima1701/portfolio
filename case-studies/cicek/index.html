@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Çiçek Case Study · Arooj Fatima</title>
+<link rel="canonical" href="https://aroojfatima-portfolio.netlify.app/case-studies/cicek/">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Case study: Çiçek, a concept eastern-wear brand and custom WooCommerce theme for Pakistan, with a bud wordmark, collection hero, size buttons, WhatsApp ordering, cash on delivery and one-click demo setup. By Arooj Fatima.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* Çiçek case study, in the store's own look: cream pages with the flower pattern, sage bands, rose and saffron accents.
+   One light look on purpose, like the storefront. */
+:root {
+  --cream: #F4F0E6; --paper: #FBF9F3; --sand: #ECE5D5; --sage: #4F6146; --sage-deep: #3D4C36; --night: #2C3826;
+  --rose: #B9677D; --rose-soft: #F2B8C6; --saffron: #D9772B; --mint: #DCE6D2;
+  --ink: #26301F; --muted: #59614F; --soft: #7A8270; --line: rgba(38, 48, 31, .14);
+  --on-dark: #DCE6D2; --line-dark: rgba(220, 230, 210, .2); --white: #FFFFFF;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Montserrat', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --text: 680px; --wide: 1200px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.7; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; }
+
+.band { padding-block: clamp(64px, 9vw, 120px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.band--sand { background: var(--sand); }
+.band--sage { background: var(--sage); color: var(--white); }
+.band--night { background: var(--night); color: var(--white); }
+.band--pattern { background: linear-gradient(rgba(244, 240, 230, .88), rgba(244, 240, 230, .88)), url("brand/cicek-pattern.svg") repeat; background-size: auto, 200px 240px; }
+.wide { max-width: var(--wide); margin: 0 auto; }
+.col { max-width: var(--text); }
+.stack { display: grid; gap: 22px; }
+
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--rose); }
+.band--sage .eyebrow, .band--night .eyebrow { color: #F2C08F; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.04; letter-spacing: -0.005em; }
+h1 { font-size: clamp(3rem, 1.6rem + 5.4vw, 6rem); }
+h2 { font-size: clamp(2.3rem, 1.5rem + 2.6vw, 3.6rem); }
+h3 { font-size: 1.6rem; line-height: 1.2; }
+em.hl { font-style: italic; font-weight: 500; color: var(--rose); }
+.band--sage em.hl, .band--night em.hl { color: var(--rose-soft); }
+p { margin: 0; }
+.lede { font-size: clamp(1.06rem, 1rem + .35vw, 1.2rem); color: var(--muted); }
+.band--sage .lede, .band--night .lede { color: var(--on-dark); }
+.muted { color: var(--muted); }
+.band--sage .muted, .band--night .muted { color: var(--on-dark); }
+
+/* Opening */
+.open { padding-top: clamp(24px, 4vw, 44px); position: relative; overflow: hidden; }
+.open__mark { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(40px, 7vw, 76px); }
+.open__mark img { width: 170px; height: auto; }
+.open__mark .by { margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.open__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
+.facts { margin: 0; display: grid; border-top: 2px solid var(--sage); background: rgba(251, 249, 243, .85); }
+.facts div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; padding-top: 3px; color: var(--soft); }
+.facts dd { margin: 0; font-size: 15px; }
+@media (max-width: 860px) { .open__grid { grid-template-columns: minmax(0, 1fr); } .open__mark .by { display: none; } }
+.hero-shot { margin-top: clamp(44px, 7vw, 80px); }
+
+/* Screens */
+.shot img { width: 100%; }
+.shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 80px -42px rgba(38, 48, 31, .55); background: var(--white); max-width: 100%; }
+.band--sage .shot, .band--night .shot { border-color: rgba(255, 255, 255, .12); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .55); }
+figure { margin: 0; display: grid; gap: 14px; min-width: 0; }
+figcaption { font-size: 14.5px; color: var(--muted); max-width: 66ch; }
+.band--sage figcaption, .band--night figcaption { color: var(--on-dark); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start; }
+@media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); align-items: start; }
+@media (max-width: 860px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.phone { border-radius: 30px; padding: 7px; background: var(--night); box-shadow: 0 30px 60px -24px rgba(38, 48, 31, .5); }
+.phone img { border-radius: 24px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; width: 100%; }
+.phones figure:nth-child(even) { transform: translateY(28px); }
+.phones figcaption { font-size: 13px; text-align: center; margin-inline: auto; }
+
+.chapter { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
+.chapter > .stack:first-child { position: sticky; top: 32px; }
+@media (max-width: 960px) { .chapter { grid-template-columns: minmax(0, 1fr); } .chapter > .stack:first-child { position: static; } }
+
+.points { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.points li { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 6px 28px; }
+.points b { font-weight: 600; font-size: 1rem; line-height: 1.45; }
+.points span { color: var(--muted); }
+@media (max-width: 640px) { .points li { grid-template-columns: minmax(0, 1fr); } }
+.band--sage .points, .band--sage .points li, .band--night .points, .band--night .points li { border-color: var(--line-dark); }
+.band--sage .points span, .band--night .points span { color: var(--on-dark); }
+
+/* Goals: arch cards, like the collection arches in the store */
+.goals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .goals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .goals { grid-template-columns: minmax(0, 1fr); } }
+.goal { background: var(--paper); border: 1px solid var(--line); border-radius: 120px 120px 12px 12px; padding: 42px 22px 24px; display: grid; gap: 8px; align-content: start; text-align: center; }
+.goal i { font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--saffron); line-height: 1; }
+.goal b { font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.goal span { color: var(--muted); font-size: 14px; }
+
+/* Naming */
+.names { display: flex; flex-wrap: wrap; gap: 8px; }
+.names span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 13.5px; color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(185, 103, 125, .7); background: var(--paper); }
+.names span.win { text-decoration: none; color: var(--white); background: var(--sage); border-color: var(--sage); font-weight: 600; }
+
+/* Brand */
+.marks { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .marks { grid-template-columns: minmax(0, 1fr); } }
+.tile { border-radius: 140px 140px 12px 12px; min-height: 280px; display: grid; place-items: center; padding: 44px 28px 30px; overflow: hidden; }
+.tile--light { background: var(--paper); border: 1px solid var(--line); }
+.tile--dark { background: var(--sage); }
+.tile--pattern { background: linear-gradient(rgba(251, 249, 243, .8), rgba(251, 249, 243, .8)), url("brand/cicek-pattern.svg") repeat; background-size: auto, 120px 144px; border: 1px solid var(--line); }
+.tile img.word { width: min(300px, 88%); }
+.tile img.stack { width: min(190px, 80%); }
+.tile img.icon { width: min(110px, 60%); }
+.bud { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(18px, 3vw, 36px); align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 3vw, 32px); }
+@media (max-width: 700px) { .bud { grid-template-columns: minmax(0, 1fr); } }
+.bud img { width: 100%; max-width: 420px; }
+.swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sw { display: grid; gap: 6px; align-content: start; }
+.sw i { display: block; aspect-ratio: 3 / 4; border-radius: 999px 999px 8px 8px; border: 1px solid var(--line); max-width: 100%; }
+.sw b { font-weight: 600; font-size: 14px; }
+.sw span { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.type { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .type { grid-template-columns: minmax(0, 1fr); } }
+.type > div { border-top: 2px solid var(--sage); padding-top: 14px; display: grid; gap: 4px; align-content: start; }
+.type big { font-family: var(--serif); font-size: 2.1rem; line-height: 1.2; font-weight: 600; }
+.type small { color: var(--muted); font-size: 14px; }
+
+/* Delivery bar replica */
+.bar { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; max-width: 440px; font-size: 14px; }
+.bar i { display: block; height: 6px; border-radius: 99px; background: var(--sand); overflow: hidden; }
+.bar i::after { content: ""; display: block; height: 100%; width: 64%; background: var(--sage); border-radius: inherit; }
+.code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; background: rgba(38, 48, 31, .07); padding: 1px 6px; border-radius: 4px; }
+.band--sage .code, .band--night .code { background: rgba(255, 255, 255, .12); }
+
+/* Numbers + close */
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-dark); }
+.nums div { padding: 24px 18px 0 0; display: grid; gap: 4px; }
+.nums b { font-family: var(--serif); font-weight: 600; font-size: clamp(2.8rem, 1.9rem + 2.4vw, 4rem); color: var(--white); line-height: 1; font-variant-numeric: tabular-nums; }
+.nums span { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark); }
+@media (max-width: 760px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { border: 1px solid rgba(220, 230, 210, .35); border-radius: 999px; padding: 4px 14px; font-size: 13.5px; font-weight: 500; color: var(--mint); }
+.note { font-size: 14px; color: var(--on-dark); max-width: 72ch; }
+.closing-mark { width: 54px; height: auto; }
+</style>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://aroojfatima-portfolio.netlify.app/assets/og-photo.jpg">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<header class="band open band--pattern">
+  <div class="wide">
+    <div class="open__mark">
+      <img src="brand/cicek-logo.svg" width="170" height="71" alt="Çiçek">
+      <span class="by">Case study · Arooj Fatima</span>
+    </div>
+    <div class="open__grid">
+      <div class="stack" style="gap: 26px">
+        <span class="eyebrow">Brand · WooCommerce theme · Pakistan</span>
+        <h1>A bloom <em class="hl">in every print</em></h1>
+        <p class="lede">Çiçek is a concept eastern-wear label for Pakistan: unstitched lawn, pret, formals, winter and festive wear. I named it, designed the logo and the brand, and built a custom WordPress theme for WooCommerce, with prices in rupees, cash on delivery, size buttons, WhatsApp ordering and a one-click setup that fills the store.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Brand designer and WordPress developer, solo</dd></div>
+        <div><dt>Scope</dt><dd>Name, logo system, storefront theme, product setup, checkout for Pakistan</dd></div>
+        <div><dt>Built with</dt><dd>WordPress, WooCommerce, PHP, JavaScript, CSS</dd></div>
+        <div><dt>Year</dt><dd>2026 · self-initiated concept</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-shot">
+      <div class="shot"><img src="shots/home-hero.jpg" alt="Çiçek homepage: a sage panel with a faint flower pattern and the headline A bloom in every print, beside a full photo of a model in a yellow lawn suit in front of a flowering wall, with Lawn, Pret, Formals and Festive tabs along the bottom" width="1080" height="675"></div>
+      <figcaption>The homepage on desktop. The photo changes with the collection tabs along the bottom, and the sage panel carries the Çiçek flower as a pattern.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wide stack" style="gap: 44px">
+    <div class="col stack">
+      <span class="eyebrow">The brief</span>
+      <h2>Shopping for a suit, <em class="hl">the Pakistani way</em></h2>
+      <p class="lede">Eastern wear in Pakistan is bought in a particular way. People choose between fabric for their own tailor and ready-to-wear, they worry about size, they pay cash when the parcel arrives, and many would rather ask on WhatsApp than fill in a form.</p>
+      <p>A generic store theme doesn’t know any of that. So I set four goals for Çiçek’s store.</p>
+    </div>
+    <div class="goals">
+      <div class="goal"><i>i</i><b>Show the season</b><span>A homepage that opens on big photos of each collection, not a wall of products.</span></div>
+      <div class="goal"><i>ii</i><b>Explain the choice</b><span>Unstitched or ready to wear, with metres and sizes side by side.</span></div>
+      <div class="goal"><i>iii</i><b>Take the worry out of size</b><span>Size buttons, a size guide on every product, and help on WhatsApp.</span></div>
+      <div class="goal"><i>iv</i><b>Checkout for Pakistan</b><span>Rupees, cash on delivery, free delivery over Rs 5,000 and only the fields a courier needs.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--sand">
+  <div class="wide chapter">
+    <div class="stack">
+      <span class="eyebrow">The name</span>
+      <h2>Finding <em class="hl">a free flower</em></h2>
+      <p class="muted">The label started as Kesar, the Urdu word for saffron. Before going further I checked it, and an established clothing brand in Pakistan already uses that name, so it had to change.</p>
+      <p class="muted">I looked for a single flower name that no Pakistani clothing label was using. Most were taken. Çiçek, the Turkish word for flower, was free, short and easy to remember, and its unusual letters give the logo something to play with.</p>
+    </div>
+    <div class="stack" style="gap: 28px">
+      <div class="names" aria-label="Names checked before Çiçek">
+        <span>Kesar</span><span>Gulkaar</span><span>Zafraan</span><span>Gulmohar</span><span>Chambeli</span><span>Champa</span><span>Juhi</span><span>Sumbul</span><span>Nilofar</span><span>Zinnia</span><span>Dahlia</span><span class="win">Çiçek</span>
+      </div>
+      <p class="muted" style="font-size: 14.5px">Some of the names I checked and found already in use by clothing labels, before choosing Çiçek.</p>
+      <div class="bud">
+        <img src="brand/cicek-logo.svg" width="420" height="175" alt="The Çiçek wordmark with a small saffron and rose flower bud in place of the dot over the İ">
+        <div class="stack" style="gap: 10px">
+          <h3>The dot becomes a bud</h3>
+          <p class="muted">Turkish writes the capital I with a dot: İ. In the wordmark that dot is a small flower bud, drawn with the same lines as the brand’s flower symbol, so the name and the flower are one mark.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wide stack" style="gap: 44px">
+    <div class="col stack">
+      <span class="eyebrow">Brand</span>
+      <h2>Sage, rose <em class="hl">and saffron</em></h2>
+      <p class="lede">I designed three versions of the logo for different places: the bud wordmark for the header, a horizontal version with the full flower, and a stacked version for the footer, packaging and social media. The flower also becomes the pattern behind every page.</p>
+    </div>
+    <div class="marks">
+      <div class="tile tile--light"><img class="word" src="brand/cicek-logo.svg" width="300" height="125" alt="The bud wordmark in sage green"></div>
+      <div class="tile tile--dark"><img class="stack" src="brand/cicek-stacked-light.svg" width="190" height="150" alt="Stacked logo in cream on sage: the flower above the name and the words Flower in Turkish"></div>
+      <div class="tile tile--pattern"><img class="icon" src="brand/cicek-symbol.svg" width="110" height="143" alt="The flower symbol: rose petals, saffron stamens and a green stem with one leaf"></div>
+    </div>
+    <div class="swatches">
+      <div class="sw"><i style="background: #4F6146"></i><b>Sage green</b><span>#4F6146 · logo, buttons, bands</span></div>
+      <div class="sw"><i style="background: #B9677D"></i><b>Petal rose</b><span>#B9677D · headlines, accents</span></div>
+      <div class="sw"><i style="background: #D9772B"></i><b>Saffron</b><span>#D9772B · stamens, details</span></div>
+      <div class="sw"><i style="background: #DCE6D2"></i><b>Mint leaf</b><span>#DCE6D2 · on dark</span></div>
+      <div class="sw"><i style="background: #F4F0E6"></i><b>Cream</b><span>#F4F0E6 · pages</span></div>
+    </div>
+    <div class="type">
+      <div><big>Cormorant Garamond</big><small>Headings and product names. A soft, elegant serif that suits printed fabric and festive wear.</small></div>
+      <div><big style="font-family: var(--sans); font-size: 1.7rem; font-weight: 500">Montserrat</big><small>Menus, prices, buttons and body text. Clear at small sizes on a phone.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--pattern">
+  <div class="wide stack" style="gap: 56px">
+    <div class="col stack">
+      <span class="eyebrow">The homepage</span>
+      <h2>One headline, <em class="hl">four collections</em></h2>
+      <p class="lede">The hero keeps one line, “A bloom in every print”, and lets the photos do the selling. Tabs for Lawn, Pret, Formals and Festive sit along the bottom. Every few seconds the photo moves to the next collection, and a saffron line fills under the tab to show when. Hovering a tab shows its photo, and clicking opens that collection.</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="shot"><img src="shots/hero-pret.jpg" alt="Hero with the Pret tab active: a model in a pink organza kurta on stone steps" width="1080" height="675"></div>
+        <figcaption>Pret. Each tab takes its photo from that collection’s products, so new stock updates the hero without editing it.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="shots/hero-festive.jpg" alt="Hero with the Festive tab active: a bride in a teal embroidered outfit and jewellery" width="1080" height="675"></div>
+        <figcaption>Festive. On wide screens the photo sits on the right, so the headline never covers a face.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <div class="shot"><img src="shots/home-collections.jpg" alt="Shop by collection: five arched photo cards for Unstitched Lawn, Pret, Formals, Winter and Velvet, and Festive and Bridal, with a piece count under each, then the New arrivals row" width="1080" height="675"></div>
+      <figcaption>Shop by collection. Five arched cards with a live count of pieces, then the newest arrivals.</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="shots/home-explain.jpg" alt="Section titled Unstitched or ready to wear? with two cards: Unstitched 3-piece listing shirt 3.0 m, dupatta 2.5 m and trouser 2.5 m, and Pret listing sizes XS to XL, straight fit and 7-day exchange" width="1080" height="675"></div>
+      <figcaption>The first-time shopper’s question, answered on the homepage: fabric lengths for your tailor, or sizes for ready to wear.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band band--sand">
+  <div class="wide chapter">
+    <div class="stack">
+      <span class="eyebrow">Product page</span>
+      <h2>Size, fabric <em class="hl">and a quick question</em></h2>
+      <p class="muted">Sizes show as buttons instead of a drop-down, and sizes that are sold out are crossed out. A size guide link sits right above them, and the full chart is in its own tab.</p>
+      <p class="muted">Under the description, four details answer what shoppers ask most: fabric, pieces, work and care. The store owner fills them in as fields in the product editor.</p>
+      <p class="muted">An “Order on WhatsApp” button sends a ready message with the product, the chosen size and the price, for shoppers who would rather talk than check out.</p>
+    </div>
+    <div class="stack" style="gap: 44px">
+      <figure>
+        <div class="shot"><img src="shots/product.jpg" alt="Sukoon product page: a photo of a mint kurta, the price Rs 7,990, a table of fabric, pieces, work and care, size buttons from XS to XL with XS crossed out, add to cart, and a box with delivery time, cash on delivery and 7-day exchange" width="1080" height="675"></div>
+        <figcaption>Sukoon, a pret piece. Delivery time, cash on delivery and the 7-day exchange are repeated next to the button, where the decision is made.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band--sage">
+  <div class="wide chapter">
+    <div class="stack">
+      <span class="eyebrow">Cart and checkout</span>
+      <h2>Free delivery, <em class="hl">shown as you shop</em></h2>
+      <p class="muted">Delivery across Pakistan is Rs 250, and free from Rs 5,000. A bar in the cart and at checkout shows how close the order is, and once it qualifies, only the free option is offered.</p>
+      <div class="bar" aria-label="Example delivery bar" style="color: var(--ink)"><span>Add <b>Rs 1,800</b> more for free delivery.</span><i></i></div>
+    </div>
+    <div class="stack" style="gap: 44px">
+      <figure>
+        <div class="shot"><img src="shots/cart.jpg" alt="Cart page with a full green bar and the message Your order qualifies for free delivery, one item Sukoon size L at Rs 7,990, and cart totals showing free delivery" width="1080" height="675"></div>
+        <figcaption>The cart once the order passes Rs 5,000.</figcaption>
+      </figure>
+      <ul class="points">
+        <li><b>Checkout for Pakistan</b><span>Company and second address lines are gone, the postcode is optional, a mobile number in the 03XX format is required, and order notes ask for the nearest landmark, which Pakistani addresses often rely on.</span></li>
+        <li><b>Cash on delivery</b><span>Switched on by the setup, with a note asking the shopper to keep the exact amount ready, and promised in the header and on every product page.</span></li>
+        <li><b>Prices in rupees</b><span>The store currency is set to PKR, so every price shows in rupees.</span></li>
+      </ul>
+      <figure>
+        <div class="shot"><img src="shots/checkout.jpg" alt="Checkout page with the free delivery bar, billing details with Pakistan as the country, and an order notes field asking for the nearest landmark" width="1080" height="675"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wide stack" style="gap: 56px">
+    <div class="col stack">
+      <span class="eyebrow">On phones</span>
+      <h2>Built for <em class="hl">a small screen</em></h2>
+      <p class="lede">Most shoppers will open the store on a phone, so every page was checked at phone width. The hero photo fills the screen with the text over it, the four collection tabs fit in one row, and the size buttons are big enough to tap.</p>
+    </div>
+    <div class="phones">
+      <figure><div class="phone"><img src="shots/m-home.jpg" alt="Homepage on a phone: full photo, headline, two buttons and four collection tabs" width="390" height="844"></div><figcaption>Homepage</figcaption></figure>
+      <figure><div class="phone"><img src="shots/m-product.jpg" alt="Product page on a phone with the photo, name and price" width="390" height="844"></div><figcaption>Product</figcaption></figure>
+      <figure><div class="phone"><img src="shots/m-size.jpg" alt="Size buttons, add to cart and the delivery promise box on a phone" width="390" height="844"></div><figcaption>Sizes and delivery</figcaption></figure>
+      <figure><div class="phone"><img src="shots/m-cart.jpg" alt="Cart on a phone with the free delivery bar" width="390" height="844"></div><figcaption>Cart</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band--sand">
+  <div class="wide chapter">
+    <div class="stack">
+      <span class="eyebrow">Behind the store</span>
+      <h2>Ready <em class="hl">in one click</em></h2>
+      <p class="muted">A theme should be easy to install and easy to run. I added a setup page to the WordPress admin, and settings the owner can change without code.</p>
+    </div>
+    <ul class="points">
+      <li><b>One-click demo setup</b><span>Appearance → Çiçek setup creates 19 products with sizes and prices, 5 collections, the content pages, both menus and the delivery rates, step by step with a progress bar. Running it again updates the store instead of making duplicates.</span></li>
+      <li><b>Owner settings</b><span>The announcement bar, WhatsApp number, free delivery amount, phone, email and Instagram link are all in the WordPress Customizer.</span></li>
+      <li><b>Content pages</b><span>Our story, size guide, delivery and returns, FAQ and contact, linked from the footer.</span></li>
+      <li><b>Product details</b><span>Fabric, pieces, work and care are extra fields in the product editor, so every product shows them the same way.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band--night">
+  <div class="wide stack" style="gap: 56px">
+    <div class="col stack">
+      <span class="eyebrow">In numbers</span>
+      <h2>One label, <em class="hl">ready to open</em></h2>
+    </div>
+    <div class="nums">
+      <div><b>19</b><span>Demo products</span></div>
+      <div><b>5</b><span>Collections</span></div>
+      <div><b>3</b><span>Logo versions</span></div>
+      <div><b>1</b><span>Click to set up</span></div>
+    </div>
+    <div class="stack" style="gap: 18px">
+      <span class="eyebrow">Tools and skills</span>
+      <div class="chips">
+        <span>WordPress theme development</span><span>WooCommerce</span><span>PHP</span><span>JavaScript</span><span>CSS</span><span>Checkout and shipping setup</span><span>Naming</span><span>Logo and brand design</span><span>Responsive design</span>
+      </div>
+    </div>
+    <div class="stack" style="gap: 18px">
+      <img class="closing-mark" src="brand/cicek-symbol-light.svg" width="54" height="70" alt="">
+      <p class="note">Çiçek is a self-initiated concept brand. The store runs on a local WordPress install for this project and does not take real orders. Product photos are from Unsplash, and product names and prices are made up for the demo.</p>
+    </div>
+  </div>
+</section>
+
+<a href="../../index.html" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(20,22,37,.9);color:#EDEBF7;font:600 13px/1 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;text-decoration:none;border:1px solid rgba(200,196,255,.3);box-shadow:0 10px 30px -10px rgba(0,0,0,.6);backdrop-filter:blur(8px)">&larr; Arooj&rsquo;s portfolio</a><script>if(window.self!==window.top){var a=document.currentScript.previousElementSibling;if(a)a.remove();}</script>
+</body>
+</html>
